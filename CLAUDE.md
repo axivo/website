@@ -26,7 +26,7 @@ The site is a static Next.js/Nextra application deployed to Cloudflare Workers v
 .
 ├── mdx-components.js                      Next.js canonical MDX entry point (merges Nextra + package + overrides)
 ├── next.config.mjs                        Next.js config, wraps Nextra, initializes OpenNext for dev
-├── open-next.config.ts                    OpenNext adapter config (selects kvIncrementalCache)
+├── open-next.config.ts                    OpenNext adapter config (KV incremental cache from src/utils/cache.js)
 ├── postcss.config.mjs                     PostCSS config for Tailwind v4
 ├── wrangler.jsonc                         Cloudflare Worker bindings (R2, KV, assets, images, services)
 ├── package.json                           Workspace root, npm scripts (prebuild, build, deploy, preview)
@@ -61,7 +61,7 @@ The site is a static Next.js/Nextra application deployed to Cloudflare Workers v
     │   ├── icon1.png                      192x192 PWA icon referenced by manifest
     │   ├── icon2.png                      512x512 PWA icon referenced by manifest
     │   ├── manifest.js                    Web app manifest route handler (PWA metadata)
-    │   ├── not-found.jsx                  Site-wide 404 page (re-exports NotFound, rarely reached due to Worker parent-walk redirect)
+    │   ├── not-found.jsx                  Site-wide 404 page (re-exports NotFound)
     │   ├── opengraph-image.png            Static metadata file used as default OG image
     │   ├── robots.js                      Robots.txt route handler with crawler rules and sitemap URL
     │   ├── sitemap.js                     Root sitemap.xml route handler covering every section
@@ -69,7 +69,7 @@ The site is a static Next.js/Nextra application deployed to Cloudflare Workers v
     │   │   ├── layout.jsx                 Home section docs Layout with navbar/sidebar/footer
     │   │   ├── page.css                   Section-scoped CSS imported by route handlers
     │   │   ├── [[...mdxPath]]/page.jsx    Catch-all dynamic page handler for bundled MDX
-    │   │   └── metadata/route.js          R2 metadata API endpoint (single object or full collection manifest)
+    │   │   └── metadata/route.js          R2 metadata API endpoint (single object, full collection manifest, or `output=tags` counts)
     │   ├── blog/                          Blog section
     │   │   ├── layout.jsx                 Blog section docs Layout
     │   │   └── [[...mdxPath]]/page.jsx    Delegates to renderPage factory bound to blog collection
@@ -165,6 +165,7 @@ The site is a static Next.js/Nextra application deployed to Cloudflare Workers v
     │   └── navbar.css                     Navbar-specific style additions
     └── utils/                             Build-time and runtime utility helpers
         ├── assets.js                      Copies metadata files (images, prerendered routes) into .open-next/assets/
+        ├── cache.js                       KV incremental cache for OpenNext, leaves out not-found results
         └── sitemap.js                     Sitemap helpers (entry timestamps, route extraction, W3C datetime formatting)
 ```
 
@@ -243,6 +244,8 @@ Four layers, each with a distinct purpose. Listed in order of how a request enco
   - Cache keys include `BUILD_ID` so deploys invalidate naturally
   - RSC and prefetch requests bypass this layer to avoid serving HTML to clients expecting an RSC stream
 - OpenNext incremental cache (KV) — configured in `open-next.config.ts` via `kvIncrementalCache`, backed by the `NEXT_INC_CACHE_KV` binding in `wrangler.jsonc`
+  - Not-found results are never stored: `src/utils/cache.js` wraps the KV cache and skips entries with status 404, since every unknown path would otherwise add an entry that never expires
+  - `meta.ttl` does not apply here, it only sets the policy of responses leaving the Worker
   - Global via Cloudflare KV's edge-local replication
   - Persists rendered HTML across PoPs; when any edge has a cold `caches.default`, OpenNext reads prerendered HTML from KV instead of re-rendering
   - KV was chosen over R2 after measurement showed 2-4x faster reads for our workload
@@ -261,18 +264,21 @@ The Worker is the authoritative source for cache policy across all responses. Th
   - The Worker overwrites `Vary` to `Accept-Encoding` on cacheable responses before returning to the zone, which the CDN honors
   - RSC and prefetch requests bypass this code path entirely, so the original `Vary` is preserved where it matters semantically
 - `meta.ttl` and `setTtl` — status-keyed table in `src/config/global.js` sets per-status `cache-control` policy on responses leaving the Worker
-  - 60s for 404/410, 24h for 301/308, no-store for 302/307 and all 5xx
+  - 60s for 404/410, 24h for 301/307/308, no-store for 302 and 500, 15s to 30s for 502, 503 and 504
   - For 3xx/4xx, origin retains opt-out via `no-store|no-cache|private`
   - For 5xx the rewrite is unconditional — a safety floor that origin cache-control cannot override
   - Adding or changing policy is a one-line edit to the `meta.ttl` map
+- `/og` images — `src/app/og/route.js` sends `public, s-maxage=86400`, replacing the `max-age=0` that `ImageResponse` sets by default, and `x-robots-tag: noindex`
+  - The same URL always draws the same image, since the title and description are in the query
+  - Keep `s-maxage` first: the Worker reads the first `max-age` or `s-maxage` it finds
+- `/metadata` — only the `output=tags` response sends `public, s-maxage=86400`, and only when the manifest exists
+  - The full manifest stays uncached, since `next build` reads it to decide which pages to prerender
 - HEAD as GET — HEAD requests are rewritten to GET internally for cache lookup and origin fetch, then the body is stripped on return
   - Routes around an OpenNext bug where HEAD on cold-cache state returns 503
   - Lets HEAD share cache state with GET so monitoring and health checks see consistent latency
-- Parent-walk redirect on 404 — when OpenNext returns a 404, the Worker walks up the URL path one segment at a time and probes each ancestor
-  - The first ancestor that returns 200 becomes the destination of an HTTP 308 permanent redirect
-  - Old URLs from prior site versions, deleted pages, and category-without-index paths all degrade gracefully to the closest existing parent instead of dead-ending
-  - The redirect is edge-cacheable (24h via `meta.ttl[308]`), so subsequent hits to the same broken URL serve from cache without invoking the Worker
-  - Falls through to a real 404 only when the walk reaches `/` and even root returns 404 — essentially never
+- Unknown URLs answer a real 404 with the not-found page, edge-cached for 60s via `meta.ttl[404]`
+  - Moved URLs redirect by rule: `redirects` in `src/config/`, and old `year/month/slug` entry addresses in `Page.jsx`
+  - Folders without an index page redirect to their section page
 
 ### Rendering
 
@@ -407,7 +413,7 @@ Secrets required in `.dev.vars` for the HTTPS path:
 
 The `npm run deploy` command runs `scripts/deploy.js`, which performs four steps in order:
 
-1. KV purge — calls the currently-deployed Worker's internal `/__internal/purge-kv-cache` endpoint with a shared secret (`KV_PURGE_SECRET`)
+1. KV purge — calls the currently-deployed Worker's internal `/__internal/purge-kv-cache` endpoint with a shared secret (`KV_PURGE_SECRET`), one batch of keys per call until no cursor is returned
    - The Worker uses its own KV binding to delete every key from the previous build
    - No Cloudflare API token needed
 2. Asset copy — calls `copyAssets()` from `@axivo/website/assets`, which mirrors OpenNext's favicon special case for the rest of the metadata files

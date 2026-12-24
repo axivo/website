@@ -21,6 +21,7 @@
       "remote": true
     }
   ],
+  "preview_urls": true,
   "observability": {
     "enabled": true,
     "logs": {
@@ -42,5 +43,6 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "website"
     }
-  ]
+  ],
+  "workers_dev": false
 }

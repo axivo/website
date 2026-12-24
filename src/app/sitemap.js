@@ -32,17 +32,12 @@ async function sitemap() {
   const [routesBySection, blogEntries, reflectionEntries] = await Promise.all([
     Promise.all(
       sections.map(async (section) => {
-        try {
-          const pageMap = await getPageMap(section)
-          return extractPages(pageMap).map(page => page.route)
-        } catch (error) {
-          console.error(`Sitemap error for ${section}:`, error)
-          return []
-        }
+        const pageMap = await getPageMap(section)
+        return extractPages(pageMap).map(page => page.route)
       })
     ),
-    getBlogEntries().catch(() => []),
-    getReflectionEntries().catch(() => [])
+    getBlogEntries(),
+    getReflectionEntries()
   ])
   const entryTimestamps = {
     ...buildEntryTimestamps(blogEntries),
