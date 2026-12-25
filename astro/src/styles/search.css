@@ -55,18 +55,12 @@
   --docsearch-icon-color: var(--color-gray-400);
 }
 
-.DocSearch-Modal,
-.DocSearch-Form {
-  border: 1px solid var(--docsearch-subtle-color);
-}
-
 .DocSearch-Footer {
   border-top: 1px solid var(--docsearch-subtle-color);
 }
 
 .DocSearch-Hit-source {
-  font-size: 1.125rem;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .search .DocSearch-Button {
