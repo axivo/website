@@ -29,7 +29,7 @@
     "@cloudflare/vite-plugin": "^2.2.3",
     "@mdx-js/mdx": "^3.1.1",
     "acme-client": "^5.4.0",
-    "cloudflare": "^6.5.0",
+    "cloudflare": "^7.5.0",
     "dotenv": "^18.0.10",
     "miniflare": "^5.20261217.1",
     "prettier": "^3.10.3",
