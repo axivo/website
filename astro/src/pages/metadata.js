@@ -63,7 +63,7 @@ export async function GET({ url }) {
   if (!Object.hasOwn(metadata, collection)) {
     return Response.json(
       { error: `Unknown collection: ${collection}` },
-      { status: 400 }
+      { status: 400, headers: noStore }
     )
   }
   try {
