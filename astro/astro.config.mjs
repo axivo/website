@@ -16,6 +16,7 @@ import mdx from '@astrojs/mdx'
 import { defineConfig } from 'astro/config'
 import { darkTheme, lightTheme } from './src/components/code-theme.js'
 import { domain } from './src/config/global.js'
+import { rehypeInlineCode, remarkMermaid } from './src/plugins/code.js'
 import { remarkAlerts } from './src/plugins/alerts.js'
 import { remarkMedia } from './src/plugins/media.js'
 import { remarkSafe } from './src/plugins/safe.js'
@@ -31,7 +32,8 @@ export default defineConfig({
   integrations: [mdx()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkSafe, remarkMedia, remarkAlerts]
+      rehypePlugins: [rehypeInlineCode],
+      remarkPlugins: [remarkSafe, remarkMedia, remarkAlerts, remarkMermaid]
     }),
     shikiConfig: {
       defaultColor: false,

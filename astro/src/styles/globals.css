@@ -120,6 +120,17 @@ body {
   color: var(--shiki-dark);
 }
 
+.markdown .inline-code span {
+  color: var(--shiki-light);
+}
+.dark .markdown .inline-code span {
+  color: var(--shiki-dark);
+}
+
+.markdown .mermaid {
+  @apply flex justify-center overflow-x-auto;
+}
+
 .alert {
   @apply my-4 border-l-4 border-l-(--alert-color) px-4 text-sm leading-5;
   .alert-title {

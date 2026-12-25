@@ -1,0 +1,67 @@
+---
+/**
+ * @fileoverview Video, audio, YouTube or Vimeo player.
+ */
+const {
+  src,
+  provider,
+  type = 'video',
+  autoplay = false,
+  controls = true,
+  crossOrigin,
+  loop = false,
+  muted = false,
+  playsInline = true,
+  preload = 'auto'
+} = Astro.props
+const media = {
+  autoplay,
+  controls,
+  crossorigin: crossOrigin,
+  loop,
+  muted,
+  preload
+}
+const embed = ['youtube', 'vimeo'].includes(provider)
+---
+
+<media-player class="mt-5 block">
+  {
+    embed ? (
+      <div data-player data-plyr-provider={provider} data-plyr-embed-id={src} />
+    ) : type === 'audio' ? (
+      <audio data-player {...media}>
+        <source src={src} />
+      </audio>
+    ) : (
+      <video data-player {...media} playsinline={playsInline}>
+        <source src={src} type="video/mp4" />
+      </video>
+    )
+  }
+</media-player>
+
+<script>
+  import Plyr from 'plyr'
+  import 'plyr/dist/plyr.css'
+
+  class MediaPlayer extends HTMLElement {
+    connectedCallback() {
+      new Plyr(this.querySelector<HTMLElement>('[data-player]')!, {
+        controls: [
+          'play-large',
+          'play',
+          'progress',
+          'duration',
+          'mute',
+          'volume',
+          'settings',
+          'airplay',
+          'pip',
+          'fullscreen'
+        ]
+      })
+    }
+  }
+  customElements.define('media-player', MediaPlayer)
+</script>

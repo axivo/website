@@ -15,6 +15,7 @@ import Image from './Image.astro'
 import Steps from './Steps.astro'
 import Tab from './Tab.astro'
 import Tabs from './Tabs.astro'
+import Video from './Video.astro'
 import Var from './Var.astro'
 
 const components = {
@@ -29,7 +30,8 @@ const components = {
   Image,
   Steps,
   Tabs: Object.assign(Tabs, { Tab }),
-  Var
+  Var,
+  Video
 }
 
 export { components }
