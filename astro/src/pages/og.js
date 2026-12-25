@@ -6,21 +6,37 @@
  */
 import { ImageResponse } from '@cf-wasm/og/workerd'
 import { env } from 'cloudflare:workers'
+import bold from '@/assets/fonts/Inter-Bold.ttf?url'
+import italic from '@/assets/fonts/Inter-Italic.ttf?url'
+import regular from '@/assets/fonts/Inter-Regular.ttf?url'
+import mono from '@/assets/fonts/JetBrainsMono-Regular.ttf?url'
 import { getCard } from '@/lib/card.js'
 
 export const prerender = false
 
 const fonts = [
-  { file: 'Inter-Regular', name: 'Inter', style: 'normal', weight: 400 },
-  { file: 'Inter-Italic', name: 'Inter', style: 'italic', weight: 400 },
-  { file: 'Inter-Bold', name: 'Inter', style: 'normal', weight: 700 },
+  { path: regular, name: 'Inter', style: 'normal', weight: 400 },
+  { path: italic, name: 'Inter', style: 'italic', weight: 400 },
+  { path: bold, name: 'Inter', style: 'normal', weight: 700 },
   {
-    file: 'JetBrainsMono-Regular',
+    path: mono,
     name: 'JetBrains Mono',
     style: 'normal',
     weight: 400
   }
 ]
+
+/**
+ * Reads a query value, cut to a length that bounds the work of a render.
+ *
+ * @param {URL} url - Request URL
+ * @param {string} name - Parameter name
+ * @param {number} length - Most characters kept
+ * @returns {string} Value, empty when absent
+ */
+function getParam(url, name, length) {
+  return (url.searchParams.get(name) || '').slice(0, length)
+}
 
 /**
  * Reads a static file of the site.
@@ -47,12 +63,12 @@ export async function GET({ url }) {
   try {
     const [image, ...data] = await Promise.all([
       loadAsset('/opengraph-image.png', url),
-      ...fonts.map(({ file }) => loadAsset(`/fonts/${file}.ttf`, url))
+      ...fonts.map(({ path }) => loadAsset(path, url))
     ])
     const card = getCard({
       base: `data:image/png;base64,${Buffer.from(image).toString('base64')}`,
-      description: url.searchParams.get('description') || '',
-      title: url.searchParams.get('title') || ''
+      description: getParam(url, 'description', 400),
+      title: getParam(url, 'title', 200)
     })
     return await ImageResponse.async(card, {
       fonts: fonts.map(({ name, style, weight }, index) => ({
@@ -70,7 +86,7 @@ export async function GET({ url }) {
     })
   } catch (error) {
     console.error('[og] error', error?.message, error?.stack)
-    return new Response(`OG generation failed: ${error?.message}`, {
+    return new Response('OG generation failed', {
       status: 500
     })
   }
