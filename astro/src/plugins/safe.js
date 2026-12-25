@@ -4,7 +4,12 @@
  * MDX runs what it compiles, at build time. Entries are written outside this
  * repository, so they may use components with literal values only: no
  * import, export or expression. A build fails on the first entry that does.
+ * Every file is checked unless it sits in the content this repository owns.
  */
+
+import { resolve, sep } from 'node:path'
+
+const trusted = resolve('src/content') + sep
 
 const literals = new Set([
   'ArrayExpression',
@@ -61,13 +66,13 @@ function isCode(node) {
 }
 
 /**
- * Remark plugin that rejects code in R2 entries.
+ * Remark plugin that rejects code in files from outside the repository.
  *
  * @returns {Function} Transformer
  */
 function remarkSafe() {
   return (tree, file) => {
-    if (!file.path?.includes('/.r2/')) {
+    if (file.path && resolve(file.path).startsWith(trusted)) {
       return
     }
     const visit = (node) => {

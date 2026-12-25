@@ -7,7 +7,8 @@
     "build": "astro build",
     "dev": "astro dev",
     "format": "prettier --write .",
-    "preview": "node scripts/preview.js"
+    "preview": "node scripts/preview.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.3",
+    "@mdx-js/mdx": "^3.1.1",
     "acme-client": "^5.4.0",
     "cloudflare": "^6.5.0",
     "dotenv": "^17.4.0",
