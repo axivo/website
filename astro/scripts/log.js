@@ -34,21 +34,21 @@ function redact(text) {
 }
 
 /**
- * Starts a new log, removing those of earlier runs. The terminal keeps
- * showing everything.
+ * Starts a new log in the repository's log folder, removing those of earlier
+ * runs of this site. The terminal keeps showing everything.
  *
  * @param {string} [folder] - Log folder
  * @returns {string} Log file path
  */
-function startLog(folder = './logs') {
+function startLog(folder = '../logs') {
   mkdirSync(folder, { recursive: true })
   for (const entry of readdirSync(folder)) {
-    if (/^preview-.*\.log$/.test(entry)) {
+    if (/^preview-astro-.*\.log$/.test(entry)) {
       rmSync(join(folder, entry))
     }
   }
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
-  const file = join(folder, `preview-${stamp}.log`)
+  const file = join(folder, `preview-astro-${stamp}.log`)
   writeFileSync(file, '')
   for (const stream of [process.stdout, process.stderr]) {
     const write = stream.write.bind(stream)
