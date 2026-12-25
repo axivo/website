@@ -10,7 +10,6 @@
   --docsearch-soft-primary-color: var(--color-primary-100);
   --docsearch-key-color: var(--color-gray-700);
   --docsearch-hit-focus-background: var(--docsearch-hit-highlight-color);
-  --docsearch-modal-radius: 4px;
   --docsearch-modal-width: 600px;
   --docsearch-spacing: 12px;
   --docsearch-modal-shadow: none;
@@ -54,14 +53,6 @@
   --docsearch-muted-color: var(--color-gray-400);
   --docsearch-secondary-text-color: var(--color-gray-400);
   --docsearch-icon-color: var(--color-gray-400);
-}
-
-.DocSearch-Footer {
-  border-top: 1px solid var(--docsearch-subtle-color);
-}
-
-.DocSearch-Hit-source {
-  font-weight: 600;
 }
 
 .search .DocSearch-Button {
