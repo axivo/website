@@ -3,12 +3,20 @@
  * @fileoverview Linked card inside a content page.
  */
 const { title, href } = Astro.props
+const id = title.toLowerCase().replaceAll(' ', '-')
 ---
 
 <div
-  class="relative flex flex-col gap-2 rounded-2xl bg-white px-6 py-5 shadow-md transition-shadow hover:shadow-lg dark:bg-neutral-800"
+  class="relative flex flex-col gap-2 rounded-2xl bg-white px-7 py-6 shadow-md transition-shadow hover:shadow-lg dark:bg-neutral-800"
 >
-  <p class="!mt-0 text-lg font-semibold tracking-tight">{title}</p>
-  <div class="text-xs leading-5 opacity-80"><slot /></div>
+  <h3
+    class="!m-0 !border-none !text-[1.125rem] leading-tight font-semibold tracking-[-1px]"
+    id={id}
+  >
+    {title}
+  </h3>
+  <div class="text-xs leading-5 opacity-80 [&_p]:!m-0 [&_p]:leading-5">
+    <slot />
+  </div>
   <a class="absolute inset-0" href={href} aria-label={title}></a>
 </div>
