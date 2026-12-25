@@ -33,6 +33,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       rehypePlugins: [rehypeInlineCode],
+      smartypants: false,
       remarkPlugins: [remarkSafe, remarkMedia, remarkAlerts, remarkMermaid]
     }),
     shikiConfig: {
