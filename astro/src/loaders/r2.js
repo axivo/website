@@ -10,9 +10,26 @@ import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { glob } from 'astro/loaders'
 import { withBucket } from '../lib/bucket.js'
+import { withRemoteBucket } from '../lib/remote.js'
 
 // Year, month, day and slug. A key with other parts could write elsewhere.
 const entryPath = /^\d{4}\/\d{2}\/\d{2}\/[\w-]+\.mdx$/
+
+const sources = { local: withBucket, remote: withRemoteBucket }
+
+/**
+ * Picks the bucket to read, the local one unless `CONTENT_SOURCE` says
+ * otherwise. A mistyped value fails the build.
+ *
+ * @returns {Function} Runs a task against the bucket
+ */
+function getSource() {
+  const name = process.env.CONTENT_SOURCE || 'local'
+  if (!Object.hasOwn(sources, name)) {
+    throw new Error(`Unknown CONTENT_SOURCE: ${name}`)
+  }
+  return sources[name]
+}
 
 /**
  * Turns an object into an entry file.
@@ -46,7 +63,7 @@ function toFile(custom, body) {
 async function pull(prefix, folder) {
   await rm(folder, { force: true, recursive: true })
   await mkdir(folder, { recursive: true })
-  await withBucket(async (bucket) => {
+  await getSource()(async (bucket) => {
     let cursor
     do {
       const list = await bucket.list({ cursor, prefix })
