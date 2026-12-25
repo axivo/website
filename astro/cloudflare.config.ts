@@ -10,6 +10,7 @@ export default {
     compatibilityDate: '2026-04-24',
     compatibilityFlags: ['nodejs_compat'],
     env: {
+      ASSETS: { type: 'assets' },
       CONTENT_BUCKET: { type: 'r2', name: 'axivo-website' }
     }
   }

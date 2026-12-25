@@ -17,7 +17,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(
   /\/$/,
   ''
 )
-const image = new URL('/opengraph-image.png', Astro.site).href
+const suffix = ` – ${section?.title}`
+const card = new URLSearchParams({
+  title: title.endsWith(suffix) ? title.slice(0, -suffix.length) : title,
+  ...(description && { description })
+})
+const image = new URL(`/og?${card}`, Astro.site).href
 ---
 
 <!doctype html>
