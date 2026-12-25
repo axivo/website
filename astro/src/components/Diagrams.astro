@@ -13,6 +13,7 @@
     const draw = async () => {
       const dark = document.documentElement.classList.contains('dark')
       mermaid.initialize({
+        securityLevel: 'strict',
         startOnLoad: false,
         theme: dark ? 'dark' : 'default'
       })
