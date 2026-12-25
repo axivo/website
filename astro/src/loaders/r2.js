@@ -11,6 +11,9 @@ import { dirname, join } from 'node:path'
 import { glob } from 'astro/loaders'
 import { withBucket } from '../lib/bucket.js'
 
+// Year, month, day and slug. A key with other parts could write elsewhere.
+const entryPath = /^\d{4}\/\d{2}\/\d{2}\/[\w-]+\.mdx$/
+
 /**
  * Turns an object into an entry file.
  *
@@ -48,8 +51,12 @@ async function pull(prefix, folder) {
     do {
       const list = await bucket.list({ cursor, prefix })
       for (const { key } of list.objects) {
+        const path = key.slice(prefix.length)
+        if (!entryPath.test(path)) {
+          throw new Error(`Unexpected object in R2: ${key}`)
+        }
         const object = await bucket.get(key)
-        const file = join(folder, key.slice(prefix.length))
+        const file = join(folder, path)
         await mkdir(dirname(file), { recursive: true })
         await writeFile(
           file,
