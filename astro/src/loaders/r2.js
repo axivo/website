@@ -35,11 +35,12 @@ function getSource() {
  * Turns an object into an entry file.
  *
  * @param {object} custom - Raw R2 custom metadata
+ * @param {Date} uploaded - Time the object was written
  * @param {string} body - Entry body, led by its title heading
  * @returns {string} MDX file with frontmatter
  */
-function toFile(custom, body) {
-  const data = { ...custom }
+function toFile(custom, uploaded, body) {
+  const data = { ...custom, lastModified: uploaded.toISOString() }
   if (data.description) {
     data.description = decodeURIComponent(data.description)
   }
@@ -67,7 +68,7 @@ async function pull(prefix, folder) {
     let cursor
     do {
       const list = await bucket.list({ cursor, prefix })
-      for (const { key } of list.objects) {
+      for (const { key, uploaded } of list.objects) {
         const path = key.slice(prefix.length)
         if (!entryPath.test(path)) {
           throw new Error(`Unexpected object in R2: ${key}`)
@@ -77,7 +78,7 @@ async function pull(prefix, folder) {
         await mkdir(dirname(file), { recursive: true })
         await writeFile(
           file,
-          toFile(object.customMetadata, await object.text())
+          toFile(object.customMetadata, uploaded, await object.text())
         )
       }
       cursor = list.truncated ? list.cursor : undefined

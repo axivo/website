@@ -37,6 +37,7 @@ function posts(name, prefix) {
       author: z.string(),
       date: z.coerce.string(),
       description: z.string().optional(),
+      lastModified: z.coerce.string(),
       source: z.string(),
       tags: z.array(z.string()).default([]),
       template: z.string(),

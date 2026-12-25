@@ -11,6 +11,10 @@ import * as reflections from '@/content/pages/reflections.mdx'
 
 const fronts = { blog, reflections }
 const docs = { claude: '/claude', cluster: '/k3s-cluster' }
+const tagPages = {
+  blog: 'src/pages/blog/[...path].astro',
+  reflections: 'src/pages/claude/reflections/[...path].astro'
+}
 
 /**
  * Returns the newest of some dates.
@@ -48,7 +52,7 @@ async function getRoutes() {
     const front = fronts[collection.name]
     const latest = newest([
       stamps[`src/content/pages/${collection.name}.mdx`],
-      ...posts.map((post) => post.data.date)
+      ...posts.map((post) => post.data.lastModified)
     ])
     routes.push(
       {
@@ -57,11 +61,15 @@ async function getRoutes() {
         route: collection.path,
         title: front.frontmatter.seoTitle ?? front.frontmatter.title
       },
-      { lastModified: latest, route: `${collection.path}/tags`, title: 'Tags' },
+      {
+        lastModified: newest([stamps[tagPages[collection.name]]]),
+        route: `${collection.path}/tags`,
+        title: 'Tags'
+      },
       ...posts.map((post) => ({
         description: post.data.description,
         entry: true,
-        lastModified: newest([post.data.date]),
+        lastModified: newest([post.data.lastModified]),
         route: post.href,
         title: post.data.title
       }))

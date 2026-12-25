@@ -223,9 +223,17 @@
     "date": "2026-05-30T09:10:56-04:00",
     "hash": "ae9abd75f3899a068c3bb29d6bca06a6a6d5609340f6bf8b83bbfeb481830ab4"
   },
+  "src/pages/blog/[...path].astro": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "bd801760556cff754d289d67c7fa01a3594a43265f95832eaac735b398cc80b0"
+  },
   "src/pages/claude/index.astro": {
     "date": "2026-04-29T08:38:39-04:00",
     "hash": "d15a58b4ab958ee4503932a0124b87594f82e4a91f404105f5537d85f8926526"
+  },
+  "src/pages/claude/reflections/[...path].astro": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "c554ff02aca33d546f8b142deca777ebdcbe563c45b2e39f78214d0447502c7b"
   },
   "src/pages/index.astro": {
     "date": "2026-05-05T14:10:26-04:00",

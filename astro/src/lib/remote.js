@@ -40,7 +40,8 @@ function decodeValue(value) {
 /**
  * Runs a task against the real bucket.
  *
- * @param {Function} task - Receives the bucket
+ * @param {Function} task - Receives the bucket, then the S3 client and bucket
+ * name for the one script that writes
  * @returns {Promise<*>} Result of the task
  */
 async function withRemoteBucket(task) {
@@ -81,13 +82,16 @@ async function withRemoteBucket(task) {
       )
       return {
         cursor: list.NextContinuationToken,
-        objects: (list.Contents ?? []).map(({ Key }) => ({ key: Key })),
+        objects: (list.Contents ?? []).map(({ Key, LastModified }) => ({
+          key: Key,
+          uploaded: LastModified
+        })),
         truncated: list.IsTruncated
       }
     }
   }
   try {
-    return await task(bucket)
+    return await task(bucket, client, Bucket)
   } finally {
     client.destroy()
   }
