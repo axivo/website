@@ -66,7 +66,8 @@ export async function GET({ url }) {
   }
   try {
     if (key) {
-      const entry = await env.CONTENT_BUCKET.head(key)
+      const entry =
+        key.startsWith('src/content/') && (await env.CONTENT_BUCKET.head(key))
       return entry
         ? Response.json(decodeMetadata(entry.customMetadata))
         : Response.json({ error: 'Object not found' }, { status: 404 })
@@ -79,6 +80,7 @@ export async function GET({ url }) {
     const headers = object ? { 'cache-control': 'public, s-maxage=86400' } : {}
     return Response.json(getTagCounts(manifest.objects), { headers })
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 })
+    console.error('[metadata] error', error?.message, error?.stack)
+    return Response.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
