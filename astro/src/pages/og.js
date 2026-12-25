@@ -87,7 +87,8 @@ export async function GET({ url }) {
   } catch (error) {
     console.error('[og] error', error?.message, error?.stack)
     return new Response('OG generation failed', {
-      status: 500
+      status: 500,
+      headers: { 'cache-control': 'no-store' }
     })
   }
 }
