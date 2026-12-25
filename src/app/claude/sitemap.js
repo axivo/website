@@ -28,12 +28,8 @@ export const dynamic = 'force-static'
 async function sitemap() {
   const [pageMapRoutes, reflectionEntries] = await Promise.all([
     getPageMap(`/${meta.source.path}`)
-      .then(pageMap => extractPages(pageMap).map(page => page.route))
-      .catch((error) => {
-        console.error(`Sitemap error for /${meta.source.path}:`, error)
-        return []
-      }),
-    getReflectionEntries().catch(() => [])
+      .then(pageMap => extractPages(pageMap).map(page => page.route)),
+    getReflectionEntries()
   ])
   const entryTimestamps = buildEntryTimestamps(reflectionEntries)
   const entryRoutes = reflectionEntries.map((entry) => entry.route)

@@ -25,9 +25,6 @@ const withNextra = nextra({
   search: false
 })
 const nextConfig = withNextra({
-  experimental: {
-    viewTransition: true
-  },
   reactStrictMode: true,
   redirects: async () => [
     ...claude.redirects,
