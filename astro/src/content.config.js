@@ -1,6 +1,7 @@
 /**
  * @fileoverview Content collections.
  */
+import { r2 } from '@/loaders/r2.js'
 import { glob } from 'astro/loaders'
 import { defineCollection } from 'astro:content'
 import { z } from 'astro/zod'
@@ -22,7 +23,31 @@ function docs(folder) {
   })
 }
 
+/**
+ * Defines a collection of dated entries kept in R2.
+ *
+ * @param {string} name - Collection name
+ * @param {string} prefix - Bucket key prefix
+ * @returns {object} Collection definition
+ */
+function posts(name, prefix) {
+  return defineCollection({
+    loader: r2(name, prefix),
+    schema: z.object({
+      author: z.string(),
+      date: z.coerce.string(),
+      description: z.string().optional(),
+      source: z.string(),
+      tags: z.array(z.string()).default([]),
+      template: z.string(),
+      title: z.string()
+    })
+  })
+}
+
 export const collections = {
+  blog: posts('blog', 'src/content/blog/'),
+  reflections: posts('reflections', 'src/content/claude/reflections/'),
   claude: docs('claude'),
   cluster: docs('k3s-cluster')
 }

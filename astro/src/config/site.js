@@ -16,3 +16,8 @@ export const metadata = {
   blog: 'metadata/blog.json',
   reflections: 'metadata/reflections.json'
 }
+
+export const cdn = {
+  prefixes: ['blog', 'claude/reflections'],
+  url: 'https://cdn.axivo.com/public'
+}

@@ -1,0 +1,19 @@
+---
+/**
+ * @fileoverview Pages of the reflections.
+ */
+import PostRoute from '@/components/PostRoute.astro'
+import { collections } from '@/config/posts.js'
+import * as front from '@/content/pages/reflections.mdx'
+import { getPaths } from '@/lib/posts.js'
+
+export async function getStaticPaths() {
+  return getPaths(collections.reflections)
+}
+---
+
+<PostRoute
+  collection={collections.reflections}
+  front={front}
+  {...Astro.props}
+/>

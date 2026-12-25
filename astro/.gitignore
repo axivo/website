@@ -4,3 +4,4 @@
 .wrangler/
 certs/
 dist/
+.r2/

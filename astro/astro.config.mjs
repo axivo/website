@@ -17,6 +17,8 @@ import { defineConfig } from 'astro/config'
 import { darkTheme, lightTheme } from './src/components/code-theme.js'
 import { domain } from './src/config/global.js'
 import { remarkAlerts } from './src/plugins/alerts.js'
+import { remarkMedia } from './src/plugins/media.js'
+import { remarkSafe } from './src/plugins/safe.js'
 import { getLocalAccess } from './src/lib/local.js'
 
 const local = getLocalAccess()
@@ -28,7 +30,9 @@ export default defineConfig({
     : {},
   integrations: [mdx()],
   markdown: {
-    processor: unified({ remarkPlugins: [remarkAlerts] }),
+    processor: unified({
+      remarkPlugins: [remarkSafe, remarkMedia, remarkAlerts]
+    }),
     shikiConfig: {
       defaultColor: false,
       themes: { dark: darkTheme, light: lightTheme }

@@ -1,0 +1,15 @@
+---
+/**
+ * @fileoverview Pages of the blog.
+ */
+import PostRoute from '@/components/PostRoute.astro'
+import { collections } from '@/config/posts.js'
+import * as front from '@/content/pages/blog.mdx'
+import { getPaths } from '@/lib/posts.js'
+
+export async function getStaticPaths() {
+  return getPaths(collections.blog)
+}
+---
+
+<PostRoute collection={collections.blog} front={front} {...Astro.props} />

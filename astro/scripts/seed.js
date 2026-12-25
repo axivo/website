@@ -10,9 +10,8 @@
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { Miniflare, convertV4MiniflareOptions } from 'miniflare'
 import { metadata } from '../src/config/site.js'
-import worker from '../cloudflare.config.ts'
+import { withBucket } from '../src/lib/bucket.js'
 
 const prefixes = {
   blog: 'src/content/blog/',
@@ -48,47 +47,37 @@ function getRecord(file, key, custom) {
  * @returns {Promise<void>}
  */
 async function seed(folder) {
-  const miniflare = new Miniflare(
-    convertV4MiniflareOptions({
-      modules: true,
-      script: 'export default {}',
-      r2Buckets: {
-        CONTENT_BUCKET: worker.worker.env.CONTENT_BUCKET.name
-      },
-      resourcePersistencePath: './.cloudflare/state/v3'
-    })
-  )
-  const bucket = await miniflare.getR2Bucket('CONTENT_BUCKET')
-  const records = Object.fromEntries(
-    Object.keys(metadata).map((name) => [name, []])
-  )
-  for (const path of readdirSync(folder, { recursive: true })) {
-    const file = join(folder, path)
-    if (path.endsWith('.meta.json') || !statSync(file).isFile()) {
-      continue
-    }
-    const key = relative(folder, file)
-    const sidecar = `${file}.meta.json`
-    const custom = key.endsWith('.mdx')
-      ? JSON.parse(readFileSync(sidecar, 'utf8')).Metadata
-      : undefined
-    await bucket.put(key, readFileSync(file), { customMetadata: custom })
-    const name = Object.keys(prefixes).find((item) =>
-      key.startsWith(prefixes[item])
+  await withBucket(async (bucket) => {
+    const records = Object.fromEntries(
+      Object.keys(metadata).map((name) => [name, []])
     )
-    if (name && custom) {
-      records[name].push(getRecord(file, key, custom))
+    for (const path of readdirSync(folder, { recursive: true })) {
+      const file = join(folder, path)
+      if (path.endsWith('.meta.json') || !statSync(file).isFile()) {
+        continue
+      }
+      const key = relative(folder, file)
+      const sidecar = `${file}.meta.json`
+      const custom = key.endsWith('.mdx')
+        ? JSON.parse(readFileSync(sidecar, 'utf8')).Metadata
+        : undefined
+      await bucket.put(key, readFileSync(file), { customMetadata: custom })
+      const name = Object.keys(prefixes).find((item) =>
+        key.startsWith(prefixes[item])
+      )
+      if (name && custom) {
+        records[name].push(getRecord(file, key, custom))
+      }
     }
-  }
-  for (const [name, objects] of Object.entries(records)) {
-    objects.sort((a, b) => (a.date || '').localeCompare(b.date || ''))
-    await bucket.put(
-      metadata[name],
-      JSON.stringify({ objects, total: objects.length })
-    )
-    console.info(`${name}: ${objects.length} entries`)
-  }
-  await miniflare.dispose()
+    for (const [name, objects] of Object.entries(records)) {
+      objects.sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+      await bucket.put(
+        metadata[name],
+        JSON.stringify({ objects, total: objects.length })
+      )
+      console.info(`${name}: ${objects.length} entries`)
+    }
+  })
 }
 
 await seed(process.argv[2])

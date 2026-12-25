@@ -1,0 +1,46 @@
+---
+/**
+ * @fileoverview Date, time and author line of an entry.
+ */
+import { profiles } from '@/config/posts.js'
+import { formatDate } from '@/lib/posts.js'
+
+const { collection, data } = Astro.props
+const [date, time] = data.date.split('T')
+const day = date.replaceAll('-', '/')
+const [hours, minutes] = time.split(':')
+const profile = profiles[collection.name]
+const author = collection.name === 'blog' ? profile.homepage : data.source
+---
+
+<div
+  class="not-prose mt-1 flex flex-wrap items-center gap-y-2 text-sm text-gray-600 dark:text-gray-400"
+>
+  <a
+    class="!mr-1 !text-current !no-underline"
+    href={`${collection.path}/${day}`}
+  >
+    {formatDate(day)}
+  </a>
+  <span class="mr-1">•</span>
+  <span
+    >{Number(hours) % 12 || 12}:{minutes}
+    {Number(hours) < 12 ? 'AM' : 'PM'}</span
+  >
+  <span class="mx-1">—</span>
+  <a
+    class="inline-flex items-center !text-current !no-underline after:!content-none"
+    href={author}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      class="!m-0 !mr-1.5 rounded-full"
+      src={profile.avatar}
+      alt={data.author}
+      width="16"
+      height="16"
+    />
+    {data.author}
+  </a>
+</div>
