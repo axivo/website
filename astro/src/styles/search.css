@@ -3,6 +3,7 @@
  */
 :root {
   --docsearch-focus-color: var(--color-primary-500);
+  --docsearch-font-family: var(--font-sans);
   --docsearch-highlight-color: var(--color-primary-500);
   --docsearch-hit-highlight-color: var(--color-primary-100);
   --docsearch-primary-color: var(--color-primary-500);
