@@ -7,6 +7,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import snapshot from '../src/config/timestamps.json' with { type: 'json' }
 import { getTimestamps } from '../src/lib/git.js'
 
 test('a shallow clone is completed before dates are read', () => {
@@ -39,4 +40,9 @@ test('a shallow clone is completed before dates are read', () => {
   assert.match(dates['src/content/old.mdx'], /^2000-01-01/)
   assert.match(dates['src/content/new.mdx'], /^2001-01-01/)
   rmSync(root, { recursive: true })
+})
+
+test('an unchanged page keeps the date of the previous site', () => {
+  const [path, { date }] = Object.entries(snapshot)[0]
+  assert.equal(getTimestamps()[path], date)
 })

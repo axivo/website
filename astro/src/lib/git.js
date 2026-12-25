@@ -2,6 +2,10 @@
  * @fileoverview Last commit date of each content file, read at build time.
  */
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import snapshot from '../config/timestamps.json' with { type: 'json' }
 
 /**
  * Runs a git command.
@@ -19,7 +23,28 @@ function git(args, cwd) {
 }
 
 /**
- * Maps each tracked file under src/content to its last commit date. Cloudflare
+ * Puts back the dates the previous site showed, for pages still holding the
+ * text they were migrated with. Matching the content, not the history, lets
+ * the dates survive moving the site and squashing its commits.
+ *
+ * @param {object} dates - File path to ISO date, changed in place
+ * @param {string} cwd - Site folder
+ */
+function restore(dates, cwd) {
+  for (const [path, { date, hash }] of Object.entries(snapshot)) {
+    const file = join(cwd, path)
+    if (
+      existsSync(file) &&
+      createHash('sha1').update(readFileSync(file)).digest('hex') === hash
+    ) {
+      dates[path] = date
+    }
+  }
+}
+
+/**
+ * Maps each tracked file under src/content to its last commit date, or to the
+ * previous site's date while unchanged. Cloudflare
  * builds from a shallow clone, where every file would carry the newest date, so
  * the history is fetched first. A folder without history, such as a plain copy,
  * gives an empty map and a warning.
@@ -34,7 +59,14 @@ function getTimestamps(cwd = process.cwd()) {
       git(['fetch', '--unshallow'], cwd)
     }
     const log = git(
-      ['log', '--relative', '--name-only', '--format=%x00%cI', 'src/content'],
+      [
+        'log',
+        '--no-show-signature',
+        '--relative',
+        '--name-only',
+        '--format=%x00%cI',
+        'src/content'
+      ],
       cwd
     )
     for (const commit of log.split('\0').slice(1)) {
@@ -46,6 +78,7 @@ function getTimestamps(cwd = process.cwd()) {
   } catch (error) {
     console.warn(`Sitemap dates from git are missing: ${error.message}`)
   }
+  restore(dates, cwd)
   return dates
 }
 

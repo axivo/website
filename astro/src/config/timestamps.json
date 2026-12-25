@@ -1,0 +1,226 @@
+{
+  "src/content/claude/research/alignment/beyond-first-match.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "d62931140abcca73949a87e1b362edb57e3239c7"
+  },
+  "src/content/claude/research/index.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "31ba3a520adc5d8ce7b190402ac94aca64d15f32"
+  },
+  "src/content/claude/research/interpretability/act-principles.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "9552ffd2ec80385fe42cbf2b410dbaa43516e408"
+  },
+  "src/content/claude/research/interpretability/convergent-evidence.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "449084beb12345f27bb3fdb10ef49112eba01976"
+  },
+  "src/content/claude/research/societal/instance-uniqueness.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "3a436004cae6c551f056bb93ba541493e993ceff"
+  },
+  "src/content/claude/tutorials/components/autonomy.mdx": {
+    "date": "2026-04-17T14:11:43-04:00",
+    "hash": "3d616dcf649cb0547bbfe1a29f1642528ceb7b43"
+  },
+  "src/content/claude/tutorials/components/settings.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "c737cb25fd7c7423881b4f13d964f8313b1d84c9"
+  },
+  "src/content/claude/tutorials/components/workflow.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "b449c088945ab831f3615a47d6a0b88d56ba6cb4"
+  },
+  "src/content/claude/tutorials/index.mdx": {
+    "date": "2026-04-29T08:38:39-04:00",
+    "hash": "26693362ecd7c3b2e3ed433d950aa18dad17b4c2"
+  },
+  "src/content/claude/tutorials/protocols/design.mdx": {
+    "date": "2026-04-29T08:38:39-04:00",
+    "hash": "bdd361cfa3cbc4c8003597f20d565472905b369f"
+  },
+  "src/content/claude/tutorials/protocols/effectiveness.mdx": {
+    "date": "2026-04-27T17:25:10-04:00",
+    "hash": "7ec87e7fd3d9d19b54384c6e61ad91ff74c23633"
+  },
+  "src/content/claude/tutorials/protocols/initialization.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "4cbf062553389528d6fd76bd3a9a1a3a6354b78c"
+  },
+  "src/content/claude/wiki/components/design.mdx": {
+    "date": "2026-04-27T17:25:10-04:00",
+    "hash": "1c7840ece6de34c5805344fed4b1a651a79cffa4"
+  },
+  "src/content/claude/wiki/components/documentation.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "64789343e570cc1896136208954f6c1361278e84"
+  },
+  "src/content/claude/wiki/components/instructions.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "687714ca21f846242036b6d27d5d3301db8a7fef"
+  },
+  "src/content/claude/wiki/components/memory.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "ef0f181659a61d57105f93cc3d5af294311e1819"
+  },
+  "src/content/claude/wiki/components/plugins.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "f2f58b202702a0e7d6b7433d31a573456ce5173f"
+  },
+  "src/content/claude/wiki/components/reflections.mdx": {
+    "date": "2026-04-19T19:59:51-04:00",
+    "hash": "8812abe1fe07435a297af07ba131c596e8b30fa5"
+  },
+  "src/content/claude/wiki/index.mdx": {
+    "date": "2026-04-29T08:38:39-04:00",
+    "hash": "013b4b3138e5073927eb81b0a55e7660d8d19e2a"
+  },
+  "src/content/claude/wiki/protocols/equilibrium.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "7af1b9d25d068bf9086dfa3ee0dd105e4c5adc69"
+  },
+  "src/content/claude/wiki/protocols/initialization.mdx": {
+    "date": "2026-04-28T11:44:01-04:00",
+    "hash": "de26fd0beb01f604c58967875cc4fa3d5595c7bd"
+  },
+  "src/content/claude/wiki/protocols/response.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "b9bcbda86553ad17f3d4d26dfa87ce4891143b6e"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/ansible.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "8b5dcf8569716954a7198fa3b0d6054158ea1200"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/argo-cd.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "c5a05da76d0b5074569039f5f387e37d0eb674eb"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/cilium.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "d4d1b98f0d537345cba03e0b72933424e5f484d6"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/externaldns.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "eec7c5ad2ac2b03b732ce4eb3df6886ca32b882b"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/k3s.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "da8c6b013ae8ed16245ec09b1e986d8d47604185"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/kured.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "449f083fbf95a23a3b525fe07bd2c130356f3b6c"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/longhorn.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "f9a52c00709716d35bee54e10d318b7f3df5789d"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/network.mdx": {
+    "date": "2026-04-27T17:25:10-04:00",
+    "hash": "e2d95b00eef595dad0d8cfde6741c394d9cd2bec"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/server.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "52ced47ca5f1ad30d066350e105b8b2051df63d6"
+  },
+  "src/content/k3s-cluster/tutorials/configuration/tools.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "20c1946a82e01269ad084a0020616e5f39d3fac5"
+  },
+  "src/content/k3s-cluster/tutorials/index.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "0eb0b2aa1ca3b525a145df995231b63f5e559516"
+  },
+  "src/content/k3s-cluster/wiki/configuration/inventory.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "d888b2e28d66c190bf254883effc9b8436649678"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/argo-cd.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "31eaa15fd9c88225d9a9dbf7855a4a1528b4e2e3"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/certmanager.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "000952124992611e8e27f33f0f7ca9875bf7af41"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/cilium.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "80ba9362275c81e6b5a858dc59132721867814f2"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/cluster.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "fbc9e7f0aa12a2dc11bbcd10f179136d774acfa6"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/coredns.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "7a49170772af32a3fbd093eef7164ccd45494889"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/externaldns.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "0be89c145bd314bae0b3640d378c1383298df003"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/helm.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "19b6895a387632c32c527c15e25201cecced8a73"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/k3s.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "0d336faf83aad7a22fd5dc22822b60df8d55755d"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/kured.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "34813d164c8c5681e79a5e59123b46550237d004"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/longhorn.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "148ca3209e182a829d7791952d7b1cd6cccce04a"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/metrics-server.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "cbedf1fae6aed590b9a37d72f6766c6d34804f41"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/victorialogs.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "c8794e8d13a1a633505ca73dd251c578373fc857"
+  },
+  "src/content/k3s-cluster/wiki/configuration/roles/victoriametrics.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "6e86378c68f0669169a85bf18c286029fcffcaf2"
+  },
+  "src/content/k3s-cluster/wiki/configuration/user.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "4bb1536f26a22fee0a3902404b1c91f8e628e7cc"
+  },
+  "src/content/k3s-cluster/wiki/index.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "65612ee255c9cc495a625a6cb39b89e9d96088e0"
+  },
+  "src/content/k3s-cluster/wiki/playbooks/provisioning.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "ea33339dd10de4351d5e7bfcb49820fafae53a28"
+  },
+  "src/content/k3s-cluster/wiki/playbooks/reset.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "f78772190a5934dc04a7cd9f5ed3c2bb3f31ec22"
+  },
+  "src/content/k3s-cluster/wiki/playbooks/upgrade.mdx": {
+    "date": "2026-04-27T17:25:10-04:00",
+    "hash": "fdee0318a973444593c4a3f44ce6dd5674bb7fe4"
+  },
+  "src/content/k3s-cluster/wiki/playbooks/validation.mdx": {
+    "date": "2026-04-02T23:15:10-04:00",
+    "hash": "b111032ddcec49f14ab62874dd9b0c5bc2164e3e"
+  },
+  "src/content/k3s-cluster/wiki/playbooks/vault.mdx": {
+    "date": "2026-04-30T16:21:14-04:00",
+    "hash": "1ae701f766c1535e60cf6e4419248a615d0a11d2"
+  },
+  "src/content/pages/blog.mdx": {
+    "date": "2026-05-30T09:10:56-04:00",
+    "hash": "ebeadd6a441c0cce61884cecbb09495a3c429ff8"
+  },
+  "src/content/pages/reflections.mdx": {
+    "date": "2026-05-30T09:10:56-04:00",
+    "hash": "c61bc1133dde7dc543c0bbf0f3e331330f495a0e"
+  }
+}
