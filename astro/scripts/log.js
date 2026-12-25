@@ -1,8 +1,14 @@
 /**
  * @fileoverview Copies what the preview prints into a log file.
  */
-import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
+import {
+  appendFileSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs'
+import { join } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
 const secrets = [
@@ -28,14 +34,22 @@ function redact(text) {
 }
 
 /**
- * Starts the log over. The terminal keeps showing everything.
+ * Starts a new log, removing those of earlier runs. The terminal keeps
+ * showing everything.
  *
- * @param {string} [file] - Log file, in the repository's git-ignored folder
+ * @param {string} [folder] - Log folder
  * @returns {string} Log file path
  */
-function startLog(file = '../.claude/preview.log') {
-  mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, `${new Date().toISOString()}\n`)
+function startLog(folder = './logs') {
+  mkdirSync(folder, { recursive: true })
+  for (const entry of readdirSync(folder)) {
+    if (/^preview-.*\.log$/.test(entry)) {
+      rmSync(join(folder, entry))
+    }
+  }
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+  const file = join(folder, `preview-${stamp}.log`)
+  writeFileSync(file, '')
   for (const stream of [process.stdout, process.stderr]) {
     const write = stream.write.bind(stream)
     stream.write = (chunk, ...rest) => {
