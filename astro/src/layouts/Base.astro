@@ -17,6 +17,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(
   /\/$/,
   ''
 )
+// The card draws code spans, the text tags take the words alone.
+const text = description?.replaceAll('`', '')
 const suffix = ` – ${section?.title}`
 const card = new URLSearchParams({
   title: title.endsWith(suffix) ? title.slice(0, -suffix.length) : title,
@@ -31,7 +33,7 @@ const image = new URL(`/og?${card}`, Astro.site).href
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{heading}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={text} />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-icon.png" />
     <link rel="apple-touch-icon-precomposed" href="/apple-icon.png" />
@@ -52,11 +54,11 @@ const image = new URL(`/og?${card}`, Astro.site).href
     <meta name="apple-mobile-web-app-title" content={brand} />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta property="og:title" content={heading} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={text} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={heading} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={text} />
     <meta name="twitter:image" content={image} />
     <script is:inline>
       const theme = localStorage.getItem('theme') ?? 'system'
