@@ -10,6 +10,8 @@ import { metadata } from '@/config/site.js'
 
 export const prerender = false
 
+const noStore = { 'cache-control': 'no-store' }
+
 /**
  * Decodes metadata fields that were encoded during upload.
  *
@@ -70,7 +72,10 @@ export async function GET({ url }) {
         key.startsWith('src/content/') && (await env.CONTENT_BUCKET.head(key))
       return entry
         ? Response.json(decodeMetadata(entry.customMetadata))
-        : Response.json({ error: 'Object not found' }, { status: 404 })
+        : Response.json(
+            { error: 'Object not found' },
+            { status: 404, headers: noStore }
+          )
     }
     const object = await env.CONTENT_BUCKET.get(metadata[collection])
     const manifest = object ? await object.json() : { objects: [], total: 0 }
@@ -81,6 +86,9 @@ export async function GET({ url }) {
     return Response.json(getTagCounts(manifest.objects), { headers })
   } catch (error) {
     console.error('[metadata] error', error?.message, error?.stack)
-    return Response.json({ error: 'Internal server error' }, { status: 500 })
+    return Response.json(
+      { error: 'Internal server error' },
+      { status: 500, headers: noStore }
+    )
   }
 }
