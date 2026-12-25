@@ -84,10 +84,9 @@ const cards = [
       href="/k3s-cluster/wiki"
     >
       Get Started
-      <span
-        class="ml-1 inline-block transition-transform group-hover:translate-x-1"
-        >→</span
-      >
+      <span class="ml-1 inline-block transition-transform group-hover:translate-x-1">
+        →
+      </span>
     </a>
   </Hero>
   <Heading
@@ -98,10 +97,8 @@ const cards = [
     Key Technologies
   </Heading>
   <div class="my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-    {
-      cards.map(({ text, ...card }) => (
-        <FeatureCard {...card}>{text}</FeatureCard>
-      ))
-    }
+    {cards.map(({ text, ...card }) => (
+      <FeatureCard {...card}>{text}</FeatureCard>
+    ))}
   </div>
 </Base>

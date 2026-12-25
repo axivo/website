@@ -13,9 +13,7 @@ const profile = profiles[collection.name]
 const author = collection.name === 'blog' ? profile.homepage : data.source
 ---
 
-<div
-  class="not-prose mt-1 flex flex-wrap items-center gap-y-2 text-sm text-gray-600 dark:text-gray-400"
->
+<div class="not-prose mt-1 flex flex-wrap items-center gap-y-2 text-sm text-gray-600 dark:text-gray-400">
   <a
     class="!mr-1 !text-current !no-underline"
     href={`${collection.path}/${day}`}
@@ -23,10 +21,10 @@ const author = collection.name === 'blog' ? profile.homepage : data.source
     {formatDate(day)}
   </a>
   <span class="mr-1">•</span>
-  <span
-    >{Number(hours) % 12 || 12}:{minutes}
-    {Number(hours) < 12 ? 'AM' : 'PM'}</span
-  >
+  <span>
+    {Number(hours) % 12 || 12}:{minutes}
+    {Number(hours) < 12 ? 'AM' : 'PM'}
+  </span>
   <span class="mx-1">—</span>
   <a
     class="inline-flex items-center !text-current !no-underline after:!content-none"

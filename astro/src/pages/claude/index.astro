@@ -64,17 +64,18 @@ const cards = [
       href="/claude/wiki"
     >
       Get Started
-      <span
-        class="ml-1 inline-block transition-transform group-hover:translate-x-1"
-        >→</span
-      >
+      <span class="ml-1 inline-block transition-transform group-hover:translate-x-1">
+        →
+      </span>
     </a>
     <a
       class="text-primary-500 mt-5 ml-4 inline-block underline md:ml-8"
       href="https://claude.com/product/overview"
       target="_blank"
-      rel="noopener noreferrer">Meet Claude ↗</a
+      rel="noopener noreferrer"
     >
+      Meet Claude ↗
+    </a>
   </Hero>
   <Heading
     id="-key-features"
@@ -84,29 +85,27 @@ const cards = [
     Key Features
   </Heading>
   <div class="my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-    {
-      cards.map((card) => (
-        <div class="flex items-center gap-8 rounded-2xl bg-white px-7 py-6 text-black shadow-md max-md:flex-col dark:bg-neutral-800 dark:text-white">
-          <div class="flex flex-1 flex-col gap-2">
-            <h3 class="text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
-              {card.title}
-            </h3>
-            <p class="opacity-80">{card.text}</p>
-          </div>
-          <div class="w-32 shrink-0">
-            <img
-              class="dark:hidden"
-              src={`/claude/card-${card.image}.svg`}
-              alt={card.title}
-            />
-            <img
-              class="hidden dark:block"
-              src={`/claude/card-${card.image}-dark.svg`}
-              alt={card.title}
-            />
-          </div>
+    {cards.map((card) => (
+      <div class="flex items-center gap-8 rounded-2xl bg-white px-7 py-6 text-black shadow-md max-md:flex-col dark:bg-neutral-800 dark:text-white">
+        <div class="flex flex-1 flex-col gap-2">
+          <h3 class="text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
+            {card.title}
+          </h3>
+          <p class="opacity-80">{card.text}</p>
         </div>
-      ))
-    }
+        <div class="w-32 shrink-0">
+          <img
+            class="dark:hidden"
+            src={`/claude/card-${card.image}.svg`}
+            alt={card.title}
+          />
+          <img
+            class="hidden dark:block"
+            src={`/claude/card-${card.image}-dark.svg`}
+            alt={card.title}
+          />
+        </div>
+      </div>
+    ))}
   </div>
 </Base>

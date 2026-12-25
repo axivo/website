@@ -34,9 +34,7 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
       <summary class="cursor-pointer text-sm font-medium">Pages</summary>
       <Sidebar nodes={nodes} />
     </details>
-    <aside
-      class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col p-4 max-md:hidden"
-    >
+    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col p-4 max-md:hidden">
       <div class="min-h-0 grow overflow-y-auto">
         <Sidebar nodes={nodes} />
       </div>
@@ -53,19 +51,17 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
       aria-label="Table of contents"
     >
       {toc.length > 0 && <p class="mb-2 font-semibold">On This Page</p>}
-      {
-        toc.map((item) => (
-          <a
-            class:list={[
-              'block py-1 text-gray-500 hover:text-current',
-              item.depth === 3 ? 'pl-3' : 'font-semibold'
-            ]}
-            href={`#${item.slug}`}
-          >
-            {item.text}
-          </a>
-        ))
-      }
+      {toc.map((item) => (
+        <a
+          class:list={[
+            'block py-1 text-gray-500 hover:text-current',
+            item.depth === 3 ? 'pl-3' : 'font-semibold'
+          ]}
+          href={`#${item.slug}`}
+        >
+          {item.text}
+        </a>
+      ))}
       <a
         class="mt-4 block border-t border-gray-200 pt-4 text-xs text-gray-500 hover:text-current dark:border-neutral-800"
         href="https://github.com/axivo/website/discussions"

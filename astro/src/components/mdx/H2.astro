@@ -5,4 +5,6 @@
 import Heading from '@/components/Heading.astro'
 ---
 
-<Heading as="h2" id={Astro.props.id}><slot /></Heading>
+<Heading as="h2" id={Astro.props.id}>
+  <slot />
+</Heading>

@@ -16,5 +16,7 @@ const icon = icons[name]
   height={size}
   aria-hidden="true"
 >
-  {icon.paths.map((d) => <path d={d} />)}
+  {icon.paths.map((d) => (
+    <path d={d} />
+  ))}
 </svg>

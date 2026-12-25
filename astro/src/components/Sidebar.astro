@@ -15,38 +15,36 @@ const contains = (node) =>
     level > 0 && 'ml-3 border-l border-gray-200 pl-3 dark:border-neutral-800'
   ]}
 >
-  {
-    nodes.map((node) => (
-      <li>
-        {node.children ? (
-          <details open={level === 0 || contains(node)}>
-            <summary class="flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800">
-              {node.href ? (
-                <a class="grow" href={node.href}>
-                  {node.title}
-                </a>
-              ) : (
-                node.title
-              )}
-              <span
-                class="transition-transform in-open:rotate-90"
-                aria-hidden="true"
-              >
-                ›
-              </span>
-            </summary>
-            <Astro.self nodes={node.children} level={level + 1} />
-          </details>
-        ) : (
-          <a
-            class="aria-[current]:bg-primary-100 aria-[current]:text-primary-800 dark:aria-[current]:bg-primary-500/10 dark:aria-[current]:text-primary-500 block rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800"
-            href={node.href}
-            aria-current={node.href === pathname ? 'page' : undefined}
-          >
-            {node.title}
-          </a>
-        )}
-      </li>
-    ))
-  }
+  {nodes.map((node) => (
+    <li>
+      {node.children ? (
+        <details open={level === 0 || contains(node)}>
+          <summary class="flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800">
+            {node.href ? (
+              <a class="grow" href={node.href}>
+                {node.title}
+              </a>
+            ) : (
+              node.title
+            )}
+            <span
+              class="transition-transform in-open:rotate-90"
+              aria-hidden="true"
+            >
+              ›
+            </span>
+          </summary>
+          <Astro.self nodes={node.children} level={level + 1} />
+        </details>
+      ) : (
+        <a
+          class="aria-[current]:bg-primary-100 aria-[current]:text-primary-800 dark:aria-[current]:bg-primary-500/10 dark:aria-[current]:text-primary-500 block rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800"
+          href={node.href}
+          aria-current={node.href === pathname ? 'page' : undefined}
+        >
+          {node.title}
+        </a>
+      )}
+    </li>
+  ))}
 </ul>

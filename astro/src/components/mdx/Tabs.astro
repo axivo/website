@@ -10,17 +10,15 @@ const { items } = Astro.props
     class="flex gap-1 border-b border-gray-200 dark:border-neutral-800"
     role="tablist"
   >
-    {
-      items.map((item) => (
-        <button
-          class="aria-selected:border-primary-500 aria-selected:text-primary-500 cursor-pointer border-b-2 border-transparent px-3 py-2 text-sm font-medium"
-          type="button"
-          role="tab"
-        >
-          {item}
-        </button>
-      ))
-    }
+    {items.map((item) => (
+      <button
+        class="aria-selected:border-primary-500 aria-selected:text-primary-500 cursor-pointer border-b-2 border-transparent px-3 py-2 text-sm font-medium"
+        type="button"
+        role="tab"
+      >
+        {item}
+      </button>
+    ))}
   </div>
   <slot />
 </tab-group>

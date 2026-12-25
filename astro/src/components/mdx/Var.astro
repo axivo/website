@@ -5,22 +5,20 @@
 const { code, href } = Astro.props
 ---
 
-{
-  code ? (
-    <code>
-      {href ? (
-        <a href={href}>
-          <slot />
-        </a>
-      ) : (
+{code ? (
+  <code>
+    {href ? (
+      <a href={href}>
         <slot />
-      )}
-    </code>
-  ) : href ? (
-    <a href={href}>
+      </a>
+    ) : (
       <slot />
-    </a>
-  ) : (
+    )}
+  </code>
+) : href ? (
+  <a href={href}>
     <slot />
-  )
-}
+  </a>
+) : (
+  <slot />
+)}

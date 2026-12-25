@@ -11,27 +11,25 @@ const summary = 'text-sm text-gray-600 dark:text-gray-400'
 ---
 
 <post-list class="block" data-size={pageSize}>
-  {
-    posts.length > pageSize && (
-      <p class={summary} data-summary>
-        ○ Showing 1-{pageSize} of {posts.length} entries
-      </p>
-    )
-  }
-  {shown.map((post) => <PostCard collection={collection} post={post} />)}
-  {
-    !limit && posts.length > pageSize && (
-      <div class="mt-4 flex items-center justify-between">
-        <button class="cursor-pointer" type="button" data-step="-1">
-          ← Previous
-        </button>
-        <span data-page />
-        <button class="cursor-pointer" type="button" data-step="1">
-          Next →
-        </button>
-      </div>
-    )
-  }
+  {posts.length > pageSize && (
+    <p class={summary} data-summary>
+      ○ Showing 1-{pageSize} of {posts.length} entries
+    </p>
+  )}
+  {shown.map((post) => (
+    <PostCard collection={collection} post={post} />
+  ))}
+  {!limit && posts.length > pageSize && (
+    <div class="mt-4 flex items-center justify-between">
+      <button class="cursor-pointer" type="button" data-step="-1">
+        ← Previous
+      </button>
+      <span data-page />
+      <button class="cursor-pointer" type="button" data-step="1">
+        Next →
+      </button>
+    </div>
+  )}
 </post-list>
 
 <script>

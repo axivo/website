@@ -89,52 +89,46 @@ const Front = front.Content
 >
   {kind === 'front' && <Front components={components} />}
   {(kind === 'date' || kind === 'tag') && <h1>{title}</h1>}
-  {
-    (kind === 'front' || kind === 'date' || kind === 'tag') && (
-      <Fragment>
-        <Heading id={collection.sectionId}>
-          <Icon name="go/GoTelescope" size={36} class="inline pb-1" />
-          {collection.sectionTitle}
-        </Heading>
-        <PostList
-          collection={collection}
-          posts={listed}
-          limit={kind === 'front' ? pageSize : undefined}
-        />
-      </Fragment>
-    )
-  }
-  {
-    kind === 'entry' && (
-      <Fragment>
-        <h1>{title}</h1>
-        <Meta collection={collection} data={post.data} />
-        <entry.Content components={components} />
-        {related.length > 0 && (
-          <Fragment>
-            <h2>{collection.related}</h2>
-            <PostList collection={collection} posts={related} />
-          </Fragment>
-        )}
-      </Fragment>
-    )
-  }
-  {
-    kind === 'tags' && (
-      <Fragment>
-        <h1>{title}</h1>
-        <div class="mt-4 grid grid-cols-2 gap-x-2 gap-y-4 md:grid-cols-3">
-          {getTags(posts).map(([name, count]) => (
-            <a
-              class="inline-flex items-center gap-2 justify-self-start rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm !text-gray-600 !no-underline dark:border-white/15 dark:bg-white/10 dark:!text-gray-400"
-              href={`${collection.path}/tags/${name}`}
-            >
-              <span>{name}</span>
-              <span class="text-xs opacity-70">{count}</span>
-            </a>
-          ))}
-        </div>
-      </Fragment>
-    )
-  }
+  {(kind === 'front' || kind === 'date' || kind === 'tag') && (
+    <Fragment>
+      <Heading id={collection.sectionId}>
+        <Icon name="go/GoTelescope" size={36} class="inline pb-1" />
+        {collection.sectionTitle}
+      </Heading>
+      <PostList
+        collection={collection}
+        posts={listed}
+        limit={kind === 'front' ? pageSize : undefined}
+      />
+    </Fragment>
+  )}
+  {kind === 'entry' && (
+    <Fragment>
+      <h1>{title}</h1>
+      <Meta collection={collection} data={post.data} />
+      <entry.Content components={components} />
+      {related.length > 0 && (
+        <Fragment>
+          <h2>{collection.related}</h2>
+          <PostList collection={collection} posts={related} />
+        </Fragment>
+      )}
+    </Fragment>
+  )}
+  {kind === 'tags' && (
+    <Fragment>
+      <h1>{title}</h1>
+      <div class="mt-4 grid grid-cols-2 gap-x-2 gap-y-4 md:grid-cols-3">
+        {getTags(posts).map(([name, count]) => (
+          <a
+            class="inline-flex items-center gap-2 justify-self-start rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm !text-gray-600 !no-underline dark:border-white/15 dark:bg-white/10 dark:!text-gray-400"
+            href={`${collection.path}/tags/${name}`}
+          >
+            <span>{name}</span>
+            <span class="text-xs opacity-70">{count}</span>
+          </a>
+        ))}
+      </div>
+    </Fragment>
+  )}
 </Docs>

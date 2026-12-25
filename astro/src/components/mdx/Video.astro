@@ -26,19 +26,17 @@ const embed = ['youtube', 'vimeo'].includes(provider)
 ---
 
 <media-player class="mt-5 block">
-  {
-    embed ? (
-      <div data-player data-plyr-provider={provider} data-plyr-embed-id={src} />
-    ) : type === 'audio' ? (
-      <audio data-player {...media}>
-        <source src={src} />
-      </audio>
-    ) : (
-      <video data-player {...media} playsinline={playsInline}>
-        <source src={src} type="video/mp4" />
-      </video>
-    )
-  }
+  {embed ? (
+    <div data-player data-plyr-provider={provider} data-plyr-embed-id={src} />
+  ) : type === 'audio' ? (
+    <audio data-player {...media}>
+      <source src={src} />
+    </audio>
+  ) : (
+    <video data-player {...media} playsinline={playsInline}>
+      <source src={src} type="video/mp4" />
+    </video>
+  )}
 </media-player>
 
 <script>
