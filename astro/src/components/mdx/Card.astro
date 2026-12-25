@@ -2,8 +2,10 @@
 /**
  * @fileoverview Linked card inside a content page.
  */
+import { slug } from 'github-slugger'
+
 const { title, href } = Astro.props
-const id = title.toLowerCase().replaceAll(' ', '-')
+const id = slug(title)
 ---
 
 <div
