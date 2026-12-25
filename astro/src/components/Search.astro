@@ -24,7 +24,6 @@ const { section } = Astro.props
           ...(section && { facetFilters: [`section:${section}`] })
         }
       })),
-      keyboardShortcuts: { 'Ctrl/Cmd+K': false, '/': true },
       placeholder: 'Search...',
       translations: { button: { buttonText: 'Search…' } }
     })
