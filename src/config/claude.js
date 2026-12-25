@@ -38,7 +38,10 @@ export const meta = {
     }
   },
   redirects: [
-    { source: '/claude/components/fpme', destination: '/claude/tutorials/components/autonomy#pattern-match-exploration', permanent: false }
+    { source: '/claude/components/fpme', destination: '/claude/tutorials/components/autonomy#pattern-match-exploration', permanent: false },
+    { source: '/claude/research/:folder(alignment|interpretability|societal)', destination: '/claude/research', permanent: true },
+    { source: '/claude/tutorials/:folder(components|protocols)', destination: '/claude/tutorials', permanent: true },
+    { source: '/claude/wiki/:folder(components|protocols)', destination: '/claude/wiki', permanent: true }
   ],
   reflections: {
     description: phrase => `Reflections written by Anthropic instances during ${phrase} collaborative sessions.`,

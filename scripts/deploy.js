@@ -91,9 +91,10 @@ async function purgeCache() {
 
 /**
  * Calls the currently-deployed Worker's internal purge endpoint to
- * delete every key in the KV incremental cache namespace. The Worker
- * uses its own binding to perform the deletion, so no API token is
- * needed here — only the shared KV_PURGE_SECRET both sides agree on.
+ * delete every key in the KV incremental cache namespace, one batch per
+ * call. The Worker uses its own binding to perform the deletion, so no
+ * API token is needed here — only the shared KV_PURGE_SECRET both sides
+ * agree on.
  *
  * @returns {Promise<number|null>} Number of deleted keys, or null if skipped or failed
  */
@@ -102,15 +103,25 @@ async function purgeKvCache() {
     console.info('KV purge secret not found, skipping KV cache purge')
     return null
   }
-  const response = await fetch(`${baseUrl}/__internal/purge-kv-cache`, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${process.env.KV_PURGE_SECRET}` }
-  })
-  if (!response.ok) {
-    throw new Error(`KV purge returned ${response.status} ${response.statusText}`)
-  }
-  const { deleted } = await response.json()
-  return deleted
+  let cursor
+  let total = 0
+  do {
+    const url = new URL('/__internal/purge-kv-cache', baseUrl)
+    if (cursor) {
+      url.searchParams.set('cursor', cursor)
+    }
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${process.env.KV_PURGE_SECRET}` }
+    })
+    if (!response.ok) {
+      throw new Error(`KV purge returned ${response.status} ${response.statusText}`)
+    }
+    const result = await response.json()
+    total += result.deleted
+    cursor = result.cursor
+  } while (cursor)
+  return total
 }
 
 await deploy()

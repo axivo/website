@@ -12,7 +12,11 @@ export const meta = {
     previous_version: '22.04',
     version: '24.04'
   },
-  redirects: [],
+  redirects: [
+    { source: '/k3s-cluster/tutorials/configuration', destination: '/k3s-cluster/tutorials', permanent: true },
+    { source: '/k3s-cluster/wiki/:folder(configuration|playbooks)', destination: '/k3s-cluster/wiki', permanent: true },
+    { source: '/k3s-cluster/wiki/configuration/roles', destination: '/k3s-cluster/wiki', permanent: true }
+  ],
   source: {
     path: 'k3s-cluster',
     title: 'K3s Cluster'

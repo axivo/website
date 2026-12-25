@@ -71,6 +71,7 @@ async function GET(request) {
           { data: interBold, name: 'Inter', style: 'normal', weight: 700 },
           { data: jetbrainsMono, name: 'JetBrains Mono', style: 'normal', weight: 400 }
         ],
+        headers: { 'cache-control': 'public, s-maxage=86400', 'x-robots-tag': 'noindex' },
         height: 630,
         width: 1200
       }

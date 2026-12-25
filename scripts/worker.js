@@ -53,6 +53,9 @@ async function fetch(request, env, ctx) {
   if (url.pathname === '/__internal/purge-kv-cache' && request.method === 'POST') {
     return purgeKvCache(request, env)
   }
+  if (!isDecodable(url.pathname)) {
+    return new Response('Not found', { status: 404 })
+  }
   const isHead = request.method === 'HEAD'
   if (request.method !== 'GET' && !isHead) {
     return worker.fetch(request, env, ctx)
@@ -70,13 +73,7 @@ async function fetch(request, env, ctx) {
   if (cached) {
     return stripBody(cached, isHead)
   }
-  let originResponse = await worker.fetch(lookupRequest, env, ctx)
-  if (originResponse.status === 404 && url.pathname !== '/') {
-    const parent = await getParentPath(url, env, ctx)
-    if (parent) {
-      originResponse = Response.redirect(new URL(parent, url).toString(), 308)
-    }
-  }
+  const originResponse = await worker.fetch(lookupRequest, env, ctx)
   const response = setTtl(originResponse)
   const cacheControl = response.headers.get('cache-control') || ''
   const maxAgeMatch = cacheControl.match(/(?:^|,\s*)(?:s-maxage|max-age)\s*=\s*(\d+)/i)
@@ -117,29 +114,19 @@ async function getBuildId(request, env) {
 }
 
 /**
- * Walks up the URL path one segment at a time and returns the first
- * parent path that resolves to a 200 response. Used to redirect 404s on
- * category-without-index URLs to the closest existing parent page,
- * preserving link equity and giving users a sensible landing point
- * instead of a dead end. Returns null when no valid parent exists.
+ * Tests whether every escape sequence of a path decodes. A malformed one
+ * makes the OpenNext handler answer 5xx.
  *
- * @param {URL} url - Original requested URL
- * @param {object} env - Worker bindings
- * @param {ExecutionContext} ctx - Execution context
- * @returns {Promise<string|null>} Valid parent pathname, or null when none found
+ * @param {string} pathname - Request path
+ * @returns {boolean} False when the path holds a malformed escape sequence
  */
-async function getParentPath(url, env, ctx) {
-  const segments = url.pathname.split('/').filter(Boolean)
-  while (segments.length > 0) {
-    segments.pop()
-    const parent = segments.length ? `/${segments.join('/')}` : '/'
-    const probe = new Request(new URL(parent, url), { method: 'GET' })
-    const response = await worker.fetch(probe, env, ctx)
-    if (response.ok) {
-      return parent
-    }
+function isDecodable(pathname) {
+  try {
+    decodeURIComponent(pathname)
+    return true
+  } catch {
+    return false
   }
-  return null
 }
 
 /**
@@ -158,14 +145,15 @@ function keyFor(request, id) {
 }
 
 /**
- * Lists and deletes every key in the OpenNext incremental cache KV
- * namespace via the Worker's own binding. Paginates through list results
- * and fires concurrent deletes per page. Authenticated by a shared
- * secret passed in the Authorization header.
+ * Lists and deletes one batch of keys in the OpenNext incremental cache KV
+ * namespace via the Worker's own binding. A Worker invocation is limited to
+ * 1,000 KV operations, so the caller repeats the call with the returned
+ * cursor until none is returned. Authenticated by a shared secret passed in
+ * the Authorization header.
  *
- * @param {Request} request - Incoming request
+ * @param {Request} request - Incoming request, with an optional `cursor` query parameter
  * @param {object} env - Worker bindings including NEXT_INC_CACHE_KV and KV_PURGE_SECRET
- * @returns {Promise<Response>} JSON response with the number of deleted keys, or 403 on auth failure
+ * @returns {Promise<Response>} JSON with the deleted count and the next cursor, or 403 on auth failure
  */
 async function purgeKvCache(request, env) {
   const expected = env.KV_PURGE_SECRET
@@ -173,15 +161,12 @@ async function purgeKvCache(request, env) {
   if (!expected || provided !== `Bearer ${expected}`) {
     return new Response('forbidden', { status: 403 })
   }
-  let cursor
-  let deleted = 0
-  do {
-    const list = await env.NEXT_INC_CACHE_KV.list({ cursor })
-    await Promise.all(list.keys.map(k => env.NEXT_INC_CACHE_KV.delete(k.name)))
-    deleted += list.keys.length
-    cursor = list.list_complete ? undefined : list.cursor
-  } while (cursor)
-  return Response.json({ deleted })
+  const list = await env.NEXT_INC_CACHE_KV.list({
+    cursor: new URL(request.url).searchParams.get('cursor') || undefined,
+    limit: 900
+  })
+  await Promise.all(list.keys.map(k => env.NEXT_INC_CACHE_KV.delete(k.name)))
+  return Response.json({ cursor: list.list_complete ? undefined : list.cursor, deleted: list.keys.length })
 }
 
 /**

@@ -17,6 +17,7 @@
  */
 
 import { generateStaticParamsFor, importPage } from 'nextra/pages'
+import { notFound, permanentRedirect } from 'next/navigation'
 import GithubSlugger from 'github-slugger'
 import remarkGfm from 'remark-gfm'
 import { remarkMermaid } from '@theguild/remark-mermaid'
@@ -33,6 +34,7 @@ import { filterByDate, getMetadata, getPosts, getRelated, Posts, postsPageSize, 
 import { PostRelated } from './PostRelated'
 
 const components = getMDXComponents()
+const listRobots = { follow: true, index: false }
 const nextraStaticParams = generateStaticParamsFor('mdxPath')
 const Wrapper = components.wrapper
 
@@ -81,6 +83,21 @@ function buildTagBreadcrumb(source, collection, tag) {
 }
 
 /**
+ * Decodes a tag segment of a route path. A malformed escape sequence is not
+ * found.
+ *
+ * @param {string} segment - Tag segment as it appears in the path
+ * @returns {string} Decoded tag
+ */
+function decodeTag(segment) {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    notFound()
+  }
+}
+
+/**
  * Returns the date segments of a route path under a collection. Strips
  * the section prefix when the collection has one.
  *
@@ -115,37 +132,33 @@ function extractToc(mdast) {
 }
 
 /**
- * Fetches MDX content and metadata from R2 bucket.
+ * Fetches MDX content and metadata from R2 bucket. A storage error is thrown,
+ * so the request answers 5xx instead of not found.
  *
  * @param {string} key - R2 object key
- * @returns {Promise<{ content: string, metadata: object } | null>}
+ * @returns {Promise<{ content: string, metadata: object } | null>} Null when the object does not exist
  */
 async function fetchR2Object(key) {
-  try {
-    const { getCloudflareContext } = await import('@opennextjs/cloudflare')
-    const { env } = await getCloudflareContext({ async: true })
-    const object = await env.CONTENT_BUCKET.get(key)
-    if (!object) {
-      console.warn(`R2 fetch returned null for key: ${key}`)
-      return null
-    }
-    const content = await object.text()
-    const metadata = { ...object.customMetadata }
-    if (metadata.description) {
-      metadata.description = decodeURIComponent(metadata.description)
-    }
-    if (metadata.tags) {
-      try {
-        metadata.tags = JSON.parse(metadata.tags)
-      } catch {
-        console.warn('Failed to parse tags metadata')
-      }
-    }
-    return { content, metadata }
-  } catch (error) {
-    console.error(`R2 fetch failed for key: ${key} - ${error.message}`)
+  const { getCloudflareContext } = await import('@opennextjs/cloudflare')
+  const { env } = await getCloudflareContext({ async: true })
+  const object = await env.CONTENT_BUCKET.get(key)
+  if (!object) {
+    console.warn(`R2 fetch returned null for key: ${key}`)
     return null
   }
+  const content = await object.text()
+  const metadata = { ...object.customMetadata }
+  if (metadata.description) {
+    metadata.description = decodeURIComponent(metadata.description)
+  }
+  if (metadata.tags) {
+    try {
+      metadata.tags = JSON.parse(metadata.tags)
+    } catch {
+      console.warn('Failed to parse tags metadata')
+    }
+  }
+  return { content, metadata }
 }
 
 /**
@@ -178,10 +191,10 @@ function isIndex(path, collection) {
   if (!collection) {
     return false
   }
-  if (collection.sectionPath.length > 0) {
-    return path[0] === collection.sectionPath && path.length >= 2 && path.length <= 4 && /^\d{4}$/.test(path[1])
+  if (collection.sectionPath.length > 0 && path[0] !== collection.sectionPath) {
+    return false
   }
-  return path.length >= 1 && path.length <= 3 && /^\d{4}$/.test(path[0])
+  return /^\d{4}(\/\d{2}){0,2}$/.test(entryDateSegments(path, collection).join('/'))
 }
 
 /**
@@ -196,9 +209,9 @@ function isTagPage(path, collection) {
     return false
   }
   if (collection.sectionPath.length > 0) {
-    return path[0] === collection.sectionPath && path[1] === 'tags' && path[2]
+    return path.length === 3 && path[0] === collection.sectionPath && path[1] === 'tags'
   }
-  return path[0] === 'tags' && path[1]
+  return path.length === 2 && path[0] === 'tags'
 }
 
 /**
@@ -215,6 +228,31 @@ function parseMdx(mdx) {
     .use(remarkGfm)
     .use(remarkMermaid)
   return processor.runSync(processor.parse(mdx))
+}
+
+/**
+ * Redirects an old entry address without its day (year/month/slug) to the
+ * entry of that month with the same slug. Does nothing for any other path,
+ * or when no entry matches.
+ *
+ * @param {string[]} path - Route path segments
+ * @param {object} collection - Collection descriptor
+ * @returns {Promise<void>}
+ */
+async function redirectOldEntry(path, collection) {
+  if (!collection || (collection.sectionPath.length > 0 && path[0] !== collection.sectionPath)) {
+    return
+  }
+  const segments = entryDateSegments(path, collection)
+  if (segments.length !== 3 || !/^\d{4}\/\d{2}$/.test(`${segments[0]}/${segments[1]}`) || /^\d+$/.test(segments[2])) {
+    return
+  }
+  const [year, month, slug] = segments
+  const entries = filterByDate(await getPosts(collection), `${year}/${month}`)
+  const entry = entries.find(item => item.route.split('/').pop() === slug)
+  if (entry) {
+    permanentRedirect(entry.route)
+  }
 }
 
 /**
@@ -275,7 +313,7 @@ async function renderBundledPage(props, path, source, collection) {
 
 /**
  * Renders the React tree for a date-based index page (year, year/month,
- * or year/month/day) under a collection.
+ * or year/month/day) under a collection. A date without entries is not found.
  *
  * @param {string[]} path - Route path segments
  * @param {object} collection - Collection descriptor
@@ -283,6 +321,9 @@ async function renderBundledPage(props, path, source, collection) {
  */
 async function renderDateIndexPage(path, collection) {
   const date = entryDateSegments(path, collection).join('/')
+  if (!filterByDate(await getPosts(collection), date).length) {
+    notFound()
+  }
   const { content, metadata, toc } = await renderIndexPage(collection, date)
   return (
     <Wrapper metadata={metadata} toc={toc}>
@@ -354,7 +395,8 @@ function renderPage({ source, collection, sections }) {
 }
 
 /**
- * Renders the React tree for a tag page under a collection.
+ * Renders the React tree for a tag page under a collection. A tag without
+ * entries is not found.
  *
  * @param {string} tag - Tag slug
  * @param {object} source - Content source descriptor
@@ -366,6 +408,9 @@ async function renderTagPage(tag, source, collection) {
   const filtered = entries.filter(entry =>
     entry.frontMatter.tags?.includes(tag)
   )
+  if (!filtered.length) {
+    notFound()
+  }
   const toc = [
     { depth: 2, id: collection.sectionId, value: collection.sectionTitle },
     ...filtered.slice(0, postsPageSize).map(entry => ({
@@ -391,7 +436,8 @@ async function renderTagPage(tag, source, collection) {
  * Resolves the page metadata for a request route under a source/collection.
  * Routes through the entry, index, tag, and bundled-page branches in turn.
  * Each branch attaches a dynamic Open Graph image URL referencing the
- * page's title and description.
+ * page's title and description. Date and tag lists repeat the text of their
+ * entries, so they are marked `noindex`, and an empty one is not found.
  *
  * @param {object} props - Next.js page props
  * @param {object} source - Content source descriptor
@@ -401,6 +447,7 @@ async function renderTagPage(tag, source, collection) {
 async function resolveMetadata(props, source, collection) {
   const params = await props.params
   const path = params.mdxPath || []
+  await redirectOldEntry(path, collection)
   if (isEntry(path, collection)) {
     const key = `${collection.contentPrefix}${entryDateSegments(path, collection).join('/')}.mdx`
     const result = await fetchR2Object(key)
@@ -415,16 +462,23 @@ async function resolveMetadata(props, source, collection) {
   }
   if (isIndex(path, collection)) {
     const date = entryDateSegments(path, collection).join('/')
+    if (!filterByDate(await getPosts(collection), date).length) {
+      notFound()
+    }
     const { metadata } = await renderIndexPage(collection, date)
     const image = buildOgImageUrl(metadata)
-    return { ...metadata, description: stripMarkdown(metadata.description), openGraph: { images: [image] } }
+    return { ...metadata, description: stripMarkdown(metadata.description), openGraph: { images: [image] }, robots: listRobots }
   }
   if (isTagPage(path, collection)) {
     const hasSection = collection.sectionPath.length > 0
     const metadata = {
-      title: decodeURIComponent(hasSection ? path[2] : path[1])
+      title: decodeTag(hasSection ? path[2] : path[1])
     }
-    return { ...metadata, openGraph: { images: [buildOgImageUrl(metadata)] } }
+    const entries = await getPosts(collection)
+    if (!entries.some(entry => entry.frontMatter.tags?.includes(metadata.title))) {
+      notFound()
+    }
+    return { ...metadata, openGraph: { images: [buildOgImageUrl(metadata)] }, robots: listRobots }
   }
   const importPath = source.path ? [source.path, ...path] : path
   const { metadata } = await importPage(importPath)
@@ -452,6 +506,7 @@ async function resolveMetadata(props, source, collection) {
 async function resolvePage(props, source, collection) {
   const params = await props.params
   const path = params.mdxPath || []
+  await redirectOldEntry(path, collection)
   if (isEntry(path, collection)) {
     const tree = await renderEntryPage(path, collection)
     if (tree) {
@@ -463,7 +518,7 @@ async function resolvePage(props, source, collection) {
   }
   if (isTagPage(path, collection)) {
     const hasSection = collection.sectionPath.length > 0
-    const tag = decodeURIComponent(hasSection ? path[2] : path[1])
+    const tag = decodeTag(hasSection ? path[2] : path[1])
     return renderTagPage(tag, source, collection)
   }
   return renderBundledPage(props, path, source, collection)
