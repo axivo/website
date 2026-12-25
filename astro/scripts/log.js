@@ -8,6 +8,7 @@ import {
   rmSync,
   writeFileSync
 } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
@@ -34,13 +35,26 @@ function redact(text) {
 }
 
 /**
+ * Finds the repository's log folder from this file, wherever the site sits.
+ *
+ * @returns {string} Log folder
+ */
+function getFolder() {
+  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], {
+    cwd: import.meta.dirname,
+    encoding: 'utf8'
+  })
+  return join(root.trim(), 'logs')
+}
+
+/**
  * Starts a new log in the repository's log folder, removing those of earlier
  * runs of this site. The terminal keeps showing everything.
  *
  * @param {string} [folder] - Log folder
  * @returns {string} Log file path
  */
-function startLog(folder = '../logs') {
+function startLog(folder = getFolder()) {
   mkdirSync(folder, { recursive: true })
   for (const entry of readdirSync(folder)) {
     if (/^preview-astro-.*\.log$/.test(entry)) {
