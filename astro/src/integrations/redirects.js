@@ -1,7 +1,7 @@
 /**
  * @fileoverview Redirects the old entry addresses, which had no day.
  */
-import { appendFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 
 const entry =
   /^((?:blog|claude\/reflections)\/\d{4}\/\d{2})\/\d{2}\/([\w-]+)\/?$/
@@ -24,7 +24,15 @@ function entryRedirects() {
           const [, month, slug] = match
           return `/${month}/${slug} /${pathname.replace(/\/$/, '')} 308\n`
         })
-        await appendFile(new URL('_redirects', dir), rules.join(''))
+        // Cloudflare reads exact rules fastest when they precede the others.
+        const file = new URL('_redirects', dir)
+        const written = await readFile(file, 'utf8')
+        const dynamic = written.search(/^\S*[:*]/m)
+        const at = dynamic < 0 ? written.length : dynamic
+        await writeFile(
+          file,
+          written.slice(0, at) + rules.join('') + written.slice(at)
+        )
       }
     }
   }
