@@ -35,7 +35,7 @@ function restore(dates, cwd) {
     const file = join(cwd, path)
     if (
       existsSync(file) &&
-      createHash('sha1').update(readFileSync(file)).digest('hex') === hash
+      createHash('sha256').update(readFileSync(file)).digest('hex') === hash
     ) {
       dates[path] = date
     }
@@ -43,7 +43,7 @@ function restore(dates, cwd) {
 }
 
 /**
- * Maps each tracked file under src/content to its last commit date, or to the
+ * Maps each tracked content and page file to its last commit date, or to the
  * previous site's date while unchanged. Cloudflare
  * builds from a shallow clone, where every file would carry the newest date, so
  * the history is fetched first. A folder without history, such as a plain copy,
@@ -65,7 +65,9 @@ function getTimestamps(cwd = process.cwd()) {
         '--relative',
         '--name-only',
         '--format=%x00%cI',
-        'src/content'
+        '--',
+        'src/content',
+        'src/pages'
       ],
       cwd
     )

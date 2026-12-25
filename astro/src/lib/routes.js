@@ -32,11 +32,7 @@ function newest(dates) {
  */
 async function getRoutes() {
   const stamps = import.meta.env.TIMESTAMPS
-  const routes = landings.map(({ description, route }) => ({
-    description,
-    route,
-    title: 'Home'
-  }))
+  const routes = []
   for (const [name, base] of Object.entries(docs)) {
     for (const { data, filePath, id } of await getCollection(name)) {
       routes.push({
@@ -64,11 +60,28 @@ async function getRoutes() {
       { lastModified: latest, route: `${collection.path}/tags`, title: 'Tags' },
       ...posts.map((post) => ({
         description: post.data.description,
+        entry: true,
         lastModified: newest([post.data.date]),
         route: post.href,
         title: post.data.title
       }))
     )
+  }
+  // A landing is as new as the newest entry below it. The home page is not.
+  for (const { description, route } of landings) {
+    const below = routes.filter(
+      (item) => route !== '/' && item.route.startsWith(`${route}/`)
+    )
+    const own = stamps[`src/pages${route === '/' ? '' : route}/index.astro`]
+    routes.push({
+      description,
+      lastModified: newest([
+        own,
+        ...below.filter((item) => item.entry).map((item) => item.lastModified)
+      ]),
+      route,
+      title: 'Home'
+    })
   }
   return routes.sort((a, b) => a.route.localeCompare(b.route))
 }
