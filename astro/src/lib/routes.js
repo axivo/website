@@ -1,0 +1,76 @@
+/**
+ * @fileoverview Every page the site lists for crawlers, with its title,
+ * description and last change.
+ */
+import { getCollection } from 'astro:content'
+import { landings } from '@/config/pages.js'
+import { collections } from '@/config/posts.js'
+import { getPosts } from '@/lib/posts.js'
+import * as blog from '@/content/pages/blog.mdx'
+import * as reflections from '@/content/pages/reflections.mdx'
+
+const fronts = { blog, reflections }
+const docs = { claude: '/claude', cluster: '/k3s-cluster' }
+
+/**
+ * Returns the newest of some dates.
+ *
+ * @param {Array<string|undefined>} dates - ISO dates
+ * @returns {string|undefined} Newest date in UTC, without milliseconds
+ */
+function newest(dates) {
+  const times = dates.filter(Boolean).map((date) => Date.parse(date))
+  if (times.length) {
+    return new Date(Math.max(...times)).toISOString().replace(/\.\d{3}Z$/, 'Z')
+  }
+}
+
+/**
+ * Lists the landing pages, the documentation pages and the dated collections.
+ *
+ * @returns {Promise<object[]>} Routes sorted by address
+ */
+async function getRoutes() {
+  const stamps = import.meta.env.TIMESTAMPS
+  const routes = landings.map(({ description, route }) => ({
+    description,
+    route,
+    title: 'Home'
+  }))
+  for (const [name, base] of Object.entries(docs)) {
+    for (const { data, filePath, id } of await getCollection(name)) {
+      routes.push({
+        description: data.description,
+        lastModified: newest([stamps[filePath]]),
+        route: `${base}/${id.replace(/\/index$/, '')}`,
+        title: data.seoTitle ?? data.title
+      })
+    }
+  }
+  for (const collection of Object.values(collections)) {
+    const posts = await getPosts(collection)
+    const front = fronts[collection.name]
+    const latest = newest([
+      stamps[`src/content/pages/${collection.name}.mdx`],
+      ...posts.map((post) => post.data.date)
+    ])
+    routes.push(
+      {
+        description: front.frontmatter.description,
+        lastModified: latest,
+        route: collection.path,
+        title: front.frontmatter.seoTitle ?? front.frontmatter.title
+      },
+      { lastModified: latest, route: `${collection.path}/tags`, title: 'Tags' },
+      ...posts.map((post) => ({
+        description: post.data.description,
+        lastModified: newest([post.data.date]),
+        route: post.href,
+        title: post.data.title
+      }))
+    )
+  }
+  return routes.sort((a, b) => a.route.localeCompare(b.route))
+}
+
+export { getRoutes }

@@ -11,9 +11,11 @@ import Heading from '@/components/Heading.astro'
 import Hero from '@/components/Hero.astro'
 import Icon from '@/components/Icon.astro'
 import Base from '@/layouts/Base.astro'
+import { home } from '@/config/pages.js'
+import { brand } from '@/config/site.js'
+import { siteSchema } from '@/lib/schema.js'
 
-const description =
-  'AXIVO publishes open-source projects built with care for the craft, spanning AI collaboration, infrastructure, and technical writing.'
+const { description } = home
 const code = `function AXIVO() {
   return [
     'Welcome to our public web space.',
@@ -30,7 +32,11 @@ const highlight = {
 }
 ---
 
-<Base title="Imagine. Create." description={description}>
+<Base
+  title="Imagine. Create."
+  description={description}
+  schema={siteSchema(brand, Astro.site.href.replace(/\/$/, ''))}
+>
   <Hero
     title="Imagine. Create."
     image={{ dark: '/home/hero-dark.svg', light: '/home/hero.svg' }}

@@ -1,0 +1,21 @@
+/**
+ * @fileoverview Sitemap of the Claude section.
+ */
+import { getRoutes } from '@/lib/routes.js'
+import { sitemap } from '@/lib/sitemap.js'
+
+/**
+ * Answers /claude/sitemap.xml.
+ *
+ * @param {object} context - Astro context
+ * @returns {Promise<Response>} XML response
+ */
+async function GET({ site }) {
+  const routes = await getRoutes()
+  return sitemap(
+    routes.filter(({ route }) => `${route}/`.startsWith('/claude/')),
+    site
+  )
+}
+
+export { GET }

@@ -8,9 +8,9 @@ import Hero from '@/components/Hero.astro'
 import Icon from '@/components/Icon.astro'
 import { section } from '@/config/cluster.js'
 import Base from '@/layouts/Base.astro'
+import { cluster } from '@/config/pages.js'
 
-const description =
-  'High availability Kubernetes cluster deployed with Ansible, with documentation and tutorials to deploy, manage and monitor your cluster.'
+const { description } = cluster
 const cards = [
   {
     id: 'k3s',

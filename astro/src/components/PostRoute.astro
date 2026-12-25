@@ -9,7 +9,7 @@ import Icon from '@/components/Icon.astro'
 import { components } from '@/components/mdx/index.js'
 import Meta from '@/components/Meta.astro'
 import PostList from '@/components/PostList.astro'
-import { pageSize } from '@/config/posts.js'
+import { pageSize, profiles } from '@/config/posts.js'
 import Docs from '@/layouts/Docs.astro'
 import {
   formatDate,
@@ -18,6 +18,7 @@ import {
   getRelated,
   getTags
 } from '@/lib/posts.js'
+import { entrySchema } from '@/lib/schema.js'
 
 const { collection, front, kind, date, post, tag } = Astro.props
 const { section } = collection
@@ -75,6 +76,15 @@ if (kind === 'front' || kind === 'date' || kind === 'tag') {
 }
 const related = kind === 'entry' ? getRelated(post, posts) : []
 const Front = front.Content
+const schema =
+  kind === 'entry'
+    ? entrySchema({
+        author: profiles[collection.name],
+        data: post.data,
+        type: collection.name === 'blog' ? 'BlogPosting' : 'Article',
+        url: new URL(Astro.url.pathname, Astro.site)
+      })
+    : undefined
 ---
 
 <Docs
@@ -85,6 +95,7 @@ const Front = front.Content
   description={description}
   headings={headings}
   nodes={getNodes(posts, collection)}
+  schema={schema}
   section={section}
 >
   {kind === 'front' && <Front components={components} />}

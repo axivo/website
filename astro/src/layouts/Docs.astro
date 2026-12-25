@@ -13,6 +13,7 @@ const {
   description,
   headings,
   nodes,
+  schema,
   section,
   separator,
   source,
@@ -24,6 +25,7 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
 <Base
   title={title}
   description={description}
+  schema={schema}
   section={section}
   separator={separator}
   wide

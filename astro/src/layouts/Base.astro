@@ -11,7 +11,14 @@ import '@docsearch/css'
 import '@/styles/globals.css'
 import '@/styles/search.css'
 
-const { title, description, section, separator = '-', wide } = Astro.props
+const {
+  title,
+  description,
+  schema,
+  section,
+  separator = '-',
+  wide
+} = Astro.props
 const heading = `${title} ${separator} ${brand}`
 const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(
   /\/$/,
@@ -60,6 +67,13 @@ const image = new URL(`/og?${card}`, Astro.site).href
     <meta name="twitter:title" content={heading} />
     <meta name="twitter:description" content={text} />
     <meta name="twitter:image" content={image} />
+    {schema && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+      />
+    )}
     <script is:inline>
       const theme = localStorage.getItem('theme') ?? 'system'
       const isDark =

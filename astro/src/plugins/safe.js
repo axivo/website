@@ -7,9 +7,7 @@
  * Every file is checked unless it sits in the content this repository owns.
  */
 
-import { resolve, sep } from 'node:path'
-
-const trusted = resolve('src/content') + sep
+import { isOwn } from './own.js'
 
 const literals = new Set([
   'ArrayExpression',
@@ -72,7 +70,7 @@ function isCode(node) {
  */
 function remarkSafe() {
   return (tree, file) => {
-    if (file.path && resolve(file.path).startsWith(trusted)) {
+    if (isOwn(file)) {
       return
     }
     const visit = (node) => {

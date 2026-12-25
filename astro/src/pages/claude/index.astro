@@ -7,9 +7,9 @@ import Hero from '@/components/Hero.astro'
 import Icon from '@/components/Icon.astro'
 import { section } from '@/config/claude.js'
 import Base from '@/layouts/Base.astro'
+import { claude } from '@/config/pages.js'
 
-const description =
-  'Scalable framework enabling Anthropic instances to use specialized profiles, persistent memory and methodologies.'
+const { description } = claude
 const cards = [
   {
     title: 'Plugin System',
