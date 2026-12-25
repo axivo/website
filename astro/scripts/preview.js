@@ -26,6 +26,7 @@ import { config } from 'dotenv'
 import { preview as vitePreview } from 'vite'
 import { cloudflare, domain } from '../src/config/global.js'
 import { getLanAddress } from '../src/lib/local.js'
+import { startLog } from './log.js'
 
 const certDir = './certs'
 const renewalThresholdMs = 30 * 24 * 60 * 60 * 1000
@@ -165,6 +166,7 @@ function getCertificateMs(certPath) {
  * @returns {Promise<void>}
  */
 async function preview() {
+  startLog()
   config({ path: '.dev.vars', quiet: true })
   const host = `${cloudflare.zone.subdomain}.${domain.name}`
   let https
