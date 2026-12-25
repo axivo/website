@@ -5,6 +5,7 @@ import { home } from '@/config/pages.js'
 import { meta } from '@/config/claude.js'
 import { brand } from '@/config/site.js'
 import { getRoutes } from '@/lib/routes.js'
+import { toPlain } from '@/lib/text.js'
 
 const sections = [
   ['/blog', 'Blog'],
@@ -21,7 +22,7 @@ const sections = [
 async function GET({ site }) {
   const url = (route) => new URL(route, site).href.replace(/\/$/, '')
   const routes = (await getRoutes()).filter((page) => page.description)
-  const lines = [`# ${brand}`, '', home.description, '']
+  const lines = [`# ${brand}`, '', toPlain(home.description), '']
   for (const [base, title] of sections) {
     const root = routes.filter((page) => page.route === base)
     const children = routes
@@ -33,7 +34,7 @@ async function GET({ site }) {
       '',
       ...[...root, ...children].map(
         (page) =>
-          `- [${page.title}](${url(page.route)}): ${page.description.replaceAll('`', '')}`
+          `- [${page.title}](${url(page.route)}): ${toPlain(page.description)}`
       ),
       ''
     )

@@ -45,7 +45,7 @@ if (kind === 'date') {
 } else if (kind === 'entry') {
   entry = await render(post)
   title = post.data.title
-  description = post.data.description
+  description = post.data.description ?? `${title} — ${section.title}`
   headings = entry.headings
   trail = [root, { title }]
 } else if (kind === 'tag') {

@@ -7,6 +7,7 @@
 import Footer from '@/components/Footer.astro'
 import Navbar from '@/components/Navbar.astro'
 import { brand, themeColor } from '@/config/site.js'
+import { toPlain } from '@/lib/text.js'
 import '@docsearch/css'
 import '@/styles/globals.css'
 import '@/styles/search.css'
@@ -24,8 +25,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(
   /\/$/,
   ''
 )
-// The card draws code spans, the text tags take the words alone.
-const text = description?.replaceAll('`', '')
+// The card draws the marks, the text tags take the words alone.
+const text = toPlain(description)
 const suffix = ` – ${section?.title}`
 const card = new URLSearchParams({
   title: title.endsWith(suffix) ? title.slice(0, -suffix.length) : title,

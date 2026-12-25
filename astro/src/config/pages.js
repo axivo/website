@@ -4,7 +4,7 @@
 const landings = [
   {
     description:
-      'AXIVO publishes open-source projects built with care for the craft, spanning AI collaboration, infrastructure, and technical writing.',
+      'AXIVO publishes open-source projects built with **care** for the craft, spanning AI collaboration, infrastructure, and technical writing.',
     route: '/'
   },
   {

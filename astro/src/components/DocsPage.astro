@@ -26,7 +26,9 @@ const trail = [home, ...(findTrail(nodes, url) ?? [])]
   trail={trail}
   title={`${entry.data.seoTitle ?? entry.data.title} – ${section.title}`}
   separator="|"
-  description={entry.data.description}
+  description={
+    entry.data.description ?? `${entry.data.title} — ${section.title}`
+  }
   headings={headings}
   nodes={nodes}
   section={section}
