@@ -1,0 +1,113 @@
+---
+/**
+ * @fileoverview Home page.
+ *
+ * Hero with a highlighted code sample and the latest project cards.
+ */
+import { Code } from 'astro:components'
+import { darkTheme, lightTheme } from '@/components/code-theme.js'
+import FeatureCard from '@/components/FeatureCard.astro'
+import Heading from '@/components/Heading.astro'
+import Hero from '@/components/Hero.astro'
+import Icon from '@/components/Icon.astro'
+import Base from '@/layouts/Base.astro'
+
+const description =
+  'AXIVO publishes open-source projects built with care for the craft, spanning AI collaboration, infrastructure, and technical writing.'
+const code = `function AXIVO() {
+  return [
+    'Welcome to our public web space.',
+    'Our goal is to create projects delivering',
+    'beautiful engineering experiences.'
+  ].join(' ')
+}`
+const highlight = {
+  line(node, line) {
+    if (line === 3) {
+      this.addClassToHast(node, 'highlighted')
+    }
+  }
+}
+---
+
+<Base title="Imagine. Create." description={description}>
+  <Hero
+    title="Imagine. Create."
+    image={{ dark: '/home/hero-dark.svg', light: '/home/hero.svg' }}
+  >
+    <div class="hero-code hidden md:block">
+      <Code
+        code={code}
+        lang="js"
+        themes={{ light: lightTheme, dark: darkTheme }}
+        defaultColor={false}
+        transformers={[highlight]}
+      />
+    </div>
+    <p class="md:hidden">
+      Welcome to our public web space. Our goal is to create projects delivering
+      beautiful engineering experiences.
+    </p>
+  </Hero>
+
+  <Heading
+    id="-latest-projects"
+    class="mt-8 text-[min(2.5rem,max(8vw,2rem))] font-semibold tracking-[-0.1rem]"
+  >
+    <Icon name="telescope" size={48} class="inline pb-1" />
+    Latest Projects
+  </Heading>
+
+  <div class="my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+    <FeatureCard
+      id="claude-collaboration-platform"
+      title="Claude Collaboration Platform"
+      href="/claude"
+      image={{
+        dark: '/home/card-claude-dark.webp',
+        light: '/home/card-claude.webp'
+      }}
+    >
+      Scalable framework enabling Anthropic instances to use specialized
+      profiles, persistent memory and methodologies.
+    </FeatureCard>
+    <FeatureCard
+      id="k3s-cluster"
+      title="K3s Cluster"
+      href="/k3s-cluster"
+      image={{
+        dark: '/home/card-cluster-dark.webp',
+        light: '/home/card-cluster.webp'
+      }}
+    >
+      Comprehensive framework for deploying and managing production-ready
+      Kubernetes clusters, leveraging Ansible automation.
+    </FeatureCard>
+  </div>
+</Base>
+
+<style is:global>
+  .hero-code pre {
+    font-size: 1.5rem;
+    letter-spacing: -2px;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+
+  .hero-code code {
+    display: grid;
+  }
+
+  .hero-code .highlighted {
+    background: color-mix(in oklab, var(--color-primary-500) 10%, transparent);
+    box-shadow: inset 2px 0 var(--color-primary-500);
+  }
+
+  .hero-code span {
+    color: var(--shiki-light);
+  }
+
+  .dark .hero-code span {
+    color: var(--shiki-dark);
+  }
+</style>

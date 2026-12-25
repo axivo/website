@@ -1,0 +1,107 @@
+---
+/**
+ * @fileoverview Landing page of the K3s Cluster section.
+ */
+import FeatureCard from '@/components/FeatureCard.astro'
+import Heading from '@/components/Heading.astro'
+import Hero from '@/components/Hero.astro'
+import Icon from '@/components/Icon.astro'
+import { section } from '@/config/cluster.js'
+import Base from '@/layouts/Base.astro'
+
+const description =
+  'High availability Kubernetes cluster deployed with Ansible, with documentation and tutorials to deploy, manage and monitor your cluster.'
+const cards = [
+  {
+    id: 'k3s',
+    title: 'K3s',
+    href: 'https://k3s.io',
+    image: '/k3s-cluster/card-k3s.webp',
+    text: 'Certified lightweight Kubernetes distribution built for IoT and Edge computing, running on Ubuntu Server LTS.'
+  },
+  {
+    id: 'cilium',
+    title: 'Cilium',
+    href: 'https://cilium.io',
+    image: '/k3s-cluster/card-cilium.webp',
+    text: 'eBPF-based open source project, providing networking, security, and observability for Kubernetes clusters.'
+  },
+  {
+    id: 'certmanager',
+    title: 'CertManager',
+    href: 'https://cert-manager.io',
+    text: 'Cloud-native certificate management for Kubernetes, with production certificates provided by Cloudflare.'
+  },
+  {
+    id: 'externaldns',
+    title: 'ExternalDNS',
+    href: 'https://kubernetes-sigs.github.io/external-dns/',
+    text: 'ExternalDNS makes Kubernetes resources discoverable via Cloudflare DNS, synchronizing exposed services.'
+  },
+  {
+    id: 'argo-cd',
+    title: 'Argo CD',
+    href: 'https://argoproj.github.io/cd/',
+    image: '/k3s-cluster/card-argo-cd.webp',
+    text: 'Declarative, GitOps continuous delivery tool for Kubernetes, with a fully-loaded management UI and dashboard.'
+  },
+  {
+    id: 'victoria-logs-and-metrics',
+    title: 'Victoria Logs and Metrics',
+    href: 'https://victoriametrics.com',
+    image: '/k3s-cluster/card-victoriametrics.webp',
+    text: 'Kubernetes cluster high-performance logging and monitoring, using Prometheus-compatible ingestion models.'
+  },
+  {
+    id: 'kured',
+    title: 'Kured',
+    href: 'https://kured.dev',
+    text: 'Kubernetes daemonset performing safe automatic node reboots, controlled by the underlying OS.'
+  },
+  {
+    id: 'longhorn',
+    title: 'Longhorn',
+    href: 'https://longhorn.io',
+    text: 'Cloud-native distributed block storage for Kubernetes, with built-in backups and snapshots.'
+  }
+]
+---
+
+<Base
+  title={`Home – ${section.title}`}
+  separator="|"
+  description={description}
+  section={section}
+>
+  <Hero title={section.title} image="/k3s-cluster/hero.svg">
+    <p class="leading-7">
+      Comprehensive framework for deploying and managing production-ready
+      Kubernetes clusters on bare-metal and virtual machines, leveraging Ansible
+      automation.
+    </p>
+    <a
+      class="group mt-5 inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white dark:from-blue-100 dark:to-blue-100 dark:text-black"
+      href="/k3s-cluster/wiki"
+    >
+      Get Started
+      <span
+        class="ml-1 inline-block transition-transform group-hover:translate-x-1"
+        >→</span
+      >
+    </a>
+  </Hero>
+  <Heading
+    id="-key-technologies"
+    class="mt-8 text-[min(2.5rem,max(8vw,2rem))] font-semibold tracking-[-0.1rem]"
+  >
+    <Icon name="go/GoStack" size={48} class="inline pb-1" />
+    Key Technologies
+  </Heading>
+  <div class="my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+    {
+      cards.map(({ text, ...card }) => (
+        <FeatureCard {...card}>{text}</FeatureCard>
+      ))
+    }
+  </div>
+</Base>

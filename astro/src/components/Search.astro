@@ -1,0 +1,32 @@
+---
+/**
+ * @fileoverview Algolia DocSearch, scoped to the current section.
+ */
+const { section } = Astro.props
+---
+
+<div class="search max-md:hidden" data-section={section}></div>
+
+<script>
+  import docsearch from '@docsearch/js'
+  import { algolia } from '@/config/site.js'
+
+  const container = document.querySelector<HTMLElement>('.search')
+  if (container) {
+    const { section } = container.dataset
+    docsearch({
+      ...algolia,
+      container,
+      indices: algolia.indices.map((index) => ({
+        ...index,
+        searchParameters: {
+          ...index.searchParameters,
+          ...(section && { facetFilters: [`section:${section}`] })
+        }
+      })),
+      keyboardShortcuts: { 'Ctrl/Cmd+K': false, '/': true },
+      placeholder: 'Search...',
+      translations: { button: { buttonText: 'Search…' } }
+    })
+  }
+</script>

@@ -1,0 +1,14 @@
+---
+/**
+ * @fileoverview Section heading with a permalink.
+ */
+const { as: Tag = 'h2', id, class: className } = Astro.props
+---
+
+<Tag id={id} class:list={['group scroll-mt-24', className]}>
+  <slot />
+  <a
+    class="hover:text-primary-500 text-gray-300 opacity-0 transition-opacity group-hover:opacity-100 after:content-['#'] focus-visible:opacity-100 dark:text-neutral-700"
+    href={`#${id}`}
+    aria-label="Permalink for this section"></a>
+</Tag>

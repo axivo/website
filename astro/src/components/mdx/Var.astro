@@ -1,0 +1,26 @@
+---
+/**
+ * @fileoverview Inline variable shown as code, link or both.
+ */
+const { code, href } = Astro.props
+---
+
+{
+  code ? (
+    <code>
+      {href ? (
+        <a href={href}>
+          <slot />
+        </a>
+      ) : (
+        <slot />
+      )}
+    </code>
+  ) : href ? (
+    <a href={href}>
+      <slot />
+    </a>
+  ) : (
+    <slot />
+  )
+}

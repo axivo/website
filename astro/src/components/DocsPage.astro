@@ -1,0 +1,35 @@
+---
+/**
+ * @fileoverview A content entry rendered with its section's sidebar and path.
+ */
+import { getCollection, render } from 'astro:content'
+import { components } from '@/components/mdx/index.js'
+import Docs from '@/layouts/Docs.astro'
+import { buildTree, findTrail } from '@/lib/tree.js'
+
+const { collection, entry, section } = Astro.props
+const { Content, headings } = await render(entry)
+const tab = entry.id.split('/')[0]
+const entries = await getCollection(collection)
+const nodes = buildTree(
+  entries.filter((item) => item.id.split('/')[0] === tab),
+  `/${section.path}`,
+  section
+)
+const home = section.navigation.find((item) => item.href.endsWith(`/${tab}`))
+const url = `/${section.path}/${entry.id.replace(/\/index$/, '')}`
+const trail = [home, ...(findTrail(nodes, url) ?? [])]
+---
+
+<Docs
+  source={entry.body}
+  trail={trail}
+  title={`${entry.data.seoTitle ?? entry.data.title} – ${section.title}`}
+  separator="|"
+  description={entry.data.description}
+  headings={headings}
+  nodes={nodes}
+  section={section}
+>
+  <Content components={components} />
+</Docs>

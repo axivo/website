@@ -1,0 +1,29 @@
+---
+/**
+ * @fileoverview Quote and alert boxes with an optional attribution.
+ */
+import Icon from '@/components/Icon.astro'
+
+const { type = 'tip', author, href } = Astro.props
+const label = type.charAt(0).toUpperCase() + type.slice(1)
+---
+
+<div class={`alert alert-${type}`}>
+  {
+    type === 'quote' ? (
+      <div class="alert-heading">
+        <Icon name="go/GoQuote" /> {label}
+      </div>
+    ) : (
+      <p class="alert-title">{label}</p>
+    )
+  }
+  <slot />
+  {
+    author && (
+      <div class="mt-2 text-sm text-(--alert-color)">
+        — {href ? <a href={href}>{author}</a> : author}
+      </div>
+    )
+  }
+</div>

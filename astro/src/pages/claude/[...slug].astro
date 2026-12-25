@@ -1,0 +1,18 @@
+---
+/**
+ * @fileoverview Documentation pages of the Claude section.
+ */
+import { getCollection } from 'astro:content'
+import DocsPage from '@/components/DocsPage.astro'
+import { section } from '@/config/claude.js'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('claude')
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\/index$/, '') },
+    props: { entry }
+  }))
+}
+---
+
+<DocsPage collection="claude" entry={Astro.props.entry} section={section} />

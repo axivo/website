@@ -1,0 +1,35 @@
+---
+/**
+ * @fileoverview Light, dark or system theme selector.
+ */
+---
+
+<select
+  aria-label="Change theme"
+  class="theme-switch cursor-pointer rounded-md bg-transparent px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400"
+>
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+  <option value="system">System</option>
+</select>
+
+<script>
+  const switches = document.querySelectorAll<HTMLSelectElement>('.theme-switch')
+  const media = matchMedia('(prefers-color-scheme: dark)')
+  const apply = () => {
+    const theme = localStorage.getItem('theme') ?? 'system'
+    switches.forEach((select) => (select.value = theme))
+    document.documentElement.classList.toggle(
+      'dark',
+      theme === 'dark' || (theme === 'system' && media.matches)
+    )
+  }
+  switches.forEach((select) =>
+    select.addEventListener('change', () => {
+      localStorage.setItem('theme', select.value)
+      apply()
+    })
+  )
+  media.addEventListener('change', apply)
+  apply()
+</script>

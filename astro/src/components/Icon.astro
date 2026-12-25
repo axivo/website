@@ -1,0 +1,20 @@
+---
+/**
+ * @fileoverview Inline SVG icon by name.
+ */
+import { icons } from '@/config/icons.js'
+
+const { name, size = 16, class: className } = Astro.props
+const icon = icons[name]
+---
+
+<svg
+  class={className}
+  viewBox={icon.box}
+  fill={icon.fill}
+  width={size}
+  height={size}
+  aria-hidden="true"
+>
+  {icon.paths.map((d) => <path d={d} />)}
+</svg>

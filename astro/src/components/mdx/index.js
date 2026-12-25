@@ -1,0 +1,35 @@
+/**
+ * @fileoverview Components available to every MDX page.
+ */
+import Banner from './Banner.astro'
+import Callout from './Callout.astro'
+import Card from './Card.astro'
+import CardGrid from './CardGrid.astro'
+import File from './File.astro'
+import FileTree from './FileTree.astro'
+import Folder from './Folder.astro'
+import H2 from './H2.astro'
+import H3 from './H3.astro'
+import Glyph from './Glyph.astro'
+import Image from './Image.astro'
+import Steps from './Steps.astro'
+import Tab from './Tab.astro'
+import Tabs from './Tabs.astro'
+import Var from './Var.astro'
+
+const components = {
+  CardGrid,
+  FeatureCard: Card,
+  Hero: Banner,
+  Callout,
+  FileTree: Object.assign(FileTree, { File, Folder }),
+  h2: H2,
+  h3: H3,
+  Icon: Glyph,
+  Image,
+  Steps,
+  Tabs: Object.assign(Tabs, { Tab }),
+  Var
+}
+
+export { components }

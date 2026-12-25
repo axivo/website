@@ -1,0 +1,10 @@
+---
+/**
+ * @fileoverview Headings shown as numbered or bulleted steps.
+ */
+const { format = 'number' } = Astro.props
+---
+
+<div class:list={['steps', format === 'bullet' && 'steps-bullet']}>
+  <slot />
+</div>

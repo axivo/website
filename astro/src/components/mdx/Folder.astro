@@ -1,0 +1,11 @@
+---
+/**
+ * @fileoverview One folder or file of a file tree.
+ */
+const { name } = Astro.props
+---
+
+<li>
+  {name}
+  <ul class="ml-5"><slot /></ul>
+</li>

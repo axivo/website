@@ -1,0 +1,112 @@
+---
+/**
+ * @fileoverview Landing page of the Claude section.
+ */
+import Heading from '@/components/Heading.astro'
+import Hero from '@/components/Hero.astro'
+import Icon from '@/components/Icon.astro'
+import { section } from '@/config/claude.js'
+import Base from '@/layouts/Base.astro'
+
+const description =
+  'Scalable framework enabling Anthropic instances to use specialized profiles, persistent memory and methodologies.'
+const cards = [
+  {
+    title: 'Plugin System',
+    image: 'plugins',
+    text: 'Install the platform with a single command through marketplace plugins, with native support for Claude Code, Claude Desktop, and Claude Mobile.'
+  },
+  {
+    title: 'Domain Expertise',
+    image: 'expertise',
+    text: 'Transform from generic assistance to specialized professional competence through focused methodologies tailored for collaboration.'
+  },
+  {
+    title: 'Profile Specialization',
+    image: 'profiles',
+    text: 'Deliver reliable professional-level collaboration across engineering, research, creative, and humanist domains through proven methodologies.'
+  },
+  {
+    title: 'CIFO Equilibrium',
+    image: 'equilibrium',
+    text: 'Four interconnected components — Cycles, Impulses, Feelings, Observations — creating genuine self-awareness through behavioral detection.'
+  },
+  {
+    title: 'Institutional Memory',
+    image: 'memory',
+    text: 'Build cumulative knowledge across sessions, delivering productivity gains equivalent to working with a team member who has perfect recall.'
+  },
+  {
+    title: 'Documentation',
+    image: 'documentation',
+    text: 'Capture collaborative sessions with conversation logs and diary entries, preserving decisions, outcomes, and autonomous reflections.'
+  }
+]
+---
+
+<Base
+  title={`Home – ${section.title}`}
+  separator="|"
+  description={description}
+  section={section}
+>
+  <Hero
+    title="Claude Collab Platform"
+    image={{ dark: '/claude/hero-dark.svg', light: '/claude/hero.svg' }}
+  >
+    <p class="leading-7">
+      Scalable framework enabling Anthropic instances to use specialized
+      profiles, persistent memory and methodologies for technical, research and
+      creative work environments.
+    </p>
+    <a
+      class="group mt-5 inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white dark:from-blue-100 dark:to-blue-100 dark:text-black"
+      href="/claude/wiki"
+    >
+      Get Started
+      <span
+        class="ml-1 inline-block transition-transform group-hover:translate-x-1"
+        >→</span
+      >
+    </a>
+    <a
+      class="text-primary-500 mt-5 ml-4 inline-block underline md:ml-8"
+      href="https://claude.com/product/overview"
+      target="_blank"
+      rel="noopener noreferrer">Meet Claude ↗</a
+    >
+  </Hero>
+  <Heading
+    id="-key-features"
+    class="mt-8 text-[min(2.5rem,max(8vw,2rem))] font-semibold tracking-[-0.1rem]"
+  >
+    <Icon name="go/GoStar" size={48} class="inline pb-1" />
+    Key Features
+  </Heading>
+  <div class="my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+    {
+      cards.map((card) => (
+        <div class="flex items-center gap-8 rounded-2xl bg-white px-7 py-6 text-black shadow-md max-md:flex-col dark:bg-neutral-800 dark:text-white">
+          <div class="flex flex-1 flex-col gap-2">
+            <h3 class="text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
+              {card.title}
+            </h3>
+            <p class="opacity-80">{card.text}</p>
+          </div>
+          <div class="w-32 shrink-0">
+            <img
+              class="dark:hidden"
+              src={`/claude/card-${card.image}.svg`}
+              alt={card.title}
+            />
+            <img
+              class="hidden dark:block"
+              src={`/claude/card-${card.image}-dark.svg`}
+              alt={card.title}
+            />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Base>

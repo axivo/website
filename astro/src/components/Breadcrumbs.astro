@@ -1,0 +1,74 @@
+---
+/**
+ * @fileoverview Bar below the navbar with the page path and the Explore menu.
+ */
+import Icon from '@/components/Icon.astro'
+
+const { trail, source } = Astro.props
+const item =
+  'hover:bg-primary-100 hover:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 block w-full cursor-pointer px-3 py-1.5 text-left'
+---
+
+<div
+  class="sticky top-16 z-20 w-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800"
+>
+  <div
+    class="mx-auto flex max-w-(--content-width) items-center justify-between gap-4 px-6 py-1.5 text-sm text-gray-600 dark:text-gray-400"
+  >
+    <ol class="flex items-center gap-1 overflow-hidden whitespace-nowrap">
+      <li class="shrink-0"><Icon name="go/GoHome" size={18} /></li>
+      {
+        trail.map((crumb, index) => (
+          <li class="flex items-center gap-1">
+            {index > 0 && <span aria-hidden="true">›</span>}
+            {crumb.href && index < trail.length - 1 ? (
+              <a
+                class="hover:text-black dark:hover:text-gray-200"
+                href={crumb.href}
+              >
+                {crumb.title}
+              </a>
+            ) : (
+              <span
+                class:list={[
+                  index === trail.length - 1 &&
+                    'font-medium text-black dark:text-gray-100'
+                ]}
+              >
+                {crumb.title}
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    <details class="relative" data-menu>
+      <summary class="cursor-pointer list-none">Explore ▾</summary>
+      <div
+        class="absolute top-[calc(100%+0.25rem)] right-0 min-w-64 rounded-md border border-black/5 bg-(--page-bg) py-1 shadow-lg dark:border-white/20"
+      >
+        <button class={item} type="button" data-copy>
+          <span class="block font-medium">Copy Page</span>
+          <span class="text-xs opacity-70">Copy page content as Markdown</span>
+        </button>
+        <a class={item} href="#" target="_blank" rel="noreferrer" data-claude>
+          <span class="block font-medium">Open in Claude ↗</span>
+          <span class="text-xs opacity-70">Ask questions about this page</span>
+        </a>
+      </div>
+    </details>
+  </div>
+</div>
+<template id="page-source">{source}</template>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>('#page-source')
+  document.querySelector('[data-copy]')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(template?.content.textContent ?? '')
+  })
+  const claude = document.querySelector<HTMLAnchorElement>('[data-claude]')
+  if (claude) {
+    const query = `Please read ${location.href} so we can explore this topic together.`
+    claude.href = `https://claude.ai/new?q=${encodeURIComponent(query)}`
+  }
+</script>
