@@ -11,3 +11,8 @@ const brand = 'AXIVO'
 const themeColor = { dark: 'rgb(17,17,17)', light: 'rgb(250,250,250)' }
 
 export { algolia, brand, themeColor }
+
+export const metadata = {
+  blog: 'metadata/blog.json',
+  reflections: 'metadata/reflections.json'
+}
