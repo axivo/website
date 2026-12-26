@@ -46,7 +46,8 @@ async function readRecords(bucket, prefix) {
   do {
     const list = await bucket.list({ cursor, prefix })
     for (const { key, uploaded } of list.objects) {
-      const object = await bucket.get(key)
+      // Metadata only. A body left unread would hold its connection open.
+      const object = await bucket.head(key)
       records.push(toRecord(key, uploaded, object.customMetadata))
     }
     cursor = list.truncated ? list.cursor : undefined

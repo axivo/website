@@ -10,11 +10,10 @@ import { startLog } from '../scripts/log.js'
 
 test('output reaches the log without colors or secrets', () => {
   const folder = mkdtempSync(join(tmpdir(), 'log-'))
-  process.env.ZONE_DNS_TOKEN = 'token-value'
+  const variables = { CONTENT_SOURCE: 'sent', NEW_SECRET: 'token-value' }
   const writes = [process.stdout.write, process.stderr.write]
-  const file = startLog(folder)
+  const file = startLog(variables, folder)
   process.stdout.write('\x1b[32msent token-value\x1b[0m\n')
-  delete process.env.ZONE_DNS_TOKEN
   ;[process.stdout.write, process.stderr.write] = writes
   assert.match(readFileSync(file, 'utf8'), /^sent \*\*\*$/m)
   rmSync(folder, { recursive: true })

@@ -1,12 +1,13 @@
 /**
  * @fileoverview Read access to the real R2 bucket through its S3 API.
  *
- * Offers the two calls the content loader makes, shaped like the R2 binding.
+ * Offers the calls the loader and the manifests make, shaped like the R2 binding.
  * It has no way to write.
  */
 
 import {
   GetObjectCommand,
+  HeadObjectCommand,
   ListObjectsV2Command,
   S3Client
 } from '@aws-sdk/client-s3'
@@ -38,6 +39,18 @@ function decodeValue(value) {
 }
 
 /**
+ * Decodes the custom metadata of a response.
+ *
+ * @param {object} [headers] - Metadata by name
+ * @returns {object} Decoded metadata
+ */
+function decodeAll(headers = {}) {
+  return Object.fromEntries(
+    Object.entries(headers).map(([name, value]) => [name, decodeValue(value)])
+  )
+}
+
+/**
  * Runs a task against the real bucket.
  *
  * @param {Function} task - Receives the bucket, then the S3 client and bucket
@@ -63,14 +76,13 @@ async function withRemoteBucket(task) {
     get: async (Key) => {
       const object = await client.send(new GetObjectCommand({ Bucket, Key }))
       return {
-        customMetadata: Object.fromEntries(
-          Object.entries(object.Metadata ?? {}).map(([name, value]) => [
-            name,
-            decodeValue(value)
-          ])
-        ),
+        customMetadata: decodeAll(object.Metadata),
         text: () => object.Body.transformToString()
       }
+    },
+    head: async (Key) => {
+      const object = await client.send(new HeadObjectCommand({ Bucket, Key }))
+      return { customMetadata: decodeAll(object.Metadata) }
     },
     list: async ({ cursor, prefix }) => {
       const list = await client.send(

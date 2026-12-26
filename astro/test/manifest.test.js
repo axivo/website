@@ -11,7 +11,7 @@ test('entries are written oldest first and empty lists are skipped', async () =>
     'src/content/blog/a.mdx': { date: '2000', description: 'a%20b' }
   }
   const bucket = {
-    get: async (key) => ({ customMetadata: entries[key] }),
+    head: async (key) => ({ customMetadata: entries[key] }),
     list: async ({ prefix }) => ({
       objects: Object.keys(entries)
         .filter((key) => key.startsWith(prefix))

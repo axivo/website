@@ -12,24 +12,24 @@ import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
-const secrets = [
-  'R2_ACCESS_KEY_ID',
-  'R2_SECRET_ACCESS_KEY',
-  'ZONE_CACHE_TOKEN',
-  'ZONE_DNS_TOKEN',
-  'ZONE_ID'
+// Loaded variables that are settings. Every other value is hidden.
+const settings = [
+  'CONTENT_SOURCE',
+  'NEXTJS_ENV',
+  'WRANGLER_LOG',
+  'WRANGLER_LOG_PATH'
 ]
 
 /**
- * Replaces the value of each secret variable.
+ * Replaces each secret value.
  *
  * @param {string} text - Printed text
+ * @param {string[]} secrets - Values to hide
  * @returns {string} Text safe to keep
  */
-function redact(text) {
+function redact(text, secrets) {
   return secrets.reduce(
-    (result, name) =>
-      process.env[name] ? result.replaceAll(process.env[name], '***') : result,
+    (result, secret) => result.replaceAll(secret, '***'),
     text
   )
 }
@@ -51,10 +51,14 @@ function getFolder() {
  * Starts a new log in the repository's log folder, removing those of earlier
  * runs of this site. The terminal keeps showing everything.
  *
+ * @param {object} [variables] - Variables the preview loaded
  * @param {string} [folder] - Log folder
  * @returns {string} Log file path
  */
-function startLog(folder = getFolder()) {
+function startLog(variables = {}, folder = getFolder()) {
+  const secrets = Object.entries(variables)
+    .filter(([name, value]) => value && !settings.includes(name))
+    .map(([, value]) => value)
   mkdirSync(folder, { recursive: true })
   for (const entry of readdirSync(folder)) {
     if (/^preview-astro-.*\.log$/.test(entry)) {
@@ -67,7 +71,10 @@ function startLog(folder = getFolder()) {
   for (const stream of [process.stdout, process.stderr]) {
     const write = stream.write.bind(stream)
     stream.write = (chunk, ...rest) => {
-      appendFileSync(file, redact(stripVTControlCharacters(String(chunk))))
+      appendFileSync(
+        file,
+        redact(stripVTControlCharacters(String(chunk)), secrets)
+      )
       return write(chunk, ...rest)
     }
   }

@@ -166,8 +166,8 @@ function getCertificateMs(certPath) {
  * @returns {Promise<void>}
  */
 async function preview() {
-  startLog()
-  config({ path: '.dev.vars', quiet: true })
+  const { parsed } = config({ path: '.dev.vars', quiet: true })
+  startLog(parsed)
   const host = `${cloudflare.zone.subdomain}.${domain.name}`
   let https
   if (process.env.ZONE_DNS_TOKEN && process.env.ZONE_ID) {
