@@ -3,6 +3,9 @@
  * away from the production host.
  */
 
+// Pages the server renders are kept a year, a deploy starts them over.
+const page = 'public, s-maxage=31536000, stale-while-revalidate=2592000'
+
 const ttl = {
   301: 86400,
   302: 0,
@@ -29,7 +32,8 @@ function applyPolicy(response, isProduction) {
   const current = response.headers.get('cache-control') ?? ''
   const cache =
     seconds !== undefined && !/no-store|no-cache|private/i.test(current)
-  if (!cache && isProduction) {
+  const keep = response.status === 200 && !current
+  if (!cache && !keep && isProduction) {
     return response
   }
   const result = new Response(response.body, response)
@@ -38,6 +42,9 @@ function applyPolicy(response, isProduction) {
       'cache-control',
       seconds ? `public, s-maxage=${seconds}` : 'no-store'
     )
+  }
+  if (keep) {
+    result.headers.set('cache-control', page)
   }
   if (!isProduction) {
     result.headers.set('x-robots-tag', 'noindex')

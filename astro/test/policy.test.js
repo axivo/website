@@ -6,8 +6,15 @@ import { test } from 'node:test'
 import { applyPolicy } from '../src/lib/policy.js'
 
 test('the production host is indexed and keeps its headers', () => {
-  const response = new Response('ok')
+  const response = new Response('ok', {
+    headers: { 'cache-control': 'public, s-maxage=86400' }
+  })
   assert.equal(applyPolicy(response, true), response)
+})
+
+test('a page without a cache time of its own is kept a year', () => {
+  const result = applyPolicy(new Response('ok'), true)
+  assert.match(result.headers.get('cache-control'), /s-maxage=31536000/)
 })
 
 test('another host is not indexed', () => {

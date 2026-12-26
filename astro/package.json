@@ -9,6 +9,7 @@
     "format": "prettier --write .",
     "manifests": "node scripts/manifests.js",
     "preview": "node scripts/preview.js",
+    "purge": "node scripts/purge.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
