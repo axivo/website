@@ -94,8 +94,9 @@ async function withRemoteBucket(task) {
       )
       return {
         cursor: list.NextContinuationToken,
-        objects: (list.Contents ?? []).map(({ Key, LastModified }) => ({
+        objects: (list.Contents ?? []).map(({ Key, LastModified, Size }) => ({
           key: Key,
+          size: Size,
           uploaded: LastModified
         })),
         truncated: list.IsTruncated

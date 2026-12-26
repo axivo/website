@@ -10,6 +10,9 @@ import { highlight } from './highlight.js'
 
 const batch = 20
 
+// An entry this large costs the Worker more to render than any so far.
+const heavy = 512 * 1024
+
 const prefixes = {
   blog: 'src/content/blog/',
   reflections: 'src/content/claude/reflections/'
@@ -43,10 +46,13 @@ function toRecord(key, uploaded, custom) {
  * unread would hold its connection open.
  *
  * @param {object} bucket - R2 bucket, local or remote
- * @param {object} item - Listed object, its key and upload time
+ * @param {object} item - Listed object, its key, size and upload time
  * @returns {Promise<object>} Manifest record
  */
-async function readRecord(bucket, { key, uploaded }) {
+async function readRecord(bucket, { key, size, uploaded }) {
+  if (size > heavy) {
+    console.warn(`${key} is ${Math.round(size / 1024)} KiB, check its page`)
+  }
   const object = await bucket.head(key)
   const record = toRecord(key, uploaded, object.customMetadata)
   const declared = record.features?.includes('syntax:code')

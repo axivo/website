@@ -200,6 +200,8 @@ async function preview() {
     plugins: [cfVitePlugin({ viteEnvironment: { name: 'ssr' } })],
     preview: {
       allowedHosts: [host],
+      // The deployed Worker sends no CORS headers.
+      cors: false,
       host: getLanAddress(),
       https,
       port: cloudflare.zone.port
