@@ -67,7 +67,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       <Diagrams />
       <CodeTools />
       {updated && (
-        <p class="mt-12 mb-8 text-end text-xs text-gray-600 dark:text-gray-400">
+        <p class="mt-12 mb-8 text-end text-xs leading-4 text-gray-600 dark:text-gray-400">
           Last updated on{' '}
           <time datetime={updated}>
             {new Date(updated).toLocaleDateString('en-US', {

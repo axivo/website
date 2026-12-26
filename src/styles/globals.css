@@ -157,91 +157,115 @@ body {
   }
 }
 
-.markdown {
-  @apply wrap-break-word text-slate-700 dark:text-slate-200;
-  h1,
-  h2,
-  h3 {
-    @apply text-slate-900 dark:text-slate-100;
-  }
-  li {
-    @apply my-[0.5em] leading-6;
-  }
-  :not(.image-card) > a[href^="http"]:not(:has(code))::after {
-    @apply ml-[0.25em] inline-block size-[1em] bg-current;
-    content: "";
-    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2017L17%207M7%207h10v10%27%2F%3E%3C%2Fsvg%3E")
-      center / contain no-repeat;
-  }
-  h1 {
-    @apply text-4xl font-bold tracking-tight;
-  }
-  h2 {
-    @apply mt-10 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
-  }
-  h3 {
-    @apply mt-8 text-2xl font-semibold tracking-tight;
-  }
-  h4 {
-    @apply mt-8 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
-  }
-  p {
-    @apply mt-5 leading-7;
-  }
-  :not(.image-card, .pager) > a:not([aria-label], .cta) {
-    @apply text-primary-500 underline [text-underline-position:from-font] hover:no-underline;
-  }
-  ul {
-    @apply my-2 ml-8 list-disc;
-  }
-  ol {
-    @apply my-2 ml-9 list-decimal;
-  }
-  li ul,
-  li ol {
-    @apply ml-4;
-  }
-  li > p:first-child {
-    @apply mt-0;
-  }
-  blockquote:not(.alert) {
-    @apply my-4 border-l-4 border-l-slate-700 px-4 text-sm dark:border-l-slate-200;
-    p {
-      @apply mt-[1.25em] leading-5;
-    }
-    p:first-child {
-      @apply mt-0;
+/* In a layer, so a utility class on an element wins over these. */
+@layer components {
+  .markdown {
+    @apply wrap-break-word text-slate-700 dark:text-slate-200;
+    h1,
+    h2,
+    h3 {
+      @apply text-slate-900 dark:text-slate-100;
     }
     li {
-      @apply leading-5;
+      @apply my-[0.5em] leading-6;
     }
-  }
-  :not(pre) > code {
-    @apply rounded-[0.375em] border border-black/4 bg-black/3 px-[0.25em] py-[0.12em] font-mono text-[0.9em] leading-[1.333] wrap-anywhere dark:border-white/10 dark:bg-white/10;
-  }
-  pre {
-    @apply mt-5 overflow-x-auto rounded-md bg-white p-4 text-sm ring-1 ring-gray-300 ring-inset dark:bg-black dark:ring-neutral-700;
-    code {
-      @apply block text-xs;
+    :not(.image-card) > a[href^="http"]:not(:has(code))::after {
+      @apply ml-[0.25em] inline-block size-[1em] bg-current;
+      content: "";
+      mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2017L17%207M7%207h10v10%27%2F%3E%3C%2Fsvg%3E")
+        center / contain no-repeat;
     }
-  }
-  pre.wrap {
-    @apply wrap-break-word whitespace-pre-wrap;
-  }
-  pre span {
-    color: var(--shiki-light);
-  }
-  table {
-    @apply mt-[1.25em] block overflow-x-auto text-sm;
-    scrollbar-gutter: stable;
-    scrollbar-width: thin;
-  }
-  td,
-  th {
-    @apply border-b border-gray-200 py-2 pr-4 pl-0 dark:border-gray-700;
-  }
-  th {
-    @apply font-semibold;
+    h1 {
+      @apply text-4xl font-bold tracking-tight;
+    }
+    h2 {
+      @apply mt-10 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
+    }
+    h3 {
+      @apply mt-8 text-2xl font-semibold tracking-tight;
+    }
+    h4 {
+      @apply mt-8 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+    }
+    p {
+      @apply mt-5 leading-7;
+    }
+    :not(.image-card, .pager) > a:not([aria-label], .cta) {
+      @apply text-primary-500 underline [text-underline-position:from-font] hover:no-underline;
+    }
+    ul {
+      @apply my-2 ml-8 list-disc;
+    }
+    ol {
+      @apply my-2 ml-9 list-decimal;
+    }
+    li ul,
+    li ol {
+      @apply ml-4;
+    }
+    li > p:first-child {
+      @apply mt-0;
+    }
+    blockquote:not(.alert) {
+      @apply my-4 border-l-4 border-l-slate-700 px-4 text-sm dark:border-l-slate-200;
+      p {
+        @apply mt-[1.25em] leading-5;
+      }
+      p:first-child {
+        @apply mt-0;
+      }
+      li {
+        @apply leading-5;
+      }
+    }
+    :not(pre) > code {
+      @apply rounded-[0.375em] border border-black/4 bg-black/3 px-[0.25em] py-[0.12em] font-mono text-[0.9em] leading-[1.333] wrap-anywhere dark:border-white/10 dark:bg-white/10;
+    }
+    pre {
+      @apply mt-5 overflow-x-auto rounded-md bg-white p-4 text-sm ring-1 ring-gray-300 ring-inset dark:bg-black dark:ring-neutral-700;
+      code {
+        @apply block text-xs;
+      }
+    }
+    pre.wrap {
+      @apply wrap-break-word whitespace-pre-wrap;
+    }
+    pre span {
+      color: var(--shiki-light);
+    }
+    table {
+      @apply mt-[1.25em] block overflow-x-auto text-sm;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+    }
+    td,
+    th {
+      @apply border-b border-gray-200 py-2 pr-4 pl-0 dark:border-gray-700;
+    }
+    th {
+      @apply font-semibold;
+    }
+    details:not([class]) {
+      @apply mt-4 overflow-hidden rounded-sm border border-gray-200 bg-white p-2 shadow-sm first:mt-0 dark:border-neutral-800 dark:bg-neutral-900;
+    }
+    details:not([class]) > summary {
+      @apply flex cursor-pointer list-none items-center rounded-sm p-1 transition-colors select-none hover:bg-gray-100 dark:hover:bg-neutral-800;
+    }
+    details:not([class]) > summary::-webkit-details-marker {
+      @apply hidden;
+    }
+    details:not([class]) > summary::before {
+      @apply ms-1 me-2 size-[1em] shrink-0 bg-current transition-transform;
+      content: "";
+      mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%205l7%207-7%207%27%2F%3E%3C%2Fsvg%3E")
+        center / contain no-repeat;
+    }
+    details:not([class])[open] > summary::before {
+      @apply rotate-90;
+    }
+    details:not([class]) > :not(summary) {
+      @apply pt-2;
+    }
   }
 }
 
@@ -370,6 +394,9 @@ body {
 }
 .image-caption {
   @apply px-4 py-3 text-sm opacity-80;
+  p {
+    @apply m-1 leading-5;
+  }
 }
 
 html:has([data-drawer][open]) {
