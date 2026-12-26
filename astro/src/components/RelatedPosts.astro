@@ -2,6 +2,7 @@
 /**
  * @fileoverview Entries related to the one above, as two cards.
  */
+import Description from '@/components/Description.astro'
 import Heading from '@/components/Heading.astro'
 import Icon from '@/components/Icon.astro'
 import Card from '@/components/mdx/Card.astro'
@@ -20,12 +21,9 @@ const { posts, title } = Astro.props
     {posts.map((post) => (
       <Card title={post.data.title} href={post.href}>
         <div class="relative max-h-20 overflow-hidden after:absolute after:inset-x-0 after:bottom-0 after:h-20 after:bg-linear-to-b after:from-transparent after:to-white dark:after:to-neutral-800">
-          <p>
-            <strong>
-              {formatDate(post.id.split('/').slice(0, 3).join('/'))}
-            </strong>{' '}
-            — {post.data.description}
-          </p>
+          <Description
+            text={`**${formatDate(post.id.split('/').slice(0, 3).join('/'))}** — ${post.data.description ?? ''}`}
+          />
         </div>
       </Card>
     ))}

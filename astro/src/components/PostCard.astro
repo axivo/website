@@ -2,6 +2,7 @@
 /**
  * @fileoverview One entry in a list.
  */
+import Description from '@/components/Description.astro'
 import Meta from '@/components/Meta.astro'
 
 const { collection, post } = Astro.props
@@ -30,7 +31,11 @@ const pill =
       ))}
     </div>
   )}
-  {description && <p class="!my-4">{description}</p>}
+  {description && (
+    <div class="[&_p]:!my-4">
+      <Description text={description} />
+    </div>
+  )}
   <a class="cta !mt-0 !px-4 !py-1.5 !text-sm" href={post.href}>
     Read more <span>→</span>
   </a>

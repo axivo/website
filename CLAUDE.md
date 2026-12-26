@@ -57,6 +57,7 @@ Check these still hold before changing how entries are rendered, cached or publi
     ├── components/
     │   ├── Breadcrumbs.astro               Bar below the navbar with the page path and the Explore menu
     │   ├── CodeTools.astro                 Copy and word wrap buttons on code blocks
+    │   ├── Description.astro               An entry description with its Markdown drawn
     │   ├── Diagrams.astro                  Draws the Mermaid blocks of a page
     │   ├── DocsPage.astro                  A content entry rendered with its section's sidebar and path
     │   ├── DrawerTree.astro                Expandable tree of the phone menu: a section's tabs inside a section, the whole site elsewhere

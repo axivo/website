@@ -1,0 +1,18 @@
+---
+/**
+ * @fileoverview An entry description, with its Markdown drawn. One that does
+ * not parse shows as written.
+ */
+import EntryNode from '@/components/EntryNode.astro'
+import { toHast } from '@/lib/markdown.js'
+
+const { text } = Astro.props
+let nodes
+try {
+  nodes = (await toHast(text)).children
+} catch {
+  console.warn(`Description that does not parse: ${text}`)
+}
+---
+
+{nodes ? nodes.map((node) => <EntryNode node={node} />) : <p>{text}</p>}

@@ -80,4 +80,4 @@ function rehypeLinks() {
   }
 }
 
-export { outside, rehypeLinks, remarkMedia }
+export { outside, rehypeLinks, remarkMedia, setSource }
