@@ -1,0 +1,49 @@
+---
+/**
+ * @fileoverview Copy and word wrap buttons on code blocks.
+ */
+---
+
+<script>
+  const button =
+    'cursor-pointer rounded-md border border-gray-300 bg-(--page-bg) p-1.5 text-sm dark:border-neutral-700'
+  const icons = {
+    copied: '<path d="m4 12 5 5L20 6"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    wrap: '<path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4m0 0 3-3m-3 3 3 3M4 18h5"/>'
+  }
+  const draw = (name: keyof typeof icons) =>
+    `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icons[name]}</svg>`
+  const create = (title: string, name: keyof typeof icons, extra = '') => {
+    const element = document.createElement('button')
+    element.type = 'button'
+    element.title = title
+    element.setAttribute('aria-label', title)
+    element.className = `${button} ${extra}`
+    element.innerHTML = draw(name)
+    return element
+  }
+  document.querySelectorAll<HTMLPreElement>('.markdown pre').forEach((pre) => {
+    const frame = document.createElement('div')
+    const bar = document.createElement('div')
+    const wrap = create('Toggle word wrap', 'wrap', 'md:hidden')
+    const copy = create('Copy code', 'copy')
+    frame.className = 'group relative'
+    bar.className =
+      'absolute top-2 right-2 flex gap-1 opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100'
+    pre.tabIndex = 0
+    wrap.addEventListener('click', () => pre.classList.toggle('wrap'))
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '')
+      } catch {
+        return
+      }
+      copy.innerHTML = draw('copied')
+      setTimeout(() => (copy.innerHTML = draw('copy')), 1000)
+    })
+    bar.append(wrap, copy)
+    pre.replaceWith(frame)
+    frame.append(pre, bar)
+  })
+</script>

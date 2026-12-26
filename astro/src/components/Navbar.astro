@@ -5,6 +5,7 @@
  * Below the medium breakpoint the menus, search, page tree and theme move into a
  * full screen drawer.
  */
+import DrawerTree from '@/components/DrawerTree.astro'
 import Icon from '@/components/Icon.astro'
 import Search from '@/components/Search.astro'
 import Sidebar from '@/components/Sidebar.astro'
@@ -143,24 +144,28 @@ const entry =
           >
             Search…
           </button>
-          <ul class="flex flex-col gap-1">
-            {links.map((item) => (
-              <li>
-                <a
-                  class={row}
-                  href={item.href}
-                  aria-current={item === current ? 'page' : undefined}
-                >
-                  {item.title}
-                </a>
-                {item === current && nodes && (
-                  <div class="ml-3 border-l border-gray-200 pl-3 dark:border-neutral-800">
-                    <Sidebar nodes={nodes} />
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+          {section ? (
+            <ul class="flex flex-col gap-1">
+              {links.map((item) => (
+                <li>
+                  <a
+                    class={row}
+                    href={item.href}
+                    aria-current={item === current ? 'page' : undefined}
+                  >
+                    {item.title}
+                  </a>
+                  {item === current && nodes && (
+                    <div class="ml-3 border-l border-gray-200 pl-3 dark:border-neutral-800">
+                      <Sidebar nodes={nodes} />
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <DrawerTree />
+          )}
         </div>
         <div class="border-t border-gray-200 p-4 dark:border-neutral-800">
           <ThemeSwitch />

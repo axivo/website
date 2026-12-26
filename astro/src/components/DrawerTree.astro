@@ -1,0 +1,35 @@
+---
+/**
+ * @fileoverview The whole site as expandable groups, for the phone menu of
+ * pages outside a section.
+ */
+import { getCollection } from 'astro:content'
+import Sidebar from '@/components/Sidebar.astro'
+import { section as claude } from '@/config/claude.js'
+import { section as cluster } from '@/config/cluster.js'
+import { navigation } from '@/config/menu.js'
+import { buildTree } from '@/lib/tree.js'
+
+const build = async (collection, section) => {
+  const entries = await getCollection(collection)
+  return section.navigation.map((item) => {
+    const tab = item.href.split('/').pop()
+    const pages = entries.filter((entry) => entry.id.split('/')[0] === tab)
+    return {
+      children: pages.length
+        ? buildTree(pages, `/${section.path}`, section)
+        : [{ href: item.href, title: 'Home' }],
+      title: item.title
+    }
+  })
+}
+const projects = navigation.flatMap((item) => item.items ?? [])
+const nodes = [
+  { children: [{ href: '/blog', title: 'Home' }], title: 'Blog' },
+  { children: projects, title: 'Projects' },
+  { children: await build('claude', claude), title: 'Claude' },
+  { children: await build('cluster', cluster), title: cluster.title }
+]
+---
+
+<Sidebar nodes={nodes} collapsed />

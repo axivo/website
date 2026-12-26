@@ -65,7 +65,7 @@ body {
 }
 
 .markdown {
-  @apply text-slate-700 dark:text-slate-300;
+  @apply wrap-break-word text-slate-700 dark:text-slate-300;
   h1,
   h2,
   h3 {
@@ -86,6 +86,9 @@ body {
   h3 {
     @apply mt-8 mb-3 text-2xl font-semibold;
   }
+  h4 {
+    @apply mt-8 text-xl font-semibold text-slate-900 dark:text-slate-100;
+  }
   p {
     @apply mt-5 leading-7;
   }
@@ -99,10 +102,13 @@ body {
     @apply mt-2 ml-6 list-decimal;
   }
   :not(pre) > code {
-    @apply rounded-md border border-black/5 bg-black/5 px-1 py-0.5 font-mono text-[0.9em] dark:border-white/10 dark:bg-white/10;
+    @apply rounded-md border border-black/5 bg-black/5 px-1 py-0.5 font-mono text-[0.9em] wrap-anywhere dark:border-white/10 dark:bg-white/10;
   }
   pre {
     @apply mt-5 overflow-x-auto rounded-xl border border-black/5 p-4 text-sm dark:border-white/10;
+  }
+  pre.wrap {
+    @apply wrap-break-word whitespace-pre-wrap;
   }
   pre span {
     color: var(--shiki-light);

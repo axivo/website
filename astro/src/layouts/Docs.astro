@@ -3,8 +3,10 @@
  * @fileoverview Documentation page: sidebar, content and table of contents.
  */
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import CodeTools from '@/components/CodeTools.astro'
 import Diagrams from '@/components/Diagrams.astro'
 import Icon from '@/components/Icon.astro'
+import Pager from '@/components/Pager.astro'
 import Sidebar from '@/components/Sidebar.astro'
 import ThemeSwitch from '@/components/ThemeSwitch.astro'
 import Base from '@/layouts/Base.astro'
@@ -18,7 +20,8 @@ const {
   section,
   separator,
   source,
-  trail
+  trail,
+  updated
 } = Astro.props
 const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
 ---
@@ -63,6 +66,19 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
     <article class="markdown min-w-0 grow px-6 py-6 md:px-12">
       <slot />
       <Diagrams />
+      <CodeTools />
+      {updated && (
+        <p class="mt-12 mb-8 text-end text-xs text-gray-600 dark:text-gray-400">
+          Last updated on{' '}
+          <time datetime={updated}>
+            {new Date(updated).toLocaleDateString('en-US', {
+              dateStyle: 'long',
+              timeZone: 'UTC'
+            })}
+          </time>
+        </p>
+      )}
+      <Pager nodes={nodes} />
     </article>
     <nav
       class="sticky top-[97px] h-[calc(100dvh-97px)] w-64 shrink-0 overflow-y-auto p-4 text-sm max-xl:hidden"
@@ -86,11 +102,23 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
       >
         Question? Give us feedback ↗
       </a>
+      <button
+        class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-500 hover:text-current"
+        type="button"
+        data-top
+      >
+        Scroll to top ↑
+      </button>
     </nav>
   </div>
 </Base>
 
 <script>
+  const top = document.querySelector('[data-top]')
+  const show = () => top?.classList.toggle('invisible', window.scrollY === 0)
+  top?.addEventListener('click', () => scrollTo({ behavior: 'smooth', top: 0 }))
+  addEventListener('scroll', show, { passive: true })
+  show()
   const toggle = document.querySelector('[data-sidebar-toggle]')
   toggle?.addEventListener('click', () => {
     const closed =

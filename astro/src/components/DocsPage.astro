@@ -24,6 +24,7 @@ const trail = [home, ...(findTrail(nodes, url) ?? [])]
 <Docs
   source={entry.body}
   trail={trail}
+  updated={import.meta.env.TIMESTAMPS?.[entry.filePath]}
   title={`${entry.data.seoTitle ?? entry.data.title} – ${section.title}`}
   separator="|"
   description={

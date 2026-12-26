@@ -3,7 +3,7 @@
  * @fileoverview Section sidebar. Folders nest by rendering this component
  * again.
  */
-const { nodes, level = 0 } = Astro.props
+const { collapsed = false, nodes, level = 0 } = Astro.props
 const pathname = Astro.url.pathname.replace(/\/$/, '')
 const contains = (node) =>
   node.href === pathname || Boolean(node.children?.some(contains))
@@ -18,7 +18,7 @@ const contains = (node) =>
   {nodes.map((node) => (
     <li>
       {node.children ? (
-        <details open={level === 0 || contains(node)}>
+        <details open={(level === 0 && !collapsed) || contains(node)}>
           <summary class="flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800">
             {node.href ? (
               <a class="grow" href={node.href}>
@@ -34,7 +34,11 @@ const contains = (node) =>
               ›
             </span>
           </summary>
-          <Astro.self nodes={node.children} level={level + 1} />
+          <Astro.self
+            collapsed={collapsed}
+            nodes={node.children}
+            level={level + 1}
+          />
         </details>
       ) : (
         <a
