@@ -12,6 +12,7 @@ import PostList from '@/components/PostList.astro'
 import RelatedPosts from '@/components/RelatedPosts.astro'
 import { pageSize, profiles } from '@/config/posts.js'
 import Docs from '@/layouts/Docs.astro'
+import { stripModules } from '@/lib/markdown.js'
 import {
   formatDate,
   getCrumbs,
@@ -103,7 +104,7 @@ const schema =
     kind === 'tags'
       ? null
       : kind === 'front'
-        ? source
+        ? stripModules(source)
         : entry && toFrontmatter(post.data) + entry.source
   }
   trail={trail}

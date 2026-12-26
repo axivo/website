@@ -29,6 +29,25 @@ const processor = unified()
   .freeze()
 
 /**
+ * Cuts the imports and exports out of a file of this repository. They are code
+ * of the site, no use to somebody reading a copy of the page.
+ *
+ * @param {string} source - MDX file
+ * @returns {string} File without them
+ */
+function stripModules(source) {
+  const nodes = processor
+    .parse(source)
+    .children.filter((node) => node.type === 'mdxjsEsm')
+  return nodes.reduceRight(
+    (text, { position }) =>
+      text.slice(0, position.start.offset) +
+      text.slice(position.end.offset).replace(/^\n+/, ''),
+    source
+  )
+}
+
+/**
  * Parses an entry body into HTML nodes. Components stay as their own nodes.
  *
  * @param {string} body - Entry body, without its title heading
@@ -48,4 +67,4 @@ function toBody(text) {
   return text.replace(/^# .*\n+/, '')
 }
 
-export { toBody, toHast }
+export { stripModules, toBody, toHast }

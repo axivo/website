@@ -5,6 +5,7 @@
 import { getCollection, render } from 'astro:content'
 import { components } from '@/components/mdx/index.js'
 import Docs from '@/layouts/Docs.astro'
+import { stripModules } from '@/lib/markdown.js'
 import { buildTree, findTrail } from '@/lib/tree.js'
 
 const { collection, entry, section } = Astro.props
@@ -14,7 +15,7 @@ const files = import.meta.glob('/src/content/**/*.mdx', {
   import: 'default',
   query: '?raw'
 })
-const source = await files[`/${entry.filePath}`]()
+const source = stripModules(await files[`/${entry.filePath}`]())
 const tab = entry.id.split('/')[0]
 const entries = await getCollection(collection)
 const nodes = buildTree(

@@ -8,11 +8,6 @@ import Icon from '@/components/Icon.astro'
 import { entry, panel } from '@/components/menu.js'
 
 const { trail, source } = Astro.props
-// The imports under the header are paths of this repository, no use to a reader.
-const text = source?.replace(
-  /^(---\n[\s\S]*?\n---\n\n?)(?:import .*\n)+\n?/,
-  '$1'
-)
 ---
 
 <div class="sticky top-16 z-20 w-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800">
@@ -93,7 +88,7 @@ const text = source?.replace(
     </details>
   </div>
 </div>
-<template id="page-source">{text}</template>
+<template id="page-source">{source}</template>
 
 <script>
   const template = document.querySelector<HTMLTemplateElement>('#page-source')
