@@ -2,13 +2,16 @@
 /**
  * @fileoverview Inline variable shown as code, link or both.
  */
+import { outside } from '@/plugins/media.js'
+
 const { code, href } = Astro.props
+const attributes = outside(href)
 ---
 
 {code ? (
   <code>
     {href ? (
-      <a href={href}>
+      <a href={href} {...attributes}>
         <slot />
       </a>
     ) : (
@@ -16,7 +19,7 @@ const { code, href } = Astro.props
     )}
   </code>
 ) : href ? (
-  <a href={href}>
+  <a href={href} {...attributes}>
     <slot />
   </a>
 ) : (

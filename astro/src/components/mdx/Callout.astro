@@ -3,6 +3,7 @@
  * @fileoverview Quote and alert boxes with an optional attribution.
  */
 import Icon from '@/components/Icon.astro'
+import { outside } from '@/plugins/media.js'
 
 const { type = 'tip', author, href } = Astro.props
 const label = type.charAt(0).toUpperCase() + type.slice(1)
@@ -19,7 +20,14 @@ const label = type.charAt(0).toUpperCase() + type.slice(1)
   <slot />
   {author && (
     <div class="mt-2 text-sm text-(--alert-color)">
-      — {href ? <a href={href}>{author}</a> : author}
+      —{' '}
+      {href ? (
+        <a href={href} {...outside(href)}>
+          {author}
+        </a>
+      ) : (
+        author
+      )}
     </div>
   )}
 </div>

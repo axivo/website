@@ -1,5 +1,6 @@
 /**
- * @fileoverview Serves the media of R2 entries from the CDN.
+ * @fileoverview Serves the media of R2 entries from the CDN, and opens links
+ * that leave the site in a new tab.
  */
 
 import { cdn } from '../config/site.js'
@@ -45,4 +46,38 @@ function remarkMedia() {
   }
 }
 
-export { remarkMedia }
+/**
+ * Gives the attributes of a link that leaves the site.
+ *
+ * @param {string} href - Link address
+ * @returns {object} Attributes, none for a link within the site
+ */
+function outside(href) {
+  return /^https?:\/\//.test(href ?? '')
+    ? { rel: 'noreferrer', target: '_blank' }
+    : {}
+}
+
+/**
+ * Rehype plugin that sends links to media to the CDN, and opens outside links
+ * in a new tab, as on the previous site.
+ *
+ * @returns {Function} Transformer
+ */
+function rehypeLinks() {
+  return (tree) => {
+    const visit = (node) => {
+      if (node.tagName === 'a' && typeof node.properties.href === 'string') {
+        node.properties.href = setSource(node.properties.href)
+        node.properties = {
+          ...outside(node.properties.href),
+          ...node.properties
+        }
+      }
+      node.children?.forEach(visit)
+    }
+    visit(tree)
+  }
+}
+
+export { outside, rehypeLinks, remarkMedia }

@@ -21,7 +21,7 @@ import { getTimestamps } from './src/lib/git.js'
 import { rehypeInlineCode, remarkMermaid } from './src/plugins/code.js'
 import { remarkAlerts } from './src/plugins/alerts.js'
 import { remarkQuotes } from './src/plugins/quotes.js'
-import { remarkMedia } from './src/plugins/media.js'
+import { rehypeLinks, remarkMedia } from './src/plugins/media.js'
 import { remarkSafe } from './src/plugins/safe.js'
 import { getLocalAccess } from './src/lib/local.js'
 
@@ -35,7 +35,7 @@ export default defineConfig({
   integrations: [mdx(), entryRedirects()],
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeInlineCode],
+      rehypePlugins: [rehypeInlineCode, rehypeLinks],
       smartypants: false,
       remarkPlugins: [
         remarkSafe,
