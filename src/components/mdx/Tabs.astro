@@ -40,6 +40,7 @@ const { items } = Astro.props
           button.tabIndex = i === index ? 0 : -1
         })
         panels.forEach((panel, i) => (panel.hidden = i !== index))
+        this.dispatchEvent(new Event('tabchange', { bubbles: true }))
       }
       // Tells a screen reader which panel each tab shows.
       const name = `tabs-${group++}`

@@ -148,8 +148,10 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
   // jump to any position still finds it.
   let last: (typeof headings)[number] | undefined
   const spy = () => {
+    // A heading of a hidden tab has no place on the page, and reads as top 0.
     const active = headings.findLast(
-      ({ heading }) => heading.getBoundingClientRect().top <= 120
+      ({ heading }) =>
+        heading.checkVisibility() && heading.getBoundingClientRect().top <= 120
     )
     // The way back up shows once the third heading of the list is reached.
     top?.classList.toggle('invisible', !active || headings.indexOf(active) < 2)
@@ -171,6 +173,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
     last = active
   }
   addEventListener('scroll', spy, { passive: true })
+  addEventListener('tabchange', spy)
   spy()
   // A long sidebar starts at the current page.
   const current = document.querySelector<HTMLElement>(
