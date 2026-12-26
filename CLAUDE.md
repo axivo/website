@@ -72,6 +72,7 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   ├── PostCard.astro                  One entry in a list
     │   ├── PostList.astro                  Entry cards with a count and, past one page, paging
     │   ├── PostRoute.astro                 Every page of a dated collection: front, date index, entry, tag index and tag
+    │   ├── RelatedPosts.astro              Cards of related entries below an entry
     │   ├── Search.astro                    Algolia DocSearch, scoped to the current section
     │   ├── Sidebar.astro                   Section sidebar
     │   ├── ThemeSwitch.astro               Light, dark or system theme selector

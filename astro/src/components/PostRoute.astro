@@ -9,6 +9,7 @@ import Icon from '@/components/Icon.astro'
 import { components } from '@/components/mdx/index.js'
 import Meta from '@/components/Meta.astro'
 import PostList from '@/components/PostList.astro'
+import RelatedPosts from '@/components/RelatedPosts.astro'
 import { pageSize, profiles } from '@/config/posts.js'
 import Docs from '@/layouts/Docs.astro'
 import {
@@ -121,11 +122,8 @@ const schema =
       <h1>{title}</h1>
       <Meta collection={collection} data={post.data} />
       <EntryNode node={entry.tree} />
-      {related.length > 0 && (
-        <Fragment>
-          <h2>{collection.related}</h2>
-          <PostList collection={collection} posts={related} />
-        </Fragment>
+      {related.length > 1 && (
+        <RelatedPosts posts={related} title={collection.related} />
       )}
     </Fragment>
   )}
