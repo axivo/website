@@ -1,6 +1,6 @@
 name: Feature Request
 description: Suggest an idea for this project.
-labels: ["enhancement", "triage"]
+labels: ['enhancement', 'triage']
 body:
   - type: markdown
     attributes:
@@ -17,7 +17,7 @@ body:
     attributes:
       label: Related Problem
       description: Is your feature request related to a problem?
-      value: "Please describe the related problem."
+      value: 'Please describe the related problem.'
     validations:
       required: true
   - type: textarea
