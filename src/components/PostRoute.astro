@@ -75,7 +75,12 @@ if (kind === 'front' || kind === 'date' || kind === 'tag') {
   }))
   headings = [
     ...(kind === 'front' ? ((await front.getHeadings?.()) ?? []) : []),
-    { depth: 2, slug: list.id, text: list.title },
+    // On a tag page the outline keeps the longer name.
+    {
+      depth: 2,
+      slug: list.id,
+      text: kind === 'tag' ? collection.listTitle : list.title
+    },
     ...latest
   ]
 }

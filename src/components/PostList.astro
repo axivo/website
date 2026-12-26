@@ -10,7 +10,7 @@ const shown = limit ? posts.slice(0, limit) : posts
 const summary = '!mt-1 text-sm !leading-5 text-gray-600 dark:text-gray-400'
 ---
 
-<post-list class="block" data-size={pageSize}>
+<post-list class="mb-16 block" data-size={pageSize}>
   {posts.length > pageSize && (
     <p class={summary} data-summary>
       ○ Showing 1-{pageSize} of {posts.length} entries
