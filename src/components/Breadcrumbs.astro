@@ -5,10 +5,9 @@
 import ArrowRight from '@/assets/icons/arrow-right.svg'
 import ChevronDown from '@/assets/icons/chevron-down.svg'
 import Icon from '@/components/Icon.astro'
+import { entry, panel } from '@/components/menu.js'
 
 const { trail, source } = Astro.props
-const item =
-  'hover:bg-primary-100 hover:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 flex w-full cursor-pointer items-center gap-3 px-3 py-1.5 text-left'
 ---
 
 <div class="sticky top-16 z-20 w-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800">
@@ -49,20 +48,30 @@ const item =
         Explore
         <ChevronDown class="ml-1.5 inline size-3 transition-transform in-open:rotate-180" />
       </summary>
-      <div class="absolute top-[calc(100%+0.25rem)] right-0 min-w-64 rounded-md border border-black/5 bg-(--page-bg) py-1 shadow-lg dark:border-white/20">
-        <button class={item} type="button" data-copy>
+      <div class={panel}>
+        <button
+          class:list={[entry, 'w-full cursor-pointer text-left']}
+          type="button"
+          data-copy
+        >
           <Icon name="markdown" size={24} />
-          <span>
-            <span class="block font-medium">Copy Page</span>
+          <span class="flex flex-col">
+            <span class="font-medium">Copy Page</span>
             <span class="text-xs opacity-70">
               Copy page content as Markdown
             </span>
           </span>
         </button>
-        <a class={item} href="#" target="_blank" rel="noreferrer" data-claude>
+        <a
+          class:list={[entry, 'w-full cursor-pointer text-left']}
+          href="#"
+          target="_blank"
+          rel="noreferrer"
+          data-claude
+        >
           <Icon name="claude" size={24} />
-          <span>
-            <span class="block font-medium">
+          <span class="flex flex-col">
+            <span class="font-medium">
               Open in Claude{' '}
               <Icon
                 name="link-arrow"
@@ -83,8 +92,18 @@ const item =
 
 <script>
   const template = document.querySelector<HTMLTemplateElement>('#page-source')
+  const menu = document.querySelector('[data-copy]')?.closest('details')
   document.querySelector('[data-copy]')?.addEventListener('click', () => {
-    navigator.clipboard.writeText(template?.content.textContent ?? '')
+    // Entries keep their title apart from the text, so it goes back on top.
+    const text = template?.content.textContent ?? ''
+    const title = document.querySelector('h1')?.textContent?.trim()
+    navigator.clipboard.writeText(
+      title && !/^# /m.test(text) ? `# ${title}\n\n${text}` : text
+    )
+    menu?.removeAttribute('open')
+  })
+  document.querySelector('[data-claude]')?.addEventListener('click', () => {
+    menu?.removeAttribute('open')
   })
   const claude = document.querySelector<HTMLAnchorElement>('[data-claude]')
   if (claude) {

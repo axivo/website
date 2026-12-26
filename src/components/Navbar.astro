@@ -8,6 +8,7 @@
 import ChevronDown from '@/assets/icons/chevron-down.svg'
 import DrawerTree from '@/components/DrawerTree.astro'
 import Icon from '@/components/Icon.astro'
+import { entry, panel } from '@/components/menu.js'
 import Search from '@/components/Search.astro'
 import Sidebar from '@/components/Sidebar.astro'
 import ThemeSwitch from '@/components/ThemeSwitch.astro'
@@ -23,10 +24,6 @@ const current = links
   .sort((a, b) => b.href.length - a.href.length)[0]
 const link =
   'text-sm whitespace-nowrap text-slate-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-gray-100 aria-[current]:transition-none dark:text-slate-400 dark:hover:text-slate-200'
-const panel =
-  'absolute top-[calc(100%+0.25rem)] right-0 z-30 min-w-64 rounded-md border border-black/5 bg-(--page-bg) py-1 text-sm shadow-lg dark:border-white/20'
-const entry =
-  'hover:bg-primary-100 hover:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 flex items-center gap-3 px-3 py-1.5 text-gray-800 transition-colors dark:text-gray-100'
 ---
 
 <header class="sticky top-0 z-30 w-full print:hidden">

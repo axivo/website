@@ -80,6 +80,7 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   ├── Sidebar.astro                   Section sidebar
     │   ├── ThemeSwitch.astro               Light, dark or system theme selector
     │   ├── code-theme.js                   Code colors of both themes
+    │   ├── menu.js                         Looks of the drop down menus
     │   └── mdx/
     │       ├── Banner.astro                Text beside a theme-aware image, inside a content page
     │       ├── Bleed.astro                 Block wider than the text around it
