@@ -188,16 +188,16 @@ body {
       @apply mt-8 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
     }
     p {
-      @apply mt-5 leading-7;
+      @apply mt-[1.25em] leading-7;
     }
     :not(.image-card, .pager) > a:not([aria-label], .cta) {
       @apply text-primary-500 underline [text-underline-position:from-font] hover:no-underline;
     }
     ul {
-      @apply my-2 ml-8 list-disc;
+      @apply my-[0.5em] ml-8 list-disc;
     }
     ol {
-      @apply my-2 ml-9 list-decimal;
+      @apply my-[0.5em] ml-9 list-decimal;
     }
     li ul,
     li ol {
