@@ -1,10 +1,3 @@
-/**
- * @fileoverview Worker configuration.
- *
- * The Worker serves axivo.com; its domain is set in the dashboard. The bucket is
- * simulated on this computer during local development. A deployed Worker binds
- * the real bucket, and its routes only read it.
- */
 export default {
   worker: {
     name: 'website',
