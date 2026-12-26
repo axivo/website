@@ -14,7 +14,7 @@ I'm a site reliability engineer specialized in:
 - Advanced GitHub actions based on JS code
 - Helm charts
 - IaC for Kubernetes clusters
-- Next.js/Nextra static websites
+- Astro websites
 
 ## Architecture
 
@@ -220,7 +220,7 @@ Four layers, each with a distinct purpose. Listed in order of how a request enco
 
 - Cloudflare zone CDN — configured via a Cache Rule in the Cloudflare dashboard
   - First layer a request hits, stores responses at the PoP keyed by URL
-  - Cache Rule expression matches `axivo.com`; its `/_next`, `/__internal` and `?_rsc=` exclusions date from Next.js and match nothing now
+  - Cache Rule expression matches `axivo.com`; its `/_next`, `/__internal` and `?_rsc=` exclusions belong to the previous site and match nothing now
   - Edge TTL set to "Use cache-control header if present" — the rule trusts the Worker's emitted cache-control as the policy, rather than overriding it from the dashboard
   - On hit, the Worker is not invoked and the CDN responds directly — the dominant path for warm sitemap traffic
 - `caches.default` — managed by `src/lib/cache.js`
@@ -248,7 +248,7 @@ The Worker is the authoritative source for cache policy of its answers, and `pub
 - Status table in `src/lib/policy.js`
   - 60s for 404/410, 24h for 301/307/308, no-store for 302, 15s for 500 and 504, 30s for 502 and 503
   - An answer that says `no-store|no-cache|private` keeps saying so
-- No `Vary` rewrite — the Next.js site needed one for its RSC variants; Astro answers one variant per address, so there is nothing to normalize
+- No `Vary` rewrite — the previous site needed one for its RSC variants; Astro answers one variant per address, so there is nothing to normalize
 - `/og` images — `public, s-maxage=86400` and `x-robots-tag: noindex`. The same URL always draws the same image, since the title and description are in the query
 - `/metadata` — only the `output=tags` response is cached, for a day, and only when the manifest exists. Lists and single entries are read fresh
 - HEAD as GET — HEAD shares the cache entry of GET and drops the body, so monitoring and health checks see consistent latency
