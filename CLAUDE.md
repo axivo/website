@@ -255,6 +255,7 @@ The Worker is the authoritative source for cache policy of its answers, and `pub
 - Unknown URLs answer a real 404 with the not-found page
   - Moved URLs redirect by rule: `public/_redirects`, and old `year/month/slug` entry addresses in `getPage` of `src/lib/posts.js`
   - Folders without an index page redirect to their section page
+- A redirect below `/claude` or `/k3s-cluster` needs its own rule in `public/_headers`, or it is kept a year like a page; `test/headers.test.js` checks this
 - Any host other than `axivo.com` answers `x-robots-tag: noindex`
 
 ### Rendering
