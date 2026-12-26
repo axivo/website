@@ -42,7 +42,7 @@ test('a shallow clone is completed before dates are read', () => {
   rmSync(root, { recursive: true })
 })
 
-test('an unchanged page keeps the date of the previous site', () => {
+test('an unchanged page keeps its date from before the migration', () => {
   const [path, { date }] = Object.entries(snapshot)[0]
   assert.equal(getTimestamps()[path], date)
 })

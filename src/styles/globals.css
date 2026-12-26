@@ -370,7 +370,7 @@ html:has([data-drawer][open]) {
   overflow: hidden;
 }
 
-/* Crossfades from one page to the next, as the previous site did. */
+/* Crossfades from one page to the next, so a change of page does not flash. */
 @view-transition {
   navigation: auto;
 }

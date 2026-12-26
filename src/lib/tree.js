@@ -40,8 +40,7 @@ function buildTree(entries, base, { labels = {}, order: first = {} } = {}) {
 }
 
 /**
- * Orders each folder as the old site does: listed names first, then pages,
- * then folders.
+ * Orders each folder for reading: listed names first, then pages, then folders.
  *
  * @param {object[]} nodes - Nodes of the tab
  * @param {object} first - Folder path to names that lead it

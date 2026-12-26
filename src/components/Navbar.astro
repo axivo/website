@@ -139,8 +139,8 @@ const link =
 
 <script>
   // A folder with a page of its own, a date, leads there and the menu stays
-  // open. On that page its name only opens and closes it, as on the previous
-  // site. Clicks meant for a new tab are left alone.
+  // open. On that page its name only opens and closes it, since loading the
+  // same page again would show nothing new. Clicks for a new tab are left alone.
   const drawer = document.querySelector('[data-drawer]')
   const trim = (path: string) => path.replace(/\/$/, '')
   document.addEventListener('click', (event) => {

@@ -2,8 +2,8 @@
  * @fileoverview Loads sample entries into the local R2 bucket.
  *
  * Reads a folder laid out like the bucket, with a `.meta.json` file beside each
- * entry, then writes the metadata manifests the way the old site's prebuild
- * does. Only the simulated bucket under `.cloudflare/state` is written.
+ * entry, then writes the metadata manifests from them, so local pages have lists to
+ * show. Only the simulated bucket under `.cloudflare/state` is written.
  *
  * Usage: node scripts/seed.js <folder>
  */
