@@ -50,13 +50,13 @@ Check these still hold before changing how entries are rendered, cached or publi
 │   └── seed.js                             Loads sample entries into the local R2 bucket
 └── src/
     ├── assets/fonts/                       Fonts of the site and the social card
+    ├── assets/icons/                       Arrows of menus, pager, sidebar and path, imported as components
     ├── content.config.js                   Collections of the pages built ahead of time
     ├── content/                            MDX content: claude/, k3s-cluster/, pages/ (collection front pages)
     ├── middleware.js                       Applies the site's header policy to server answers
     ├── worker.js                           Worker entry: the Astro handler behind the page caches
     ├── components/
     │   ├── Breadcrumbs.astro               Bar below the navbar with the page path and the Explore menu
-    │   ├── Chevron.astro                   Arrow of the navbar and Explore menus, turned while open
     │   ├── CodeTools.astro                 Copy and word wrap buttons on code blocks
     │   ├── Description.astro               An entry description with its Markdown drawn
     │   ├── Diagrams.astro                  Draws the Mermaid blocks of a page

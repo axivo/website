@@ -2,6 +2,7 @@
 /**
  * @fileoverview Links to the pages before and after this one, in sidebar order.
  */
+import ArrowRight from '@/assets/icons/arrow-right.svg'
 const { nodes } = Astro.props
 const pathname = Astro.url.pathname.replace(/\/$/, '')
 const flatten = (list) =>
@@ -21,44 +22,14 @@ const link =
   <div class="pager mb-8 flex items-center border-t border-gray-200 pt-8 dark:border-neutral-800 print:hidden">
     {previous && (
       <a class:list={[link, 'pe-4']} href={previous.href}>
-        <svg
-          class="shrink-0 rotate-180"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          height="20"
-          width="20"
-          aria-hidden="true"
-        >
-          <path
-            d="M9 5l7 7-7 7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <ArrowRight class="size-5 shrink-0 rotate-180" />
         {previous.title}
       </a>
     )}
     {next && (
       <a class:list={[link, 'ms-auto ps-4 text-end']} href={next.href}>
         {next.title}
-        <svg
-          class="shrink-0"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          height="20"
-          width="20"
-          aria-hidden="true"
-        >
-          <path
-            d="M9 5l7 7-7 7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <ArrowRight class="size-5 shrink-0" />
       </a>
     )}
   </div>

@@ -3,6 +3,7 @@
  * @fileoverview Section sidebar. Folders nest by rendering this component
  * again.
  */
+import ArrowRight from '@/assets/icons/arrow-right.svg'
 const { collapsed = false, nodes, level = 0 } = Astro.props
 const pathname = Astro.url.pathname.replace(/\/$/, '')
 const contains = (node) =>
@@ -42,12 +43,7 @@ const contains = (node) =>
             ) : (
               node.title
             )}
-            <span
-              class="transition-transform [details[open]>summary>&]:rotate-90"
-              aria-hidden="true"
-            >
-              ›
-            </span>
+            <ArrowRight class="size-4.5 shrink-0 p-0.5 transition-transform [details[open]>summary>&]:rotate-90" />
           </summary>
           <Astro.self
             collapsed={collapsed}

@@ -2,7 +2,8 @@
 /**
  * @fileoverview Bar below the navbar with the page path and the Explore menu.
  */
-import Chevron from '@/components/Chevron.astro'
+import ArrowRight from '@/assets/icons/arrow-right.svg'
+import ChevronDown from '@/assets/icons/chevron-down.svg'
 import Icon from '@/components/Icon.astro'
 
 const { trail, source } = Astro.props
@@ -18,7 +19,7 @@ const item =
       </li>
       {trail.map((crumb, index) => (
         <li class="flex min-w-0 items-center gap-1 last:shrink-[0.2]">
-          {index > 0 && <span aria-hidden="true">›</span>}
+          {index > 0 && <ArrowRight class="size-3.5 shrink-0" />}
           {crumb.href && index < trail.length - 1 ? (
             <a
               class="truncate hover:text-black dark:hover:text-gray-200"
@@ -43,7 +44,7 @@ const item =
     <details class="relative shrink-0" data-menu>
       <summary class="cursor-pointer list-none">
         Explore
-        <Chevron />
+        <ChevronDown class="inline size-3 transition-transform in-open:rotate-180" />
       </summary>
       <div class="absolute top-[calc(100%+0.25rem)] right-0 min-w-64 rounded-md border border-black/5 bg-(--page-bg) py-1 shadow-lg dark:border-white/20">
         <button class={item} type="button" data-copy>
