@@ -10,7 +10,7 @@ import { getComponent, isPlain, toProps } from '@/lib/jsx.js'
 const { node } = Astro.props
 const name = node.type.startsWith('mdxJsx') ? node.name : node.tagName
 const Component = getComponent(components, name)
-// A name the site lacks shows its content, as the previous site did.
+// A name the site lacks shows its content, rather than failing the page.
 const unknown = !Component && /^[A-Z]/.test(name ?? '')
 if (unknown) {
   console.warn(`Unknown component in an entry: ${name}`)

@@ -10,7 +10,7 @@ import { metadata } from '@/config/site.js'
 
 export const prerender = false
 
-// Lists and single entries are read fresh, as on the previous site.
+// Lists and single entries are read fresh.
 const fresh = { 'cache-control': 'public, max-age=0, must-revalidate' }
 const noStore = { 'cache-control': 'no-store' }
 

@@ -60,7 +60,7 @@ function outside(href) {
 
 /**
  * Rehype plugin that sends links to media to the CDN, and opens outside links
- * in a new tab, as on the previous site.
+ * in a new tab.
  *
  * @returns {Function} Transformer
  */

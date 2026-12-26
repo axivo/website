@@ -1,8 +1,7 @@
 /**
  * @fileoverview The entry lists `/metadata` answers from.
  *
- * Written in the shape the previous site's prebuild used. Highlighted code is
- * stored here, so the Worker does not highlight.
+ * Each record holds an entry's custom metadata. Highlighted code is stored here, so the Worker does not highlight.
  */
 
 import { metadata } from '../config/site.js'

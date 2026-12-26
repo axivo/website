@@ -1,6 +1,6 @@
 /**
  * @fileoverview Curly quotes for the pages of this repository. R2 entries
- * keep the characters their authors typed, as on the previous site.
+ * keep the characters their authors typed.
  */
 import smartypants from 'remark-smartypants'
 import { isOwn } from './own.js'
