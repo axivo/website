@@ -5,13 +5,13 @@
  */
 import ThemeSwitch from '@/components/ThemeSwitch.astro'
 
-const { brand, sidebar } = Astro.props
+const { bare, brand, sidebar } = Astro.props
 const year = new Date().getFullYear()
 ---
 
 <div class="bg-gray-100 pb-[env(safe-area-inset-bottom)] dark:bg-neutral-900 print:bg-transparent">
-  {!sidebar && (
-    <div class="mx-auto hidden max-w-(--content-width) px-4 py-2 md:flex">
+  {!sidebar && !bare && (
+    <div class="mx-auto flex max-w-(--content-width) px-4 py-2">
       <ThemeSwitch />
     </div>
   )}

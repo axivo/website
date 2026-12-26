@@ -294,7 +294,7 @@ body {
     counter-increment: step;
   }
   h4 {
-    @apply leading-8;
+    @apply text-2xl;
   }
   h3::before {
     @apply absolute top-0 -left-[2.6rem] flex size-8 items-center justify-center rounded-full bg-gray-100 text-base dark:bg-neutral-800;

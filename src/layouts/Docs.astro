@@ -157,6 +157,16 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
   }
   addEventListener('scroll', spy, { passive: true })
   spy()
+  // A long sidebar starts at the current page, as on the previous site.
+  const current = document.querySelector<HTMLElement>(
+    'aside [aria-current="page"]'
+  )
+  const list = current?.closest<HTMLElement>('.overflow-y-auto')
+  if (current && list) {
+    const offset =
+      current.getBoundingClientRect().top - list.getBoundingClientRect().top
+    list.scrollTop += offset - list.clientHeight / 2
+  }
   const toggle = document.querySelector('[data-sidebar-toggle]')
   toggle?.addEventListener('click', () => {
     const closed =

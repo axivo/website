@@ -13,6 +13,7 @@ import '@/styles/globals.css'
 import '@/styles/search.css'
 
 const {
+  bare,
   title,
   description,
   nodes,
@@ -102,6 +103,6 @@ const image = new URL(`/og?${card}`, Astro.site).href
     >
       <slot />
     </main>
-    <Footer brand={brand} sidebar={wide} />
+    <Footer brand={brand} sidebar={wide} bare={bare} />
   </body>
 </html>
