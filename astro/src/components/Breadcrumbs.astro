@@ -6,21 +6,21 @@ import Icon from '@/components/Icon.astro'
 
 const { trail, source } = Astro.props
 const item =
-  'hover:bg-primary-100 hover:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 block w-full cursor-pointer px-3 py-1.5 text-left'
+  'hover:bg-primary-100 hover:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 flex w-full cursor-pointer items-center gap-3 px-3 py-1.5 text-left'
 ---
 
 <div class="sticky top-16 z-20 w-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800">
   <div class="mx-auto flex max-w-(--content-width) items-center justify-between gap-4 px-6 py-1.5 text-sm text-gray-600 dark:text-gray-400">
-    <ol class="flex items-center gap-1 overflow-hidden whitespace-nowrap">
+    <ol class="flex min-w-0 items-center gap-1 whitespace-nowrap">
       <li class="shrink-0">
         <Icon name="go/GoHome" size={18} />
       </li>
       {trail.map((crumb, index) => (
-        <li class="flex items-center gap-1">
+        <li class="flex min-w-0 items-center gap-1 last:shrink-[0.2]">
           {index > 0 && <span aria-hidden="true">›</span>}
           {crumb.href && index < trail.length - 1 ? (
             <a
-              class="hover:text-black dark:hover:text-gray-200"
+              class="truncate hover:text-black dark:hover:text-gray-200"
               href={crumb.href}
             >
               {crumb.title}
@@ -28,6 +28,7 @@ const item =
           ) : (
             <span
               class:list={[
+                'truncate',
                 index === trail.length - 1 &&
                   'font-medium text-black dark:text-gray-100'
               ]}
@@ -38,16 +39,26 @@ const item =
         </li>
       ))}
     </ol>
-    <details class="relative" data-menu>
+    <details class="relative shrink-0" data-menu>
       <summary class="cursor-pointer list-none">Explore ▾</summary>
       <div class="absolute top-[calc(100%+0.25rem)] right-0 min-w-64 rounded-md border border-black/5 bg-(--page-bg) py-1 shadow-lg dark:border-white/20">
         <button class={item} type="button" data-copy>
-          <span class="block font-medium">Copy Page</span>
-          <span class="text-xs opacity-70">Copy page content as Markdown</span>
+          <Icon name="markdown" size={24} />
+          <span>
+            <span class="block font-medium">Copy Page</span>
+            <span class="text-xs opacity-70">
+              Copy page content as Markdown
+            </span>
+          </span>
         </button>
         <a class={item} href="#" target="_blank" rel="noreferrer" data-claude>
-          <span class="block font-medium">Open in Claude ↗</span>
-          <span class="text-xs opacity-70">Ask questions about this page</span>
+          <Icon name="claude" size={24} />
+          <span>
+            <span class="block font-medium">Open in Claude ↗</span>
+            <span class="text-xs opacity-70">
+              Ask questions about this page
+            </span>
+          </span>
         </a>
       </div>
     </details>

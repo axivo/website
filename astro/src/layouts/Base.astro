@@ -15,6 +15,7 @@ import '@/styles/search.css'
 const {
   title,
   description,
+  nodes,
   schema,
   section,
   separator = '-',
@@ -91,7 +92,7 @@ const image = new URL(`/og?${card}`, Astro.site).href
     >
       Skip to Content
     </a>
-    <Navbar brand={brand} section={section} />
+    <Navbar brand={brand} nodes={nodes} section={section} />
     <main
       id="content"
       class:list={[

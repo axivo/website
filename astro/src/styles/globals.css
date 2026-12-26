@@ -222,3 +222,7 @@ body {
 .image-caption {
   @apply px-4 py-3 text-sm opacity-80;
 }
+
+html:has([data-drawer][open]) {
+  overflow: hidden;
+}

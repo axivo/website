@@ -27,16 +27,13 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
   title={title}
   description={description}
   schema={schema}
+  nodes={nodes}
   section={section}
   separator={separator}
   wide
 >
   <Breadcrumbs trail={trail} source={source} />
   <div class="flex w-full max-md:flex-col">
-    <details class="px-6 py-2 md:hidden">
-      <summary class="cursor-pointer text-sm font-medium">Pages</summary>
-      <Sidebar nodes={nodes} />
-    </details>
     <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col p-4 max-md:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
       <div class="min-h-0 grow overflow-y-auto [.sidebar-collapsed_&]:invisible">
         <Sidebar nodes={nodes} />
