@@ -53,8 +53,8 @@ export default defineConfig({
   session: false,
   site: `${domain.protocol}://${domain.name}`,
   vite: {
-    // DocSearch is one 588 kB file, loaded on first use.
-    build: { chunkSizeWarningLimit: 600 },
+    // DocSearch is one large file, loaded on first use.
+    build: { chunkSizeWarningLimit: 1024 },
     define: { 'import.meta.env.TIMESTAMPS': JSON.stringify(getTimestamps()) },
     plugins: [tailwindcss()],
     server: local ? { https: local.https } : {}
