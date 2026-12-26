@@ -90,6 +90,18 @@ const { section } = Astro.props
       typed = ''
       wanted = false
     }
+    // The library swaps its input for a new one when results are slow, and the
+    // cursor would be lost with the old one.
+    document.addEventListener('focusout', ({ target }) => {
+      const old = target as HTMLElement
+      if (old.matches?.('.DocSearch-Input')) {
+        requestAnimationFrame(() => {
+          if (!old.isConnected) {
+            document.querySelector<HTMLElement>('.DocSearch-Input')?.focus()
+          }
+        })
+      }
+    })
     const open = () => load(true)
     const shortcut = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement
