@@ -165,10 +165,14 @@ body {
     @apply text-primary-500 underline underline-offset-2;
   }
   ul {
-    @apply my-2 ml-6 list-disc;
+    @apply my-2 ml-8 list-disc;
   }
   ol {
-    @apply my-2 ml-6 list-decimal;
+    @apply my-2 ml-9 list-decimal;
+  }
+  li ul,
+  li ol {
+    @apply ml-4;
   }
   li > p:first-child {
     @apply mt-0;
@@ -295,8 +299,14 @@ body {
   @apply mt-5 mb-7 block w-fit overflow-hidden rounded-2xl bg-white shadow-md dark:bg-neutral-800;
 }
 
-.file-tree {
-  @apply mt-5 w-fit rounded-lg border border-gray-200 px-4 py-2 text-sm dark:border-neutral-800;
+.markdown .file-tree {
+  @apply mx-0 mt-[1.25em] mb-0 inline-flex list-none flex-col gap-2 rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-800 select-none dark:border-neutral-800 dark:text-gray-300;
+  ul {
+    @apply mx-0 mt-1 mb-0 flex list-none flex-col gap-2;
+  }
+  li {
+    @apply my-0 leading-5;
+  }
 }
 
 .dark .steps h3::before {
