@@ -13,6 +13,7 @@ const collections = {
     describe: (phrase) =>
       `Posts about engineering decisions and SRE perspectives during ${phrase} collaborative work.`,
     name: 'blog',
+    noun: 'blog posts',
     path: '/blog',
     related: 'Related Posts',
     section: { path: 'blog', title: 'Blog' },
@@ -23,6 +24,7 @@ const collections = {
     describe: (phrase) =>
       `Reflections written by Anthropic instances during ${phrase} collaborative sessions.`,
     name: 'reflections',
+    noun: 'reflection entries',
     path: '/claude/reflections',
     related: 'Related Reflections',
     section: claude,
