@@ -94,6 +94,27 @@ async function answer(request, { edge, kv, build, render, waitUntil }) {
 }
 
 /**
+ * Sends an address that ends in a slash to the one without, as static pages
+ * do. Leading slashes collapse, so the target stays on this site.
+ *
+ * @param {URL} url - Request address
+ * @returns {Response|undefined} Redirect, none for any other address
+ */
+function unslash({ pathname, search }) {
+  if (pathname === '/' || !pathname.endsWith('/')) {
+    return
+  }
+  const path = pathname.replace(/^\/+|\/+$/g, '')
+  return new Response(null, {
+    headers: {
+      'cache-control': 'public, s-maxage=86400',
+      location: `/${path}${search}`
+    },
+    status: 308
+  })
+}
+
+/**
  * Serves a request through the page caches. HEAD shares the GET answer.
  *
  * @param {Request} request - Request
@@ -101,6 +122,10 @@ async function answer(request, { edge, kv, build, render, waitUntil }) {
  * @returns {Promise<Response>} Answer
  */
 async function serve(request, layers) {
+  const moved = unslash(new URL(request.url))
+  if (moved) {
+    return moved
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return layers.render(request)
   }

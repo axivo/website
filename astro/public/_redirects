@@ -16,3 +16,7 @@
 /:section/tutorials/handbook/* /:section/tutorials/:splat 308
 /:section/wiki/guide /:section/wiki 308
 /:section/wiki/guide/* /:section/wiki/:splat 308
+/claude/ /claude 308
+/claude/*/ /claude/:splat 308
+/k3s-cluster/ /k3s-cluster 308
+/k3s-cluster/*/ /k3s-cluster/:splat 308

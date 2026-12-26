@@ -80,3 +80,11 @@ test('a private answer is not kept', async () => {
   await get('/a')
   assert.equal(near.size, 0)
 })
+
+test('a trailing slash moves to the address without, on this site', async () => {
+  const { get, layers } = setLayers()
+  const moved = await get('//other.example/?a=1')
+  assert.equal(moved.status, 308)
+  assert.equal(moved.headers.get('location'), '/other.example?a=1')
+  assert.equal(layers.calls, 0)
+})
