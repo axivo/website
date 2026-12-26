@@ -7,6 +7,10 @@
  * Local access uses the certificate cached for the preview hostname, bound to
  * the LAN address. The certificate is only read here, never issued or renewed.
  * Without it, the servers answer on plain HTTP at localhost.
+ *
+ * `BUILD_ID` scopes the page caches to one build, so a deploy drops them. The
+ * chunk size warning is raised for DocSearch, one large file loaded on first
+ * use.
  */
 
 import cloudflare from '@astrojs/cloudflare'
@@ -53,10 +57,8 @@ export default defineConfig({
   session: false,
   site: `${domain.protocol}://${domain.name}`,
   vite: {
-    // DocSearch is one large file, loaded on first use.
     build: { chunkSizeWarningLimit: 1024 },
     define: {
-      // Scopes the page caches to one build, so a deploy drops them.
       'import.meta.env.BUILD_ID': JSON.stringify(Date.now().toString(36)),
       'import.meta.env.TIMESTAMPS': JSON.stringify(getTimestamps())
     },
