@@ -79,14 +79,9 @@ const cards = [
       Kubernetes clusters on bare-metal and virtual machines, leveraging Ansible
       automation.
     </p>
-    <a
-      class="group mt-5 inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white dark:from-blue-100 dark:to-blue-100 dark:text-black"
-      href="/k3s-cluster/wiki"
-    >
+    <a class="cta" href="/k3s-cluster/wiki">
       Get Started
-      <span class="ml-1 inline-block transition-transform group-hover:translate-x-1">
-        →
-      </span>
+      <span class="ml-1">→</span>
     </a>
   </Hero>
   <Heading
@@ -96,7 +91,7 @@ const cards = [
     <Icon name="go/GoStack" size={48} class="inline pb-1" />
     Key Technologies
   </Heading>
-  <div class="my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+  <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
     {cards.map(({ text, ...card }) => (
       <FeatureCard {...card}>{text}</FeatureCard>
     ))}

@@ -59,14 +59,9 @@ const cards = [
       profiles, persistent memory and methodologies for technical, research and
       creative work environments.
     </p>
-    <a
-      class="group mt-5 inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white dark:from-blue-100 dark:to-blue-100 dark:text-black"
-      href="/claude/wiki"
-    >
+    <a class="cta" href="/claude/wiki">
       Get Started
-      <span class="ml-1 inline-block transition-transform group-hover:translate-x-1">
-        →
-      </span>
+      <span class="ml-1">→</span>
     </a>
     <a
       class="text-primary-500 mt-5 ml-4 inline-block underline md:ml-8"
@@ -84,16 +79,16 @@ const cards = [
     <Icon name="go/GoStar" size={48} class="inline pb-1" />
     Key Features
   </Heading>
-  <div class="my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+  <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
     {cards.map((card) => (
-      <div class="flex items-center gap-8 rounded-2xl bg-white px-7 py-6 text-black shadow-md max-md:flex-col dark:bg-neutral-800 dark:text-white">
+      <div class="lift flex items-center gap-8 rounded-2xl bg-white px-7 py-6 text-black max-md:flex-col dark:bg-neutral-800 dark:text-white">
         <div class="flex flex-1 flex-col gap-2">
-          <h3 class="text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
+          <h3 class="text-slate-900 dark:text-slate-100 text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
             {card.title}
           </h3>
           <p class="opacity-80">{card.text}</p>
         </div>
-        <div class="w-32 shrink-0">
+        <div class="-mr-2 w-32 shrink-0">
           <img
             class="dark:hidden"
             src={`/claude/card-${card.image}.svg`}

@@ -61,7 +61,73 @@
 }
 
 body {
-  @apply bg-(--page-bg) text-black dark:text-neutral-100;
+  @apply bg-(--page-bg) text-black antialiased dark:text-white;
+  font-feature-settings: "rlig", "calt", "ss01";
+}
+
+/* The hero and the card grids keep the font's own shapes. */
+.plain-features {
+  font-feature-settings: initial;
+}
+
+/* Lift of a card, stronger while the pointer is on it. */
+.lift {
+  box-shadow:
+    0 8px 16px rgb(0 0 0 / 0.08),
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 0 0 1px rgb(0 0 0 / 0.03);
+  transition: box-shadow 0.3s ease;
+}
+.lift:hover {
+  box-shadow:
+    0 12px 24px rgb(0 0 0 / 0.12),
+    0 2px 4px rgb(0 0 0 / 0.06),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+}
+.dark .lift {
+  box-shadow:
+    0 8px 16px rgb(255 255 255 / 0.08),
+    0 1px 2px rgb(255 255 255 / 0.04),
+    0 0 0 1px rgb(255 255 255 / 0.03);
+}
+.dark .lift:hover {
+  box-shadow:
+    0 12px 24px rgb(255 255 255 / 0.12),
+    0 2px 4px rgb(255 255 255 / 0.06),
+    0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+/* The pill shaped button of the landing pages. */
+.cta {
+  @apply mt-[1.25em] inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] transition-all duration-300 ease-in-out select-none [text-shadow:0_1px_1px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] max-md:px-4 max-md:py-2 max-md:text-lg;
+  span {
+    @apply inline-block transition-all duration-300 ease-in-out;
+  }
+  &:hover {
+    @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-600)_67%,transparent)] brightness-[1.05];
+  }
+  &:hover span,
+  &:focus-visible span {
+    @apply translate-x-[3px];
+  }
+  &:active {
+    @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] brightness-95;
+  }
+  &:active span {
+    @apply translate-x-[5px];
+  }
+  &:focus-visible {
+    @apply outline-primary-500 outline-2 outline-offset-2;
+  }
+}
+.dark .cta {
+  @apply from-blue-100 to-blue-100 text-black shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)] [text-shadow:none];
+  &:hover {
+    @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-100)_50%,transparent)];
+  }
+  &:active {
+    @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)];
+  }
 }
 
 .markdown {

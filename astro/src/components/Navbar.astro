@@ -21,7 +21,7 @@ const current = links
   .filter((item) => `${pathname}/`.startsWith(`${item.href}/`))
   .sort((a, b) => b.href.length - a.href.length)[0]
 const link =
-  'text-sm whitespace-nowrap text-gray-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-gray-100 aria-[current]:transition-none dark:text-gray-400 dark:hover:text-gray-200'
+  'text-sm whitespace-nowrap text-slate-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-gray-100 aria-[current]:transition-none dark:text-slate-400 dark:hover:text-slate-200'
 const panel =
   'absolute top-[calc(100%+0.25rem)] right-0 z-30 min-w-64 rounded-md border border-black/5 bg-(--page-bg) py-1 text-sm shadow-lg dark:border-white/20'
 const entry =

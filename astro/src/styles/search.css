@@ -1,6 +1,7 @@
 /**
  * @fileoverview DocSearch colors and frame, following the site theme.
  */
+
 :root {
   --docsearch-focus-color: var(--color-primary-500);
   --docsearch-font-family: var(--font-sans);
