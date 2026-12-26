@@ -168,7 +168,7 @@ body {
     @apply mt-2 ml-6 list-decimal;
   }
   :not(pre) > code {
-    @apply rounded-md border border-black/5 bg-black/5 px-1 py-0.5 font-mono text-[0.9em] wrap-anywhere dark:border-white/10 dark:bg-white/10;
+    @apply rounded-[0.375em] border border-black/5 bg-black/5 px-[0.25em] py-[0.12em] font-mono text-[0.9em] wrap-anywhere dark:border-white/10 dark:bg-white/10;
   }
   pre {
     @apply mt-5 overflow-x-auto rounded-xl border border-black/5 p-4 text-sm dark:border-white/10;
@@ -208,8 +208,12 @@ body {
 
 .alert {
   @apply my-4 border-l-4 border-l-(--alert-color) px-4 text-sm leading-5;
+  > .alert-heading + p,
+  > .alert-title + p {
+    @apply mt-0;
+  }
   .alert-title {
-    @apply mt-0 mb-2 flex items-center text-base font-bold text-(--alert-color);
+    @apply mt-0 mb-2 flex items-center text-base leading-6 font-bold text-(--alert-color);
   }
   .alert-title::before {
     @apply mr-2 size-4 bg-current;

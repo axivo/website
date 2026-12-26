@@ -5,8 +5,8 @@
 const { image } = Astro.props
 ---
 
-<div class="mt-5 flex items-center gap-8 max-md:flex-col-reverse max-md:text-center">
-  <div class="flex-1 text-[clamp(1.2rem,3vw,1.4rem)] leading-normal">
+<div class="flex items-center gap-4 max-md:flex-col-reverse max-md:px-4 max-md:text-center md:gap-8 md:px-2.5">
+  <div class="flex-1 text-lg leading-normal md:text-[clamp(1.2rem,3vw,1.4rem)] [&_p]:!mt-0">
     <slot />
   </div>
   <div class="w-48 shrink-0">
