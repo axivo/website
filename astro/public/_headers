@@ -71,19 +71,35 @@
   ! Cache-Control
   Cache-Control: public, s-maxage=86400
 
-/:section/tutorials/handbook
+/claude/tutorials/handbook
   ! Cache-Control
   Cache-Control: public, s-maxage=86400
 
-/:section/tutorials/handbook/*
+/k3s-cluster/tutorials/handbook
   ! Cache-Control
   Cache-Control: public, s-maxage=86400
 
-/:section/wiki/guide
+/claude/tutorials/handbook/*
   ! Cache-Control
   Cache-Control: public, s-maxage=86400
 
-/:section/wiki/guide/*
+/k3s-cluster/tutorials/handbook/*
+  ! Cache-Control
+  Cache-Control: public, s-maxage=86400
+
+/claude/wiki/guide
+  ! Cache-Control
+  Cache-Control: public, s-maxage=86400
+
+/k3s-cluster/wiki/guide
+  ! Cache-Control
+  Cache-Control: public, s-maxage=86400
+
+/claude/wiki/guide/*
+  ! Cache-Control
+  Cache-Control: public, s-maxage=86400
+
+/k3s-cluster/wiki/guide/*
   ! Cache-Control
   Cache-Control: public, s-maxage=86400
 
