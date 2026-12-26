@@ -4,6 +4,8 @@
 
 /**
  * Turns a Mermaid code block into a paragraph the page script draws.
+ * The diagram text stays out of the syntax tree, so no later plugin rewrites
+ * its arrows.
  *
  * @returns {Function} Transformer
  */
@@ -15,7 +17,6 @@ function remarkMermaid() {
         delete node.value
         delete node.lang
         node.type = 'paragraph'
-        // Out of the syntax tree, so no later plugin rewrites the diagram's arrows.
         node.data = {
           hChildren: [{ type: 'text', value }],
           hProperties: { className: ['mermaid'] }

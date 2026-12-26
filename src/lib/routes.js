@@ -29,6 +29,7 @@ function newest(dates) {
 
 /**
  * Lists the landing pages, the documentation pages and the dated collections.
+ * A landing is as new as the newest entry below it. The home page is not.
  *
  * @returns {Promise<object[]>} Routes sorted by address
  */
@@ -75,7 +76,6 @@ async function getRoutes() {
       }))
     )
   }
-  // A landing is as new as the newest entry below it. The home page is not.
   for (const { description, route } of landings) {
     const below = routes.filter(
       (item) => route !== '/' && item.route.startsWith(`${route}/`)

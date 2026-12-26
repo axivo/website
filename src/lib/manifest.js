@@ -66,6 +66,8 @@ async function readRecord(bucket, { key, size, uploaded }) {
 /**
  * Lists the entries of a collection, oldest first. Objects are read a few at
  * a time, so thousands of entries don't wait on one another.
+ * Only `.mdx` objects count: a stray file has no date, and would break the
+ * sort of every list.
  *
  * @param {object} bucket - R2 bucket, local or remote
  * @param {string} prefix - Bucket key prefix
@@ -77,7 +79,6 @@ async function readRecords(bucket, prefix) {
   do {
     const list = await bucket.list({ cursor, prefix })
     for (let start = 0; start < list.objects.length; start += batch) {
-      // A stray file has no date, and would break the sort of every list.
       const items = list.objects
         .slice(start, start + batch)
         .filter(({ key }) => key.endsWith('.mdx'))

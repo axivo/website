@@ -4,12 +4,12 @@
 
 /**
  * Turns a literal estree node into its value. `remarkSafe` rejects the rest.
+ * The one operator `remarkSafe` lets through is the minus of a number.
  *
  * @param {object} node - Estree node
  * @returns {*} Value
  */
 function toValue(node) {
-  // The one operator `remarkSafe` lets through: the minus of a number.
   if (node.type === 'UnaryExpression') {
     return -node.argument.value
   }

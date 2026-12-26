@@ -26,6 +26,10 @@ const { items } = Astro.props
 <script>
   let group = 0
   class TabGroup extends HTMLElement {
+    /**
+     * Wires the tabs to their panels, so a screen reader knows which panel each
+     * tab shows.
+     */
     connectedCallback() {
       const buttons = [
         ...this.querySelectorAll<HTMLElement>(':scope > div > [role="tab"]')
@@ -33,8 +37,11 @@ const { items } = Astro.props
       const panels = [
         ...this.querySelectorAll<HTMLElement>(':scope > [data-tab]')
       ]
+      /**
+       * Shows one panel. Only the selected tab is a tab stop; arrows reach the
+       * others.
+       */
       const select = (index: number) => {
-        // Only the selected tab is a tab stop; arrows reach the others.
         buttons.forEach((button, i) => {
           button.ariaSelected = String(i === index)
           button.tabIndex = i === index ? 0 : -1
@@ -42,7 +49,6 @@ const { items } = Astro.props
         panels.forEach((panel, i) => (panel.hidden = i !== index))
         this.dispatchEvent(new Event('tabchange', { bubbles: true }))
       }
-      // Tells a screen reader which panel each tab shows.
       const name = `tabs-${group++}`
       panels.forEach((panel, i) => {
         panel.id = `${name}-panel-${i}`

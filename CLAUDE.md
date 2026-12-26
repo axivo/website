@@ -370,6 +370,10 @@ Declared in `cloudflare.config.ts`:
 ## Coding Standards
 
 - JSDoc `@fileoverview` on every file, `@param`/`@returns` on all functions
+- Comments teach a reader who doesn't know the design. Find out why one was written before removing it
+  - A function is explained in the comment above it, never inside its body
+  - A stylesheet has a short comment above each custom class, saying what it does
+  - A configuration file has its header, and a note where a setting looks arbitrary
 - No empty lines inside functions
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)
 - Alphabetical ordering for imports, exports, and configuration arrays
@@ -416,7 +420,7 @@ Theme switching follows the rest of the site: declare full palette in `:root`, o
 
 Color pairs: `gray-200 / neutral-800` for borders and `gray-100 / neutral-900` for raised gray panels. Stick to these pairs unless there's a specific reason to deviate — they keep additions visually coherent with the rest of the site.
 
-Verify variable wiring before relying on it. Some DocSearch elements consume *different* variables than their names suggest. The kbd-keys at `.DocSearch-Commands-Key` use `--docsearch-background-color`, not `--docsearch-key-background` (which exists in some legacy docs but is not consumed by the v4 stylesheet). Always grep the published `style.css` for the property name to confirm it reaches the element you think.
+Verify variable wiring before relying on it. Some DocSearch elements consume _different_ variables than their names suggest. The kbd-keys at `.DocSearch-Commands-Key` use `--docsearch-background-color`, not `--docsearch-key-background` (which exists in some legacy docs but is not consumed by the v4 stylesheet). Always grep the published `style.css` for the property name to confirm it reaches the element you think.
 
 ## Issues
 

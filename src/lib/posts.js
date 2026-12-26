@@ -123,6 +123,7 @@ function toFrontmatter(data) {
 
 /**
  * Builds the sidebar: years, months and days, newest year first.
+ * The newest year starts open, older ones closed.
  *
  * @param {object[]} posts - Entries, newest first
  * @param {object} collection - Collection descriptor
@@ -149,7 +150,6 @@ function getNodes(posts, collection) {
     }
     level.push({ href: post.href, title: post.data.title })
   }
-  // The newest year starts open, older ones closed.
   const years = root.reverse()
   years.slice(1).forEach((year) => (year.closed = true))
   return [{ href: collection.path, title: 'Home' }, ...years]
@@ -157,6 +157,7 @@ function getNodes(posts, collection) {
 
 /**
  * Finds the page an address of a collection names.
+ * Old entry addresses had no day, and redirect to the entry.
  *
  * @param {object[]} posts - Entries
  * @param {string} [path] - Path below the collection
@@ -184,7 +185,6 @@ function getPage(posts, path) {
       ? { date: path, kind: 'date' }
       : undefined
   }
-  // Old entry addresses had no day.
   const [, month, slug] = /^(\d{4}\/\d{2})\/([\w-]+)$/.exec(path) ?? []
   const moved = posts.find(
     (item) => item.id.startsWith(`${month}/`) && item.id.endsWith(`/${slug}`)

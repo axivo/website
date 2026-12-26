@@ -159,6 +159,7 @@ body {
 
 /* In a layer, so a utility class on an element wins over these. */
 @layer components {
+  /* Prose of every content page. */
   .markdown {
     @apply wrap-break-word text-slate-700 dark:text-slate-200;
     h1,
@@ -287,10 +288,12 @@ body {
   color: var(--shiki-dark);
 }
 
+/* A diagram the page script draws. */
 .markdown .mermaid {
   @apply flex justify-center overflow-x-auto;
 }
 
+/* GitHub style alerts, their color set by the kind. */
 .alert {
   @apply my-4 border-l-4 border-l-(--alert-color) px-4 text-sm leading-5;
   > .alert-heading + p,
@@ -346,6 +349,7 @@ body {
   --alert-color: var(--color-yellow-500);
 }
 
+/* Headings drawn as numbered steps along a line. */
 .steps {
   @apply mb-12 ml-4 border-l border-gray-200 pl-6 dark:border-neutral-800;
   counter-reset: step;
@@ -364,6 +368,7 @@ body {
     content: counter(step);
   }
 }
+/* Steps marked with a dot instead of a number. */
 .steps-bullet h3::before,
 .steps-bullet h4::before {
   @apply text-[15px];
@@ -376,6 +381,7 @@ body {
   @apply bg-neutral-800 text-neutral-300 inset-ring-neutral-700;
 }
 
+/* A framed image, as wide as its picture, with an optional caption. */
 .image-card {
   @apply mt-5 mb-7 block w-fit overflow-hidden rounded-2xl bg-white shadow-md dark:bg-neutral-800;
   img {
@@ -383,6 +389,7 @@ body {
   }
 }
 
+/* The folders and files of a `FileTree`. */
 .markdown .file-tree {
   @apply mx-0 mt-[1.25em] mb-0 inline-flex list-none flex-col gap-2 rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-800 select-none dark:border-neutral-800 dark:text-gray-300;
   ul {
@@ -393,6 +400,7 @@ body {
   }
 }
 
+/* An attributed quote, drawn like an alert. */
 .alert-quote {
   --alert-color: var(--color-slate-700);
   .alert-heading {
@@ -402,6 +410,7 @@ body {
 .dark .alert-quote {
   --alert-color: var(--color-slate-200);
 }
+/* Text below a framed image. */
 .image-caption {
   @apply px-4 py-3 text-sm opacity-80;
   p {

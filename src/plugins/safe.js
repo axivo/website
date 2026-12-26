@@ -42,6 +42,8 @@ function hasScheme(value, schemes) {
 /**
  * Tells whether a tag, attribute or link would run something in the browser,
  * or send the page elsewhere.
+ * A component takes its own props, so attribute names are judged on HTML
+ * tags only.
  *
  * @param {object} node - MDAST node
  * @returns {boolean} True when the node is refused
@@ -63,7 +65,6 @@ function isActive(node) {
   if (hasScheme(node.url, links ? /^(javascript|data):/i : /^javascript:/i)) {
     return true
   }
-  // A component takes its own props, so these names mean nothing there.
   const html = /^[a-z]/.test(node.name ?? '')
   return attributes.some(
     ({ name, value }) =>
@@ -76,12 +77,12 @@ function isActive(node) {
 
 /**
  * Tells whether an estree node holds data only.
+ * A negative number is written as a minus applied to a number.
  *
  * @param {object} node - Estree node
  * @returns {boolean} True for literals, arrays and plain objects
  */
 function isLiteral(node) {
-  // A negative number is written as a minus applied to a number.
   if (node.type === 'UnaryExpression') {
     return node.operator === '-' && typeof node.argument.value === 'number'
   }

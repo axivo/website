@@ -167,6 +167,8 @@ function getCertificateMs(certPath) {
  * Loads `.dev.vars`, issues or reuses the certificate when Cloudflare
  * credentials are available, builds the site and serves it on the LAN
  * address. Falls back to plain HTTP when credentials are missing.
+ * The manifests are written from the entries, so the lists carry highlighted
+ * code, and no CORS headers are sent, as the deployed Worker sends none.
  *
  * @returns {Promise<void>}
  */
@@ -189,7 +191,6 @@ async function preview() {
     )
     console.info(`Copied ${count} objects from R2 to the local bucket`)
   }
-  // The lists carry highlighted code, so they are written from the entries.
   await withBucket((bucket) =>
     writeManifests(bucket, (key, body) => bucket.put(key, body))
   )
@@ -200,7 +201,6 @@ async function preview() {
     plugins: [cfVitePlugin({ viteEnvironment: { name: 'ssr' } })],
     preview: {
       allowedHosts: [host],
-      // The deployed Worker sends no CORS headers.
       cors: false,
       host: getLanAddress(),
       https,

@@ -32,6 +32,7 @@ function findCode(tree) {
 
 /**
  * Puts stored highlighting where the code is. Code without it stays plain.
+ * A count that differs means the entry changed after the list was written.
  *
  * @param {object} tree - HAST root
  * @param {object} [stored] - HTML of the blocks and of the inline code
@@ -40,7 +41,6 @@ function findCode(tree) {
 function setCode(tree, stored) {
   const found = findCode(tree)
   for (const kind of ['blocks', 'inline']) {
-    // A count that differs means the entry changed after the list was written.
     if (stored?.[kind]?.length !== found[kind].length) {
       continue
     }

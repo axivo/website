@@ -32,6 +32,11 @@ const { section } = Astro.props
     // Letters typed between asking for search and its box appearing.
     let typed = ''
     const fetchLibrary = () => (library ??= import('@docsearch/js'))
+    /**
+     * Loads the search once. The library only ever draws ⌘K or Ctrl K; left off,
+     * it draws nothing, and the stylesheet shows the slash, right everywhere. A
+     * failed download leaves the button and keys ready for another try.
+     */
     const load = async (show: boolean) => {
       wanted ||= show
       if (started) {
@@ -43,8 +48,6 @@ const { section } = Astro.props
         instance = docsearch({
           ...algolia,
           container,
-          // The library only ever draws ⌘K or Ctrl K. Left off, it draws
-          // nothing, and the stylesheet shows the slash, right everywhere.
           keyboardShortcuts: { 'Ctrl/Cmd+K': false },
           indices: algolia.indices.map((index) => ({
             ...index,
@@ -63,7 +66,6 @@ const { section } = Astro.props
           translations: { button: { buttonText: 'Search…' } }
         })
       } catch {
-        // A failed download leaves the button and keys ready for another try.
         library = undefined
         started = false
         wanted = false
@@ -103,6 +105,10 @@ const { section } = Astro.props
       }
     })
     const open = () => load(true)
+    /**
+     * Handles the search keys. Once loaded the library answers the slash itself,
+     * but not ⌘K, which it was told to leave alone.
+     */
     const shortcut = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement
       const typing =
@@ -117,8 +123,6 @@ const { section } = Astro.props
         typed += event.key
         return
       }
-      // Once loaded the library answers the slash itself, but not ⌘K, which
-      // it was told to leave alone.
       if (instance) {
         if (combo && !instance.isOpen) {
           event.preventDefault()
