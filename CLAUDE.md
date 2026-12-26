@@ -374,6 +374,7 @@ Declared in `cloudflare.config.ts`:
   - A function is explained in the comment above it, never inside its body
   - A stylesheet has a short comment above each custom class, saying what it does
   - A configuration file has its header, and a note where a setting looks arbitrary
+- `src/config/timestamps.json` is a frozen snapshot of the page dates from before the migration, never edited by hand
 - No empty lines inside functions
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)
 - Alphabetical ordering for imports, exports, and configuration arrays
@@ -401,7 +402,7 @@ Declared in `cloudflare.config.ts`:
 
 ## Style
 
-References for third-party component styling. CSS files stay clean — no inline comment blocks, no provenance notes. Look here instead.
+References for third-party component styling. Provenance notes belong here, not in the stylesheets.
 
 ### Algolia DocSearch
 

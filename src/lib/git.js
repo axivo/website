@@ -65,7 +65,7 @@ function getTimestamps(cwd = process.cwd()) {
         '--no-show-signature',
         '--relative',
         '--name-only',
-        '--format=%x00%cI',
+        '--format=%x00%aI',
         '--',
         'src/content',
         'src/pages'

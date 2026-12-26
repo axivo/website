@@ -18,7 +18,7 @@ test('a shallow clone is completed before dates are read', () => {
   const run = (args, date) =>
     execFileSync('git', args, {
       cwd: origin,
-      env: { ...process.env, GIT_COMMITTER_DATE: date }
+      env: { ...process.env, GIT_AUTHOR_DATE: date }
     })
   run(['init', '-q'])
   for (const [file, date] of [
