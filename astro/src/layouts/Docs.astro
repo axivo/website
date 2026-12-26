@@ -23,7 +23,7 @@ const {
   trail,
   updated
 } = Astro.props
-const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
+const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
 ---
 
 <Base
@@ -88,10 +88,11 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
       {toc.map((item) => (
         <a
           class:list={[
-            'block py-1 text-gray-500 hover:text-current',
-            item.depth === 3 ? 'pl-3' : 'font-semibold'
+            'block py-1 text-gray-500 hover:text-current aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
+            ['font-semibold', 'pl-3', 'pl-6'][item.depth - 2]
           ]}
           href={`#${item.slug}`}
+          data-toc
         >
           {item.text}
         </a>
@@ -119,6 +120,37 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
   top?.addEventListener('click', () => scrollTo({ behavior: 'smooth', top: 0 }))
   addEventListener('scroll', show, { passive: true })
   show()
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')]
+  const headings = links.flatMap((link) => {
+    const heading = document.getElementById(
+      decodeURIComponent(link.hash.slice(1))
+    )
+    return heading ? [{ heading, link }] : []
+  })
+  // The active heading is the last one that passed under the sticky bars, so a
+  // jump to any position still finds it.
+  const spy = () => {
+    const active =
+      headings.findLast(
+        ({ heading }) => heading.getBoundingClientRect().top <= 120
+      ) ?? headings[0]
+    if (!active || active.link.hasAttribute('aria-current')) {
+      return
+    }
+    links.forEach((link) =>
+      link.toggleAttribute('aria-current', link === active.link)
+    )
+    const nav = active.link.closest('nav')!
+    const { offsetTop, offsetHeight } = active.link
+    if (
+      offsetTop < nav.scrollTop ||
+      offsetTop + offsetHeight > nav.scrollTop + nav.clientHeight
+    ) {
+      nav.scrollTo({ top: offsetTop - nav.clientHeight / 2 })
+    }
+  }
+  addEventListener('scroll', spy, { passive: true })
+  spy()
   const toggle = document.querySelector('[data-sidebar-toggle]')
   toggle?.addEventListener('click', () => {
     const closed =
