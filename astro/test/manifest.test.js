@@ -22,9 +22,9 @@ test('entries are written oldest first and empty lists are skipped', async () =>
   await writeManifests(bucket, (key, body) => {
     written[key] = JSON.parse(body)
   })
-  assert.deepEqual(Object.keys(written), ['metadata/blog.json'])
-  assert.equal(written['metadata/blog.json'].total, 2)
-  assert.deepEqual(written['metadata/blog.json'].objects[0], {
+  assert.deepEqual(Object.keys(written), ['metadata/v1/blog.json'])
+  assert.equal(written['metadata/v1/blog.json'].total, 2)
+  assert.deepEqual(written['metadata/v1/blog.json'].objects[0], {
     key: 'src/content/blog/a.mdx',
     lastModified: '2002-01-01T00:00:00Z',
     date: '2000',

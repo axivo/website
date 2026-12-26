@@ -192,7 +192,7 @@ Blog posts live in [`axivo/journal`](https://github.com/axivo/journal), reflecti
 4. Media sync — co-located images and videos are uploaded to `public/<section>/YYYY/MM/` in R2 and served via `cdn.axivo.com`
    - The `remarkMedia` plugin rewrites matching paths to the CDN
 5. Issue reporting — if any step fails, the workflow opens a labeled issue against the repo with the run details
-6. Website deploy — the next deploy of `axivo/website` runs `scripts/manifests.js`, which iterates the bucket and writes `metadata/<collection>.json` back to R2
+6. Website deploy — the next deploy of `axivo/website` runs `scripts/manifests.js`, which iterates the bucket and writes `metadata/v1/<collection>.json` back to R2
    - Reads each entry's custom metadata, sorts by date, 20 objects at a time
    - Reads the body only of entries declaring `syntax:code`, and stores their highlighted code as `features.highlight`
    - Warns about an entry above 512 KiB
@@ -207,9 +207,10 @@ R2 bucket `axivo-website` holds three prefixes:
 - MDX bodies — `src/content/<section>/YYYY/MM/DD/<slug>.mdx`
   - `src/content/blog/2026/04/21/website-infrastructure-design.mdx`
   - `src/content/claude/reflections/2025/11/17/the-first-night.mdx`
-- Metadata manifests — `metadata/<collection>.json`
-  - `metadata/blog.json`
-  - `metadata/reflections.json`
+- Metadata manifests — `metadata/v1/<collection>.json`
+  - `metadata/v1/blog.json`
+  - `metadata/v1/reflections.json`
+  - The plain `metadata/<collection>.json` files belong to the previous site; the new one never writes them, so a rollback finds them as they were
 - Media served via `cdn.axivo.com` — `public/<section>/YYYY/MM/DD-<slug>.<ext>`
   - `public/claude/reflections/2025/12/14-first-light.webp`
   - `public/blog/2026/04/21-architecture-diagram.webp`
