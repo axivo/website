@@ -1,0 +1,36 @@
+---
+/**
+ * @fileoverview Renders one node of an R2 entry with the components the
+ * site's own pages use.
+ */
+import { toHtml } from 'hast-util-to-html'
+import { components } from '@/components/mdx/index.js'
+import { isPlain, toProps } from '@/lib/jsx.js'
+
+const { node } = Astro.props
+const name = node.type.startsWith('mdxJsx') ? node.name : node.tagName
+const Component = Object.hasOwn(components, name ?? '')
+  ? components[name]
+  : undefined
+if (!Component && /^[A-Z]/.test(name ?? '')) {
+  throw new Error(`Unknown component in an entry: ${name}`)
+}
+const Tag = Component ?? name
+const props = node.type.startsWith('mdxJsx') ? toProps(node) : node.properties
+---
+
+{isPlain(node, components) ? (
+  <Fragment set:html={toHtml(node, { allowDangerousHtml: true })} />
+) : Tag ? (
+  <Tag {...props}>
+    {node.children.length > 0 && (
+      <Fragment>
+        {node.children.map((child) => (
+          <Astro.self node={child} />
+        ))}
+      </Fragment>
+    )}
+  </Tag>
+) : (
+  node.children.map((child) => <Astro.self node={child} />)
+)}

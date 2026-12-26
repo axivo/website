@@ -28,6 +28,7 @@ import { preview as vitePreview } from 'vite'
 import { cloudflare, domain } from '../src/config/global.js'
 import { withBucket } from '../src/lib/bucket.js'
 import { getLanAddress } from '../src/lib/local.js'
+import { writeManifests } from '../src/lib/manifest.js'
 import { mirror } from '../src/lib/mirror.js'
 import { withRemoteBucket } from '../src/lib/remote.js'
 import { startLog } from './log.js'
@@ -188,6 +189,10 @@ async function preview() {
     )
     console.info(`Copied ${count} objects from R2 to the local bucket`)
   }
+  // The lists carry highlighted code, so they are written from the entries.
+  await withBucket((bucket) =>
+    writeManifests(bucket, (key, body) => bucket.put(key, body))
+  )
   await build({})
   const server = await vitePreview({
     appType: 'mpa',

@@ -16,10 +16,10 @@ import mdx from '@astrojs/mdx'
 import { defineConfig } from 'astro/config'
 import { darkTheme, lightTheme } from './src/components/code-theme.js'
 import { domain } from './src/config/global.js'
-import { entryRedirects } from './src/integrations/redirects.js'
 import { getTimestamps } from './src/lib/git.js'
-import { rehypeInlineCode, remarkMermaid } from './src/plugins/code.js'
+import { rehypeInlineCode } from './src/plugins/code.js'
 import { remarkAlerts } from './src/plugins/alerts.js'
+import { remarkMermaid } from './src/plugins/mermaid.js'
 import { remarkQuotes } from './src/plugins/quotes.js'
 import { rehypeLinks, remarkMedia } from './src/plugins/media.js'
 import { remarkSafe } from './src/plugins/safe.js'
@@ -32,7 +32,7 @@ export default defineConfig({
   server: local
     ? { allowedHosts: [local.host], host: local.address, port: local.port }
     : {},
-  integrations: [mdx(), entryRedirects()],
+  integrations: [mdx()],
   markdown: {
     processor: unified({
       rehypePlugins: [rehypeInlineCode, rehypeLinks],
@@ -55,7 +55,11 @@ export default defineConfig({
   vite: {
     // DocSearch is one large file, loaded on first use.
     build: { chunkSizeWarningLimit: 1024 },
-    define: { 'import.meta.env.TIMESTAMPS': JSON.stringify(getTimestamps()) },
+    define: {
+      // Scopes the page caches to one build, so a deploy drops them.
+      'import.meta.env.BUILD_ID': JSON.stringify(Date.now().toString(36)),
+      'import.meta.env.TIMESTAMPS': JSON.stringify(getTimestamps())
+    },
     plugins: [tailwindcss()],
     server: local ? { https: local.https } : {}
   }

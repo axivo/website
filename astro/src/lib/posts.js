@@ -1,7 +1,7 @@
 /**
  * @fileoverview Dated entries: order, dates, tags, related picks and routes.
  */
-import { getCollection } from 'astro:content'
+import { getPosts } from '@/lib/entries.js'
 
 const months = [
   'January',
@@ -17,19 +17,6 @@ const months = [
   'November',
   'December'
 ]
-
-/**
- * Returns the entries of a collection, newest first.
- *
- * @param {object} collection - Collection descriptor
- * @returns {Promise<object[]>} Entries with their URL
- */
-async function getPosts(collection) {
-  const entries = await getCollection(collection.name)
-  return entries
-    .map((entry) => ({ ...entry, href: `${collection.path}/${entry.id}` }))
-    .sort((a, b) => b.data.date.localeCompare(a.data.date))
-}
 
 /**
  * Names a date the way page titles do.
@@ -156,40 +143,47 @@ function getNodes(posts, collection) {
 }
 
 /**
- * Lists every route of a collection: its front page, date indexes, entries
- * and tag pages.
+ * Finds the page an address of a collection names.
  *
- * @param {object} collection - Collection descriptor
- * @returns {Promise<object[]>} Astro static paths
+ * @param {object[]} posts - Entries
+ * @param {string} [path] - Path below the collection
+ * @returns {object|undefined} Page kind and its data, or a redirect
  */
-async function getPaths(collection) {
-  const posts = await getPosts(collection)
-  const paths = [
-    { params: { path: undefined }, props: { kind: 'front' } },
-    { params: { path: 'tags' }, props: { kind: 'tags' } }
-  ]
-  const dates = new Set()
-  for (const post of posts) {
-    const parts = post.id.split('/')
-    for (let length = 1; length <= 3; length++) {
-      dates.add(parts.slice(0, length).join('/'))
-    }
-    paths.push({ params: { path: post.id }, props: { kind: 'entry', post } })
+function getPage(posts, path) {
+  if (!path) {
+    return { kind: 'front' }
   }
-  for (const date of dates) {
-    paths.push({ params: { path: date }, props: { kind: 'date', date } })
+  if (path === 'tags') {
+    return { kind: 'tags' }
   }
-  for (const [tag] of getTags(posts)) {
-    paths.push({ params: { path: `tags/${tag}` }, props: { kind: 'tag', tag } })
+  if (path.startsWith('tags/')) {
+    const tag = path.slice(5)
+    return posts.some((post) => post.data.tags.includes(tag))
+      ? { kind: 'tag', tag }
+      : undefined
   }
-  return paths
+  const post = posts.find((item) => item.id === path)
+  if (post) {
+    return { kind: 'entry', post }
+  }
+  if (/^\d{4}(\/\d{2}){0,2}$/.test(path)) {
+    return posts.some((item) => item.id.startsWith(`${path}/`))
+      ? { date: path, kind: 'date' }
+      : undefined
+  }
+  // Old entry addresses had no day.
+  const [, month, slug] = /^(\d{4}\/\d{2})\/([\w-]+)$/.exec(path) ?? []
+  const moved = posts.find(
+    (item) => item.id.startsWith(`${month}/`) && item.id.endsWith(`/${slug}`)
+  )
+  return moved ? { kind: 'moved', post: moved } : undefined
 }
 
 export {
   formatDate,
   getCrumbs,
   getNodes,
-  getPaths,
+  getPage,
   getPosts,
   getRelated,
   getTags,

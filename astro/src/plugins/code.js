@@ -1,33 +1,10 @@
 /**
- * @fileoverview Code that Shiki leaves alone: inline hints and diagrams.
+ * @fileoverview Inline code that carries a language hint.
  */
 
 import { codeToHast } from 'shiki'
 import { darkTheme, lightTheme } from '../components/code-theme.js'
-
-const hint = /\{:([\w.-]+)\}$/
-
-/**
- * Remark plugin that hands Mermaid blocks to the browser.
- *
- * @returns {Function} Transformer
- */
-function remarkMermaid() {
-  return (tree) => {
-    const visit = (node) => {
-      if (node.type === 'code' && node.lang === 'mermaid') {
-        const value = node.value
-        delete node.value
-        delete node.lang
-        node.type = 'paragraph'
-        node.data = { hProperties: { className: ['mermaid'] } }
-        node.children = [{ type: 'text', value }]
-      }
-      node.children?.forEach(visit)
-    }
-    visit(tree)
-  }
-}
+import { hint } from './hint.js'
 
 /**
  * Rehype plugin that highlights inline code ending in `{:lang}`.
@@ -62,4 +39,4 @@ function rehypeInlineCode() {
   }
 }
 
-export { rehypeInlineCode, remarkMermaid }
+export { rehypeInlineCode }

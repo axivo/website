@@ -1,19 +1,22 @@
 ---
 /**
- * @fileoverview Pages of the reflections.
+ * @fileoverview Pages of the reflections, rendered when asked for.
  */
 import PostRoute from '@/components/PostRoute.astro'
 import { collections } from '@/config/posts.js'
 import * as front from '@/content/pages/reflections.mdx'
-import { getPaths } from '@/lib/posts.js'
 
-export async function getStaticPaths() {
-  return getPaths(collections.reflections)
+import { loadPage } from '@/lib/entries.js'
+
+export const prerender = false
+
+const page = await loadPage(collections.reflections, Astro.params.path)
+if (!page) {
+  return new Response(null, { status: 404 })
+}
+if (page.kind === 'moved') {
+  return Astro.redirect(page.post.href, 308)
 }
 ---
 
-<PostRoute
-  collection={collections.reflections}
-  front={front}
-  {...Astro.props}
-/>
+<PostRoute collection={collections.reflections} front={front} page={page} />

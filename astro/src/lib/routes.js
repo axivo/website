@@ -5,7 +5,7 @@
 import { getCollection } from 'astro:content'
 import { landings } from '@/config/pages.js'
 import { collections } from '@/config/posts.js'
-import { getPosts } from '@/lib/posts.js'
+import { getPosts } from '@/lib/entries.js'
 import * as blog from '@/content/pages/blog.mdx'
 import * as reflections from '@/content/pages/reflections.mdx'
 

@@ -1,11 +1,12 @@
 /**
  * @fileoverview The entry lists `/metadata` answers from.
  *
- * Written in the shape the previous site's prebuild used, without its stored
- * highlighting, which pages now produce while building.
+ * Written in the shape the previous site's prebuild used. Highlighted code is
+ * stored here, so the Worker does not highlight.
  */
 
 import { metadata } from '../config/site.js'
+import { highlight } from './highlight.js'
 
 const prefixes = {
   blog: 'src/content/blog/',
@@ -29,7 +30,9 @@ function toRecord(key, uploaded, custom) {
   if (record.tags) {
     record.tags = JSON.parse(record.tags)
   }
-  delete record.features
+  if (record.features) {
+    record.features = JSON.parse(record.features)
+  }
   return record
 }
 
@@ -46,9 +49,16 @@ async function readRecords(bucket, prefix) {
   do {
     const list = await bucket.list({ cursor, prefix })
     for (const { key, uploaded } of list.objects) {
-      // Metadata only. A body left unread would hold its connection open.
+      // Bodies are read only for code. One left unread holds its connection.
       const object = await bucket.head(key)
-      records.push(toRecord(key, uploaded, object.customMetadata))
+      const record = toRecord(key, uploaded, object.customMetadata)
+      const declared = record.features?.includes('syntax:code')
+      delete record.features
+      if (declared) {
+        const body = await (await bucket.get(key)).text()
+        record.features = { highlight: await highlight(body) }
+      }
+      records.push(record)
     }
     cursor = list.truncated ? list.cursor : undefined
   } while (cursor)

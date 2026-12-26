@@ -3,7 +3,7 @@
  * @fileoverview Every page of a dated collection: front, date index, entry,
  * tag index and tag.
  */
-import { render } from 'astro:content'
+import EntryNode from '@/components/EntryNode.astro'
 import Heading from '@/components/Heading.astro'
 import Icon from '@/components/Icon.astro'
 import { components } from '@/components/mdx/index.js'
@@ -15,15 +15,14 @@ import {
   formatDate,
   getCrumbs,
   getNodes,
-  getPosts,
   getRelated,
   getTags
 } from '@/lib/posts.js'
 import { entrySchema } from '@/lib/schema.js'
 
-const { collection, front, kind, date, post, tag } = Astro.props
+const { collection, front, page } = Astro.props
 const { section } = collection
-const posts = await getPosts(collection)
+const { kind, date, entry, post, posts, tag } = page
 const root = { href: collection.path, title: front.frontmatter.seoTitle }
 root.title ??= section.title
 let title = front.frontmatter.seoTitle ?? front.frontmatter.title ?? root.title
@@ -31,14 +30,12 @@ let description = front.frontmatter.description
 let listed = posts
 let headings = []
 let trail = [root]
-let entry
 if (kind === 'date') {
   title = formatDate(date)
   description = collection.describe(title)
   listed = posts.filter((item) => `${item.id}/`.startsWith(`${date}/`))
   trail = [root, ...getCrumbs(date, collection.path)]
 } else if (kind === 'entry') {
-  entry = await render(post)
   title = post.data.title
   description = post.data.description ?? `${title} — ${section.title}`
   headings = entry.headings
@@ -92,7 +89,7 @@ const schema =
 ---
 
 <Docs
-  source={kind === 'entry' ? post.body : ''}
+  source={entry?.source ?? ''}
   trail={trail}
   title={`${title} – ${section.title}`}
   separator="|"
@@ -123,7 +120,7 @@ const schema =
     <Fragment>
       <h1>{title}</h1>
       <Meta collection={collection} data={post.data} />
-      <entry.Content components={components} />
+      <EntryNode node={entry.tree} />
       {related.length > 0 && (
         <Fragment>
           <h2>{collection.related}</h2>
