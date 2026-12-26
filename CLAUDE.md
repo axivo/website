@@ -36,7 +36,7 @@ Check these still hold before changing how entries are rendered, cached or publi
 .
 ├── astro.config.mjs                        Astro configuration, Markdown plugins, BUILD_ID, local HTTPS
 ├── cloudflare.config.ts                    Worker name, entry point and bindings (R2, KV, assets)
-├── package.json                            npm scripts (build, deploy, manifests, preview, purge, test)
+├── package.json                            npm scripts (build, check, deploy, manifests, preview, purge, test)
 ├── test/                                   Tests run by `npm test`
 ├── tsconfig.json                           TypeScript settings and the `@/` alias
 ├── public/
@@ -53,6 +53,8 @@ Check these still hold before changing how entries are rendered, cached or publi
     ├── assets/fonts/                       Fonts of the site and the social card
     ├── assets/icons/                       Every icon, one SVG file each; `Icon.astro` finds them by name
     ├── content.config.js                   Collections of the pages built ahead of time
+    ├── env.d.ts                            Declarations for imports that ship no types
+    ├── types.d.ts                          Shapes of the data passed between pages, components and libraries
     ├── content/                            MDX content: claude/, k3s-cluster/, pages/ (collection front pages)
     ├── middleware.js                       Applies the site's header policy to server answers
     ├── worker.js                           Worker entry: the Astro handler behind the page caches
@@ -181,6 +183,8 @@ Check these still hold before changing how entries are rendered, cached or publi
   - `<site> --save <file>` keeps a snapshot, `<site> --against <file>` compares with it, to guard icons and styles in later releases
 - `npm run preview` — see Preview below
 - `npm test` — tests
+- `npm run check` — Prettier formatting of `src/`, `scripts/` and `test/`, then `astro check`, the types of every `.astro` and TypeScript file
+- `npm run build` — tests, `check`, then `cf build`; the first failure stops it
 
 ### Content Pipeline
 
@@ -349,7 +353,7 @@ Secrets required in `.dev.vars` for the HTTPS path:
 
 ### Deploy
 
-Workers Builds, project `website`: build `npm run build` (tests, then `cf build`), deploy `npm run deploy`, branch previews `npx cf previews deploy`. The `axivo.com` domain is set in the dashboard, not in `cloudflare.config.ts`.
+Workers Builds, project `website`: build `npm run build` (tests, format and type check, then `cf build`), deploy `npm run deploy`, branch previews `npx cf previews deploy`. The `axivo.com` domain is set in the dashboard, not in `cloudflare.config.ts`.
 
 Secrets required in the deploy environment:
 
@@ -376,6 +380,8 @@ Declared in `cloudflare.config.ts`:
   - A configuration file has its header, and a note where a setting looks arbitrary
 - `src/config/timestamps.json` is a frozen snapshot of the page dates from before the migration, never edited by hand
 - No empty lines inside functions
+- `astro check` reports no error: types come from JSDoc in `.js` files and from `src/types.d.ts`, never `any`
+- TypeScript stays on 6 until `@astrojs/check` accepts 7
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)
 - Alphabetical ordering for imports, exports, and configuration arrays
 - No hardcoded section names — use the collection descriptors and section variables
