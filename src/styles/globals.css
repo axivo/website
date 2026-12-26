@@ -138,7 +138,7 @@ body {
     @apply text-slate-900 dark:text-slate-100;
   }
   li {
-    @apply my-2 leading-6;
+    @apply my-[0.5em] leading-6;
   }
   :not(.image-card) > a[href^="http"]:not(:has(code))::after {
     @apply ml-[0.25em] inline-block size-[1em] bg-current;
@@ -191,6 +191,9 @@ body {
   }
   pre {
     @apply mt-5 overflow-x-auto rounded-xl border border-black/5 p-4 text-sm dark:border-white/10;
+    code {
+      @apply block text-xs;
+    }
   }
   pre.wrap {
     @apply wrap-break-word whitespace-pre-wrap;
@@ -239,7 +242,8 @@ body {
     content: "";
     mask: var(--alert-icon) center / contain no-repeat;
   }
-  p {
+  p,
+  li {
     @apply leading-5;
   }
 }
@@ -285,6 +289,9 @@ body {
   h3 {
     @apply relative;
     counter-increment: step;
+  }
+  h4 {
+    @apply leading-8;
   }
   h3::before {
     @apply absolute top-0 -left-[2.6rem] flex size-8 items-center justify-center rounded-full bg-gray-100 text-base dark:bg-neutral-800;
