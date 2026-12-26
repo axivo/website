@@ -5,6 +5,7 @@
  * Hero with a highlighted code sample and the latest project cards.
  */
 import { Code } from 'astro:components'
+import type { ShikiTransformer } from 'shiki'
 import { darkTheme, lightTheme } from '@/components/code-theme.js'
 import LandingCard from '@/components/LandingCard.astro'
 import Heading from '@/components/Heading.astro'
@@ -23,7 +24,7 @@ const code = `function AXIVO() {
     'beautiful engineering experiences.'
   ].join(' ')
 }`
-const highlight = {
+const highlight: ShikiTransformer = {
   line(node, line) {
     if (line === 3) {
       this.addClassToHast(node, 'highlighted')
@@ -35,7 +36,7 @@ const highlight = {
 <Base
   title="Imagine. Create."
   description={description}
-  schema={siteSchema(brand, Astro.site.href.replace(/\/$/, ''))}
+  schema={siteSchema(brand, Astro.site!.href.replace(/\/$/, ''))}
 >
   <LandingHero
     title="Imagine. Create."

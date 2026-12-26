@@ -8,6 +8,13 @@ import FeatureCard from '@/components/mdx/FeatureCard.astro'
 import { formatDate } from '@/lib/posts.js'
 import { slug } from 'github-slugger'
 
+import type { Post } from '@/types'
+
+interface Props {
+  posts: Post[]
+  title: string
+}
+
 const { posts, title } = Astro.props
 ---
 

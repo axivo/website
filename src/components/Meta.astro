@@ -5,6 +5,13 @@
 import { profiles } from '@/config/posts.js'
 import { formatDate } from '@/lib/posts.js'
 
+import type { Collection, PostData } from '@/types'
+
+interface Props {
+  collection: Collection
+  data: PostData
+}
+
 const { collection, data } = Astro.props
 const [date, time] = data.date.split('T')
 const day = date.replaceAll('-', '/')

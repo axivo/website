@@ -6,6 +6,12 @@ import ArrowRight from '@/assets/icons/arrow-right.svg'
 import ChevronDown from '@/assets/icons/chevron-down.svg'
 import Icon from '@/components/Icon.astro'
 import { entry, panel } from '@/components/menu.js'
+import type { TreeNode } from '@/types'
+
+interface Props {
+  source?: string | null
+  trail: TreeNode[]
+}
 
 const { trail, source } = Astro.props
 ---

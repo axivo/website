@@ -23,38 +23,54 @@ import {
 } from '@/lib/posts.js'
 import { entrySchema } from '@/lib/schema.js'
 
+import type { MDXInstance } from 'astro'
+import type { Collection, EntryTree, Page, TocHeading, TreeNode } from '@/types'
+
+interface Props {
+  collection: Collection
+  front: MDXInstance<{
+    description?: string
+    seoTitle?: string
+    title?: string
+  }>
+  page: Page
+  source: string
+}
+
 const { collection, front, page, source } = Astro.props
 const { section } = collection
 const { kind, date, entry, post, posts, tag } = page
-const root = { href: collection.path, title: front.frontmatter.seoTitle }
-root.title ??= section.title
+const root = {
+  href: collection.path,
+  title: front.frontmatter.seoTitle ?? section.title
+}
 let title = front.frontmatter.seoTitle ?? front.frontmatter.title ?? root.title
 let description = front.frontmatter.description
 let listed = posts
-let headings = []
-let trail = [root]
+let headings: TocHeading[] = []
+let trail: TreeNode[] = [root]
 if (kind === 'front') {
   trail = [root, { title: 'Home' }]
 }
 if (kind === 'date') {
-  title = formatDate(date)
+  title = formatDate(date!)
   description = collection.describe(title)
   listed = posts.filter((item) => `${item.id}/`.startsWith(`${date}/`))
-  trail = [root, ...getCrumbs(date, collection.path)]
+  trail = [root, ...getCrumbs(date!, collection.path)]
 } else if (kind === 'entry') {
-  title = post.data.title
-  description = post.data.description ?? `${title} — ${section.title}`
-  headings = entry.headings
-  const day = post.id.split('/').slice(0, 3).join('/')
+  title = post!.data.title
+  description = post!.data.description ?? `${title} — ${section.title}`
+  headings = entry!.headings
+  const day = post!.id.split('/').slice(0, 3).join('/')
   trail = [root, ...getCrumbs(day, collection.path), { title }]
 } else if (kind === 'tag') {
-  title = tag
-  description = collection.describe(tag)
-  listed = posts.filter((item) => item.data.tags.includes(tag))
+  title = tag!
+  description = collection.describe(tag!)
+  listed = posts.filter((item) => item.data.tags.includes(tag!))
   trail = [
     root,
     { href: `${collection.path}/tags`, title: 'Tags' },
-    { title: tag }
+    { title: tag! }
   ]
 } else if (kind === 'tags') {
   title = 'Tags'
@@ -72,11 +88,11 @@ const list =
 if (kind === 'front' || kind === 'date' || kind === 'tag') {
   const latest = listed.slice(0, pageSize).map((item) => ({
     depth: 3,
-    slug: item.id.split('/').pop(),
+    slug: item.id.split('/').pop()!,
     text: item.data.title
   }))
   headings = [
-    ...(kind === 'front' ? ((await front.getHeadings?.()) ?? []) : []),
+    ...(kind === 'front' ? (front.getHeadings?.() ?? []) : []),
     // On a tag page the outline keeps the longer name.
     {
       depth: 2,
@@ -86,13 +102,13 @@ if (kind === 'front' || kind === 'date' || kind === 'tag') {
     ...latest
   ]
 }
-const related = kind === 'entry' ? getRelated(post, posts) : []
+const related = kind === 'entry' ? getRelated(post!, posts) : []
 const Front = front.Content
 const schema =
   kind === 'entry'
     ? entrySchema({
         author: profiles[collection.name],
-        data: post.data,
+        data: post!.data,
         type: collection.name === 'blog' ? 'BlogPosting' : 'Article',
         url: new URL(Astro.url.pathname, Astro.site)
       })
@@ -106,7 +122,7 @@ const schema =
       : kind === 'front'
         ? stripModules(source)
         : entry &&
-          `${toFrontmatter(post.data)}# ${post.data.title}\n\n${entry.source}`
+          `${toFrontmatter(post!.data)}# ${post!.data.title}\n\n${entry.source}`
   }
   trail={trail}
   title={`${title} – ${section.title}`}
@@ -137,9 +153,9 @@ const schema =
   {kind === 'entry' && (
     <Fragment>
       <h1>{title}</h1>
-      <Meta collection={collection} data={post.data} />
+      <Meta collection={collection} data={post!.data} />
       <div class="entry-body">
-        <EntryNode node={entry.tree} />
+        <EntryNode node={entry!.tree as EntryTree} />
       </div>
       {related.length > 1 && (
         <RelatedPosts posts={related} title={collection.related} />

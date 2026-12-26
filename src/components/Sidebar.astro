@@ -4,9 +4,17 @@
  * again.
  */
 import ArrowRight from '@/assets/icons/arrow-right.svg'
+import type { TreeNode } from '@/types'
+
+interface Props {
+  collapsed?: boolean
+  level?: number
+  nodes: TreeNode[]
+}
+
 const { collapsed = false, nodes, level = 0 } = Astro.props
 const pathname = Astro.url.pathname.replace(/\/$/, '')
-const contains = (node) =>
+const contains = (node: TreeNode): boolean =>
   node.href === pathname || Boolean(node.children?.some(contains))
 ---
 

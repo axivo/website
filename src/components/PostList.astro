@@ -5,6 +5,14 @@
 import PostCard from '@/components/PostCard.astro'
 import { pageSize } from '@/config/posts.js'
 
+import type { Collection, Post } from '@/types'
+
+interface Props {
+  collection: Collection
+  limit?: number
+  posts: Post[]
+}
+
 const { collection, posts, limit } = Astro.props
 const shown = limit ? posts.slice(0, limit) : posts
 const summary = '!mt-1 text-sm !leading-5 text-gray-600 dark:text-gray-400'

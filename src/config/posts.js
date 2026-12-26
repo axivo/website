@@ -8,6 +8,7 @@ const profiles = {
   reflections: meta.profile.instance
 }
 
+/** @type {Record<'blog' | 'reflections', import('@/types').Collection>} */
 const collections = {
   blog: {
     describe: (phrase) =>

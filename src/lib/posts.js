@@ -37,7 +37,7 @@ function formatDate(date) {
  *
  * @param {string} date - YYYY, YYYY/MM or YYYY/MM/DD
  * @param {string} base - URL of the collection
- * @returns {object[]} Crumbs with title and href
+ * @returns {import('@/types').TreeNode[]} Crumbs with title and href
  */
 function getCrumbs(date, base) {
   return date.split('/').map((part, index, parts) => ({
@@ -86,7 +86,7 @@ function seeded(seed) {
  * @param {object} current - Entry being shown
  * @param {object[]} posts - All entries
  * @param {number} [count] - Most entries returned
- * @returns {object[]} Related entries
+ * @returns {import('@/types').Post[]} Related entries
  */
 function getRelated(current, posts, count = 2) {
   const tags = new Set(current.data.tags)
@@ -127,7 +127,7 @@ function toFrontmatter(data) {
  *
  * @param {object[]} posts - Entries, newest first
  * @param {object} collection - Collection descriptor
- * @returns {object[]} Sidebar nodes
+ * @returns {import('@/types').TreeNode[]} Sidebar nodes
  */
 function getNodes(posts, collection) {
   const root = []

@@ -34,7 +34,7 @@ function toEntry(record, collection) {
  * manifest once, and a failed read is tried again.
  *
  * @param {object} collection - Collection descriptor
- * @returns {Promise<object[]>} Entries
+ * @returns {Promise<import('@/types').Post[]>} Entries
  */
 function getPosts(collection) {
   const key = metadata[collection.name]
@@ -80,7 +80,7 @@ async function getBody(post) {
  *
  * @param {object} collection - Collection descriptor
  * @param {string} [path] - Path below the collection
- * @returns {Promise<object|undefined>} Page, entries and entry body
+ * @returns {Promise<import('@/types').Page|undefined>} Page, entries and entry body
  */
 async function loadPage(collection, path) {
   const posts = await getPosts(collection)

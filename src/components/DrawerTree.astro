@@ -10,10 +10,18 @@ import { section as cluster } from '@/config/cluster.js'
 import { navigation } from '@/config/menu.js'
 import { buildTree } from '@/lib/tree.js'
 
+import type { Section, TreeNode } from '@/types'
+
+interface Props {
+  current?: string
+  pages?: TreeNode[]
+  section?: Section
+}
+
 const { current, pages, section } = Astro.props
-const build = async (collection, section) => {
+const build = async (collection: 'claude' | 'cluster', section: Section) => {
   const entries = await getCollection(collection)
-  return section.navigation.map((item) => {
+  return section.navigation!.map((item) => {
     const tab = item.href.split('/').pop()
     const pages = entries.filter((entry) => entry.id.split('/')[0] === tab)
     return {
@@ -25,18 +33,18 @@ const build = async (collection, section) => {
   })
 }
 // Inside a section, the current tab keeps the tree its sidebar shows.
-const own = async () => {
+const own = async (section: Section) => {
   const collection = section.path === claude.path ? 'claude' : 'cluster'
   const tabs = await build(collection, section)
   return tabs.map((node, index) =>
-    section.navigation[index].href === current && pages
+    section.navigation![index]!.href === current && pages
       ? { ...node, children: pages }
       : node
   )
 }
 const projects = navigation.flatMap((item) => item.items ?? [])
 const nodes = section
-  ? await own()
+  ? await own(section)
   : [
       {
         // A blog page passes the tree its sidebar shows.

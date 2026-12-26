@@ -7,28 +7,36 @@ import { toHtml } from 'hast-util-to-html'
 import { components } from '@/components/mdx/index.js'
 import { getComponent, isPlain, toProps } from '@/lib/jsx.js'
 
+import type { Nodes } from 'hast'
+import type { EntryTree, TagName } from '@/types'
+
+interface Props {
+  node: EntryTree
+}
+
 const { node } = Astro.props
-const name = node.type.startsWith('mdxJsx') ? node.name : node.tagName
+const name = (node.type.startsWith('mdxJsx') ? node.name : node.tagName) ?? ''
 const Component = getComponent(components, name)
 // A name the site lacks shows its content, rather than failing the page.
 const unknown = !Component && /^[A-Z]/.test(name ?? '')
 if (unknown) {
   console.warn(`Unknown component in an entry: ${name}`)
 }
-const Tag = unknown ? undefined : (Component ?? name)
+const Tag = (unknown ? undefined : (Component ?? name)) as TagName | undefined
+const children = node.children ?? []
 const props = node.type.startsWith('mdxJsx') ? toProps(node) : node.properties
 ---
 
 {isPlain(node, components) ? (
-  <Fragment set:html={toHtml(node, { allowDangerousHtml: true })} />
-) : Tag && node.children.length === 0 ? (
+  <Fragment set:html={toHtml(node as Nodes, { allowDangerousHtml: true })} />
+) : Tag && children.length === 0 ? (
   <Tag {...props} />
 ) : Tag ? (
   <Tag {...props}>
-    {node.children.map((child) => (
+    {children.map((child) => (
       <Astro.self node={child} />
     ))}
   </Tag>
 ) : (
-  node.children.map((child) => <Astro.self node={child} />)
+  children.map((child) => <Astro.self node={child} />)
 )}

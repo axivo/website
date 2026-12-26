@@ -26,13 +26,13 @@ const variables = ['R2_ACCESS_KEY_ID', 'R2_ENDPOINT', 'R2_SECRET_ACCESS_KEY']
 function decodeValue(value) {
   return value
     .replace(/\?=\s+=\?/g, '?==?')
-    .replace(/=\?utf-8\?([bq])\?([^?]*)\?=/gi, (match, encoding, text) => {
+    .replace(/=\?utf-8\?([bq])\?([^?]*)\?=/gi, (_match, encoding, text) => {
       if (encoding.toLowerCase() === 'b') {
         return Buffer.from(text, 'base64').toString('utf8')
       }
       const bytes = text
         .replaceAll('_', ' ')
-        .replace(/=([0-9a-f]{2})/gi, (pair, hex) =>
+        .replace(/=([0-9a-f]{2})/gi, (_pair, hex) =>
           String.fromCharCode(parseInt(hex, 16))
         )
       return Buffer.from(bytes, 'latin1').toString('utf8')

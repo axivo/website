@@ -12,6 +12,21 @@ import Sidebar from '@/components/Sidebar.astro'
 import ThemeSwitch from '@/components/ThemeSwitch.astro'
 import Base from '@/layouts/Base.astro'
 
+import type { Section, TocHeading, TreeNode } from '@/types'
+
+interface Props {
+  description?: string
+  headings: TocHeading[]
+  nodes: TreeNode[]
+  schema?: object
+  section: Section
+  separator?: string
+  source?: string | null
+  title: string
+  trail: TreeNode[]
+  updated?: string
+}
+
 const {
   title,
   description,

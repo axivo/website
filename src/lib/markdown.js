@@ -51,7 +51,7 @@ function stripModules(source) {
  * Parses an entry body into HTML nodes. Components stay as their own nodes.
  *
  * @param {string} body - Entry body, without its title heading
- * @returns {Promise<object>} HAST root
+ * @returns {Promise<import('hast').Root>} HAST root
  */
 async function toHast(body) {
   return processor.run(processor.parse(body))

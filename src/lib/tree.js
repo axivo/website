@@ -8,7 +8,7 @@
  * @param {object[]} entries - Collection entries of one tab
  * @param {string} base - URL of the section
  * @param {object} [options] - `labels` of folders, and names `order` puts first
- * @returns {object[]} Nodes with title, href or children
+ * @returns {import('@/types').TreeNode[]} Nodes with title, href or children
  */
 function buildTree(entries, base, { labels = {}, order: first = {} } = {}) {
   const root = []
@@ -67,9 +67,9 @@ function order(nodes, first, path) {
 /**
  * Finds the chain of nodes leading to a page.
  *
- * @param {object[]} nodes - Sidebar tree
+ * @param {import('@/types').TreeNode[]} nodes - Sidebar tree
  * @param {string} href - URL of the page
- * @returns {object[]|null} Nodes from the top to the page
+ * @returns {import('@/types').TreeNode[]|null} Nodes from the top to the page
  */
 function findTrail(nodes, href) {
   for (const node of nodes) {

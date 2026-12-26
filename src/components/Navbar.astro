@@ -10,14 +10,23 @@ import DrawerTree from '@/components/DrawerTree.astro'
 import Icon from '@/components/Icon.astro'
 import { entry, panel } from '@/components/menu.js'
 import Search from '@/components/Search.astro'
-import Sidebar from '@/components/Sidebar.astro'
 import ThemeSwitch from '@/components/ThemeSwitch.astro'
 import { navigation, repository } from '@/config/menu.js'
 
+import type { MenuItem, Section, TreeNode } from '@/types'
+
+interface Props {
+  brand: string
+  nodes?: TreeNode[]
+  section?: Section
+}
+
 const { brand, nodes, section } = Astro.props
-const items = section?.navigation ?? navigation
+const items: MenuItem[] = section?.navigation ?? navigation
 const { pathname } = Astro.url
-const links = items.flatMap((item) => item.items ?? [item])
+const links = items.flatMap(
+  (item) => item.items ?? [item as MenuItem & { href: string }]
+)
 // The longest match, since a section index is a prefix of its other tabs.
 const current = links
   .filter((item) => `${pathname}/`.startsWith(`${item.href}/`))
@@ -98,7 +107,7 @@ const link =
           <a
             class={link}
             href={item.href}
-            aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
+            aria-current={pathname.startsWith(item.href!) ? 'page' : undefined}
           >
             {item.title}
           </a>

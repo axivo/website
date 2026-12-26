@@ -2,7 +2,9 @@
 /**
  * @fileoverview Icon of `src/assets/icons/` by name.
  */
-const icons = import.meta.glob('../assets/icons/**/*.svg', {
+import type { SvgComponent } from 'astro/types'
+
+const icons = import.meta.glob<SvgComponent>('../assets/icons/**/*.svg', {
   eager: true,
   import: 'default'
 })

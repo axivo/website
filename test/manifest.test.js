@@ -45,6 +45,6 @@ test('an entry declaring code is stored with its highlighting', async () => {
     })
   }
   let written
-  await writeManifests(bucket, (name, body) => (written = JSON.parse(body)))
+  await writeManifests(bucket, (_name, body) => (written = JSON.parse(body)))
   assert.ok(written.objects[0].features.highlight)
 })

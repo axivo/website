@@ -16,7 +16,7 @@ if (!page) {
   return new Response(null, { status: 404 })
 }
 if (page.kind === 'moved') {
-  return Astro.redirect(page.post.href, 308)
+  return Astro.redirect(page.post!.href, 308)
 }
 ---
 

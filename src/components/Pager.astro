@@ -3,10 +3,16 @@
  * @fileoverview Links to the pages before and after this one, in sidebar order.
  */
 import ArrowRight from '@/assets/icons/arrow-right.svg'
+import type { TreeNode } from '@/types'
+
+interface Props {
+  nodes: TreeNode[]
+}
+
 const { nodes } = Astro.props
 const pathname = Astro.url.pathname.replace(/\/$/, '')
-const flatten = (list) =>
-  list.flatMap((node) => [
+const flatten = (list: TreeNode[]): TreeNode[] =>
+  list.flatMap((node): TreeNode[] => [
     ...(node.href ? [node] : []),
     ...flatten(node.children ?? [])
   ])
