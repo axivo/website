@@ -1,5 +1,0 @@
-@reference "tailwindcss";
-
-.container {
-  @apply mx-auto my-8;
-}

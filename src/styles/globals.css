@@ -1,69 +1,300 @@
 /**
  * @fileoverview Global stylesheet entry point.
  *
- * Imports Nextra's theme styles, Tailwind v4, and the project's own
- * markdown and navbar overrides. Defines the `dark` variant alignment,
- * the wider content width, and the View Transitions crossfade applied
- * to every page navigation.
+ * Tailwind, self-hosted fonts and the page colors for both themes.
  */
 
 @import "tailwindcss";
-@import "nextra-theme-docs/style.css";
-@import "./markdown.css";
-@import "./navbar.css";
 
-/**
- * Aligns Tailwind v4's `dark:` variant with Nextra's `.dark` class so both
- * systems flip together — prevents cold-load flicker and toggle mismatches.
- */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/**
- * Widens Nextra's default content width. The doubled `:root:root` raises
- * specificity above Nextra's own `:root` rule without needing `!important`.
- */
-:root:root {
-  --nextra-content-width: 80rem;
+@font-face {
+  font-family: "Inter";
+  font-display: swap;
+  font-weight: 400;
+  src: url("../assets/fonts/Inter-Regular.ttf");
 }
 
-/**
- * Crossfades every page navigation via the View Transitions API. Activated
- * by `experimental.viewTransition` in `next.config.mjs` plus the
- * `<ViewTransition>` wrapper in `src/app/layout.jsx`.
- */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 250ms;
-  animation-timing-function: ease-out;
+@font-face {
+  font-family: "Inter";
+  font-display: swap;
+  font-weight: 400;
+  font-style: italic;
+  src: url("../assets/fonts/Inter-Italic.ttf");
 }
 
-::view-transition-new(root) {
-  animation-name: fade-in;
+@font-face {
+  font-family: "Inter";
+  font-display: swap;
+  font-weight: 700;
+  src: url("../assets/fonts/Inter-Bold.ttf");
 }
 
-::view-transition-old(root) {
-  animation-name: fade-out;
+@font-face {
+  font-family: "JetBrains Mono";
+  font-display: swap;
+  font-weight: 400;
+  src: url("../assets/fonts/JetBrainsMono-Regular.ttf");
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-primary-100: hsl(var(--primary-hue) 100% 94%);
+  --color-primary-500: hsl(var(--primary-hue) 100% var(--primary-lightness));
+  --color-primary-800: hsl(var(--primary-hue) 100% 32%);
+}
+
+:root {
+  --content-width: 90rem;
+  --page-bg: rgb(250 250 250);
+  --primary-hue: 212deg;
+  --primary-lightness: 45%;
+  color-scheme: light;
+}
+
+:root.dark {
+  --page-bg: rgb(17 17 17);
+  --primary-hue: 204deg;
+  --primary-lightness: 55%;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-(--page-bg) text-black antialiased dark:text-white;
+  font-feature-settings: "rlig", "calt", "ss01";
+}
+
+/* The hero and the card grids keep the font's own shapes. */
+.plain-features {
+  font-feature-settings: initial;
+}
+
+/* Lift of a card, stronger while the pointer is on it. */
+.lift {
+  box-shadow:
+    0 8px 16px rgb(0 0 0 / 0.08),
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 0 0 1px rgb(0 0 0 / 0.03);
+  transition: box-shadow 0.3s ease;
+}
+.lift:hover {
+  box-shadow:
+    0 12px 24px rgb(0 0 0 / 0.12),
+    0 2px 4px rgb(0 0 0 / 0.06),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+}
+.dark .lift {
+  box-shadow:
+    0 8px 16px rgb(255 255 255 / 0.08),
+    0 1px 2px rgb(255 255 255 / 0.04),
+    0 0 0 1px rgb(255 255 255 / 0.03);
+}
+.dark .lift:hover {
+  box-shadow:
+    0 12px 24px rgb(255 255 255 / 0.12),
+    0 2px 4px rgb(255 255 255 / 0.06),
+    0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+/* The pill shaped button of the landing pages. */
+.cta {
+  @apply mt-[1.25em] inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] transition-all duration-300 ease-in-out select-none [text-shadow:0_1px_1px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] max-md:px-4 max-md:py-2 max-md:text-lg;
+  span {
+    @apply inline-block transition-all duration-300 ease-in-out;
+  }
+  &:hover {
+    @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-600)_67%,transparent)] brightness-[1.05];
+  }
+  &:hover span,
+  &:focus-visible span {
+    @apply translate-x-[3px];
+  }
+  &:active {
+    @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] brightness-95;
+  }
+  &:active span {
+    @apply translate-x-[5px];
+  }
+  &:focus-visible {
+    @apply outline-primary-500 outline-2 outline-offset-2;
+  }
+}
+.dark .cta {
+  @apply from-blue-100 to-blue-100 text-black shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)] [text-shadow:none];
+  &:hover {
+    @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-100)_50%,transparent)];
+  }
+  &:active {
+    @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)];
   }
 }
 
-@keyframes fade-out {
-  to {
-    opacity: 0;
+.markdown {
+  @apply wrap-break-word text-slate-700 dark:text-slate-300;
+  h1,
+  h2,
+  h3 {
+    @apply text-slate-900 dark:text-slate-100;
+  }
+  li {
+    @apply my-2 leading-6;
+  }
+  :not(.image-card) > a[href^="http"]::after {
+    content: " ↗";
+  }
+  h1 {
+    @apply mb-4 text-4xl font-bold tracking-tight;
+  }
+  h2 {
+    @apply mt-10 mb-4 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
+  }
+  h3 {
+    @apply mt-8 mb-3 text-2xl font-semibold;
+  }
+  h4 {
+    @apply mt-8 text-xl font-semibold text-slate-900 dark:text-slate-100;
+  }
+  p {
+    @apply mt-5 leading-7;
+  }
+  :not(.image-card, .pager) > a:not([aria-label], .cta) {
+    @apply text-primary-500 underline underline-offset-2;
+  }
+  ul {
+    @apply mt-2 ml-6 list-disc;
+  }
+  ol {
+    @apply mt-2 ml-6 list-decimal;
+  }
+  :not(pre) > code {
+    @apply rounded-md border border-black/5 bg-black/5 px-1 py-0.5 font-mono text-[0.9em] wrap-anywhere dark:border-white/10 dark:bg-white/10;
+  }
+  pre {
+    @apply mt-5 overflow-x-auto rounded-xl border border-black/5 p-4 text-sm dark:border-white/10;
+  }
+  pre.wrap {
+    @apply wrap-break-word whitespace-pre-wrap;
+  }
+  pre span {
+    color: var(--shiki-light);
+  }
+  table {
+    @apply mt-5 block overflow-x-auto;
+  }
+  td,
+  th {
+    @apply border border-gray-300 px-4 py-2 dark:border-neutral-700;
   }
 }
 
-/**
- * Skips the crossfade entirely when the user has set OS-level reduced-motion
- * preferences, honoring the accessibility hint.
- */
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0s;
+.dark .markdown pre span {
+  color: var(--shiki-dark);
+}
+
+.markdown .inline-code span {
+  color: var(--shiki-light);
+}
+.dark .markdown .inline-code span {
+  color: var(--shiki-dark);
+}
+
+.markdown .mermaid {
+  @apply flex justify-center overflow-x-auto;
+}
+
+.alert {
+  @apply my-4 border-l-4 border-l-(--alert-color) px-4 text-sm leading-5;
+  .alert-title {
+    @apply mt-0 mb-2 flex items-center text-base font-bold text-(--alert-color);
   }
+  .alert-title::before {
+    @apply mr-2 size-4 bg-current;
+    content: "";
+    mask: var(--alert-icon) center / contain no-repeat;
+  }
+  p {
+    @apply leading-5;
+  }
+}
+.alert-caution {
+  --alert-color: var(--color-red-700);
+  --alert-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%207a.75.75%200%200%201%20.75.75v4.5a.75.75%200%200%201-1.5%200v-4.5A.75.75%200%200%201%2012%207Zm0%2010a1%201%200%201%200%200-2%201%201%200%200%200%200%202Z%27%2F%3E%3Cpath%20d%3D%27M7.328%201.47a.749.749%200%200%201%20.53-.22h8.284c.199%200%20.389.079.53.22l5.858%205.858c.141.14.22.33.22.53v8.284a.749.749%200%200%201-.22.53l-5.858%205.858a.749.749%200%200%201-.53.22H7.858a.749.749%200%200%201-.53-.22L1.47%2016.672a.749.749%200%200%201-.22-.53V7.858c0-.199.079-.389.22-.53Zm.84%201.28L2.75%208.169v7.662l5.419%205.419h7.662l5.419-5.418V8.168L15.832%202.75Z%27%2F%3E%3C%2Fsvg%3E");
+}
+.dark .alert-caution {
+  --alert-color: var(--color-red-500);
+}
+.alert-important {
+  --alert-color: var(--color-purple-600);
+  --alert-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M1.5%204.25c0-.966.784-1.75%201.75-1.75h17.5c.966%200%201.75.784%201.75%201.75v12.5a1.75%201.75%200%200%201-1.75%201.75h-9.586a.25.25%200%200%200-.177.073l-3.5%203.5A1.458%201.458%200%200%201%205%2021.043V18.5H3.25a1.75%201.75%200%200%201-1.75-1.75ZM3.25%204a.25.25%200%200%200-.25.25v12.5c0%20.138.112.25.25.25h2.5a.75.75%200%200%201%20.75.75v3.19l3.427-3.427A1.75%201.75%200%200%201%2011.164%2017h9.586a.25.25%200%200%200%20.25-.25V4.25a.25.25%200%200%200-.25-.25ZM12%206a.75.75%200%200%201%20.75.75v4a.75.75%200%200%201-1.5%200v-4A.75.75%200%200%201%2012%206Zm0%209a1%201%200%201%201%200-2%201%201%200%200%201%200%202Z%27%2F%3E%3C%2Fsvg%3E");
+}
+.dark .alert-important {
+  --alert-color: var(--color-purple-400);
+}
+.alert-note {
+  --alert-color: var(--color-blue-700);
+  --alert-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M13%207.5a1%201%200%201%201-2%200%201%201%200%200%201%202%200Zm-3%203.75a.75.75%200%200%201%20.75-.75h1.5a.75.75%200%200%201%20.75.75v4.25h.75a.75.75%200%200%201%200%201.5h-3a.75.75%200%200%201%200-1.5h.75V12h-.75a.75.75%200%200%201-.75-.75Z%27%2F%3E%3Cpath%20d%3D%27M12%201c6.075%200%2011%204.925%2011%2011s-4.925%2011-11%2011S1%2018.075%201%2012%205.925%201%2012%201ZM2.5%2012a9.5%209.5%200%200%200%209.5%209.5%209.5%209.5%200%200%200%209.5-9.5A9.5%209.5%200%200%200%2012%202.5%209.5%209.5%200%200%200%202.5%2012Z%27%2F%3E%3C%2Fsvg%3E");
+}
+.dark .alert-note {
+  --alert-color: var(--color-blue-400);
+}
+.alert-tip {
+  --alert-color: var(--color-green-700);
+  --alert-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%202.5c-3.81%200-6.5%202.743-6.5%206.119%200%201.536.632%202.572%201.425%203.56.172.215.347.422.527.635l.096.112c.21.25.427.508.63.774.404.531.783%201.128.995%201.834a.75.75%200%200%201-1.436.432c-.138-.46-.397-.89-.753-1.357a18.111%2018.111%200%200%200-.582-.714l-.092-.11c-.18-.212-.37-.436-.555-.667C4.87%2012.016%204%2010.651%204%208.618%204%204.363%207.415%201%2012%201s8%203.362%208%207.619c0%202.032-.87%203.397-1.755%204.5-.185.23-.375.454-.555.667l-.092.109c-.21.248-.405.481-.582.714-.356.467-.615.898-.753%201.357a.751.751%200%200%201-1.437-.432c.213-.706.592-1.303.997-1.834.202-.266.419-.524.63-.774l.095-.112c.18-.213.355-.42.527-.634.793-.99%201.425-2.025%201.425-3.561C18.5%205.243%2015.81%202.5%2012%202.5ZM8.75%2018h6.5a.75.75%200%200%201%200%201.5h-6.5a.75.75%200%200%201%200-1.5Zm.75%203.75a.75.75%200%200%201%20.75-.75h3.5a.75.75%200%200%201%200%201.5h-3.5a.75.75%200%200%201-.75-.75Z%27%2F%3E%3C%2Fsvg%3E");
+}
+.dark .alert-tip {
+  --alert-color: var(--color-green-500);
+}
+.alert-warning {
+  --alert-color: var(--color-yellow-700);
+  --alert-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M13%2017.5a1%201%200%201%201-2%200%201%201%200%200%201%202%200Zm-.25-8.25a.75.75%200%200%200-1.5%200v4.5a.75.75%200%200%200%201.5%200v-4.5Z%27%2F%3E%3Cpath%20d%3D%27M9.836%203.244c.963-1.665%203.365-1.665%204.328%200l8.967%2015.504c.963%201.667-.24%203.752-2.165%203.752H3.034c-1.926%200-3.128-2.085-2.165-3.752Zm3.03.751a1.002%201.002%200%200%200-1.732%200L2.168%2019.499A1.002%201.002%200%200%200%203.034%2021h17.932a1.002%201.002%200%200%200%20.866-1.5L12.866%203.994Z%27%2F%3E%3C%2Fsvg%3E");
+}
+.dark .alert-warning {
+  --alert-color: var(--color-yellow-500);
+}
+
+.steps {
+  @apply mb-12 ml-4 border-l border-gray-200 pl-6 dark:border-neutral-800;
+  counter-reset: step;
+  h3 {
+    @apply relative;
+    counter-increment: step;
+  }
+  h3::before {
+    @apply absolute top-0 -left-[2.6rem] flex size-8 items-center justify-center rounded-full bg-gray-100 text-base dark:bg-neutral-800;
+    content: counter(step);
+  }
+}
+.steps-bullet h3::before {
+  content: "●";
+}
+
+.image-card {
+  @apply mt-5 mb-7 block w-fit overflow-hidden rounded-2xl bg-white shadow-md dark:bg-neutral-800;
+}
+
+.file-tree {
+  @apply mt-5 w-fit rounded-lg border border-gray-200 px-4 py-2 text-sm dark:border-neutral-800;
+}
+
+.dark .steps h3::before {
+  background: var(--color-neutral-800);
+  color: var(--color-neutral-100);
+}
+
+.alert-quote {
+  --alert-color: var(--color-slate-700);
+  .alert-heading {
+    @apply mb-2 flex items-center gap-2 text-base font-bold text-(--alert-color);
+  }
+}
+.dark .alert-quote {
+  --alert-color: var(--color-slate-200);
+}
+.image-caption {
+  @apply px-4 py-3 text-sm opacity-80;
+}
+
+html:has([data-drawer][open]) {
+  overflow: hidden;
 }

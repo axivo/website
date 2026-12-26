@@ -10,6 +10,7 @@
 *.txt
 logs/
 !**/llms.txt/
+!public/robots.txt
 
 # MacOS
 **/.DS_Store
@@ -18,10 +19,11 @@ logs/
 Icon
 ._*
 
-# Next.js
-.next/
-.open-next/
-out/
+# Astro
+.astro/
+.cloudflare/
+.r2/
+dist/
 
 # Node.js
 certs/
@@ -39,4 +41,3 @@ node_modules/
 # Wrangler
 .dev.vars
 .wrangler/
-src/build/
