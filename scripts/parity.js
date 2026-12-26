@@ -1,15 +1,22 @@
 /**
- * @fileoverview Compares two deployments of the site, a reference and a
- * candidate, address by address. Checks status, redirect target and cache
- * header of every address in the reference sitemap. With `--shapes` it also
- * compares the SVG shapes of every page, for two builds of the same design.
- * With `--styles` it compares computed styles of a few probes in a headless
- * browser, when `playwright-core` is installed.
+ * @fileoverview Compares the site with a reference, address by address. The
+ * reference is another deployment, or a snapshot saved from one. Checks status,
+ * redirect target and cache header of every address in the sitemap. With
+ * `--shapes` it also compares the SVG shapes of every page, and with
+ * `--styles` computed styles of a few probes in a headless browser, when
+ * `playwright-core` is installed. Shapes and styles only compare two builds of
+ * the same design.
  *
- * Usage: node scripts/parity.js <reference> <candidate> [--limit N] [--shapes] [--styles]
+ * Usage:
+ *   node scripts/parity.js <reference> <candidate> [--limit N] [--shapes] [--styles]
+ *   node scripts/parity.js <candidate> --save <file> [--limit N] [--shapes] [--styles]
+ *   node scripts/parity.js <candidate> --against <file>
  *
- * Exits with 1 when a difference is found.
+ * A snapshot remembers the options it was saved with. Exits with 1 when a
+ * difference is found.
  */
+
+import { readFile, writeFile } from 'node:fs/promises'
 
 const concurrency = 8
 const probes = [
@@ -95,6 +102,67 @@ async function inspect(base, path, shapes) {
 }
 
 /**
+ * Reads the computed styles of the probes on a few pages. Skips with a notice
+ * when `playwright-core` or a browser is not available.
+ *
+ * @param {string} base - Site origin
+ * @returns {Promise<object>} Styles of the probes by address, empty when skipped
+ */
+async function readStyles(base) {
+  let chromium
+  try {
+    ;({ chromium } = await import('playwright-core'))
+  } catch {
+    console.info('Styles skipped: playwright-core is not installed')
+    return {}
+  }
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH
+  })
+  const styles = {}
+  for (const path of stylePaths) {
+    const page = await browser.newPage({
+      viewport: { height: 900, width: 1280 }
+    })
+    await page.goto(`${base}${path}`, { waitUntil: 'load' })
+    styles[path] = await page.evaluate(
+      (list) =>
+        list.map(({ props, selector }) => {
+          const element = document.querySelector(selector)
+          return element
+            ? props.map((prop) => getComputedStyle(element)[prop]).join(' ')
+            : 'missing'
+        }),
+      probes
+    )
+    await page.close()
+  }
+  await browser.close()
+  return styles
+}
+
+/**
+ * Reads what the comparison needs from a site.
+ *
+ * @param {string} base - Site origin
+ * @param {string[]} paths - Addresses
+ * @param {object} options - Whether shapes and styles are read
+ * @returns {Promise<object>} Answers by address, and styles
+ */
+async function collect(base, paths, { shapes, styles }) {
+  const pages = {}
+  let next = 0
+  const worker = async () => {
+    while (next < paths.length) {
+      const path = paths[next++]
+      pages[path] = await inspect(base, path, shapes)
+    }
+  }
+  await Promise.all(Array.from({ length: concurrency }, worker))
+  return { pages, styles: styles ? await readStyles(base) : {} }
+}
+
+/**
  * Describes what differs between two answers of one address.
  *
  * @param {object} reference - Answer of the reference
@@ -139,93 +207,85 @@ function compare(reference, candidate, shapes) {
 }
 
 /**
- * Compares computed styles of the probes on a few pages. Skips with a notice
- * when `playwright-core` or a browser is not available.
+ * Describes what differs between the styles of two sites.
  *
- * @param {string[]} bases - Reference and candidate origins
- * @returns {Promise<string[]>} One line per difference
+ * @param {object} reference - Styles of the reference by address
+ * @param {object} candidate - Styles of the candidate by address
+ * @returns {string[]} One line per difference
  */
-async function compareStyles(bases) {
-  let chromium
-  try {
-    ;({ chromium } = await import('playwright-core'))
-  } catch {
-    console.info('Styles skipped: playwright-core is not installed')
-    return []
-  }
+function compareStyles(reference, candidate) {
   const found = []
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_PATH
-  })
-  for (const path of stylePaths) {
-    const read = []
-    for (const base of bases) {
-      const page = await browser.newPage({
-        viewport: { height: 900, width: 1280 }
-      })
-      await page.goto(`${base}${path}`, { waitUntil: 'load' })
-      read.push(
-        await page.evaluate(
-          (list) =>
-            list.map(({ props, selector }) => {
-              const element = document.querySelector(selector)
-              return element
-                ? props.map((prop) => getComputedStyle(element)[prop]).join(' ')
-                : 'missing'
-            }),
-          probes
-        )
-      )
-      await page.close()
-    }
+  for (const [path, before] of Object.entries(reference)) {
     probes.forEach(({ name }, index) => {
-      if (read[0][index] !== read[1][index]) {
-        found.push(`${path} ${name}: ${read[0][index]} -> ${read[1][index]}`)
+      const after = candidate[path]?.[index]
+      if (before[index] !== after) {
+        found.push(`${path} ${name}: ${before[index]} -> ${after}`)
       }
     })
   }
-  await browser.close()
   return found
 }
 
 /**
- * Runs the comparison and prints the differences.
+ * Reads the value that follows an option.
+ *
+ * @param {string[]} args - Arguments
+ * @param {string} name - Option name
+ * @returns {string|undefined} Value, when the option is given
+ */
+function getValue(args, name) {
+  const index = args.indexOf(name)
+  return index < 0 ? undefined : args[index + 1]
+}
+
+/**
+ * Runs the comparison, or saves a snapshot, and prints the result.
  *
  * @returns {Promise<void>}
  */
 async function main() {
   const args = process.argv.slice(2)
-  const [reference, candidate] = args
+  const sites = args
     .filter((arg) => arg.startsWith('http'))
     .map((arg) => arg.replace(/\/$/, ''))
-  if (!reference || !candidate) {
+  const save = getValue(args, '--save')
+  const against = getValue(args, '--against')
+  if (sites.length !== (save || against ? 1 : 2)) {
     console.error(
-      'Usage: node scripts/parity.js <reference> <candidate> [--limit N] [--shapes] [--styles]'
+      'Usage: node scripts/parity.js <reference> <candidate> | <candidate> --save <file> | <candidate> --against <file>'
     )
     process.exit(2)
   }
-  const limitIndex = args.indexOf('--limit')
-  const limit = limitIndex < 0 ? 0 : Number(args[limitIndex + 1])
-  const shapes = args.includes('--shapes')
-  const paths = await getPaths(reference, limit)
-  const differences = []
-  let next = 0
-  const worker = async () => {
-    while (next < paths.length) {
-      const path = paths[next++]
-      const [before, after] = await Promise.all([
-        inspect(reference, path, shapes),
-        inspect(candidate, path, shapes)
-      ])
-      for (const line of compare(before, after, shapes)) {
-        differences.push(`${path} ${line}`)
-      }
-    }
+  const candidate = sites.at(-1)
+  let options = {
+    limit: Number(getValue(args, '--limit') ?? 0),
+    shapes: args.includes('--shapes'),
+    styles: args.includes('--styles')
   }
-  await Promise.all(Array.from({ length: concurrency }, worker))
-  if (args.includes('--styles')) {
-    differences.push(...(await compareStyles([reference, candidate])))
+  let before
+  if (against) {
+    before = JSON.parse(await readFile(against, 'utf8'))
+    options = before.options
   }
+  const paths = before
+    ? Object.keys(before.pages)
+    : await getPaths(sites[0], options.limit)
+  if (save) {
+    const snapshot = { options, ...(await collect(candidate, paths, options)) }
+    await writeFile(save, JSON.stringify(snapshot))
+    console.info(`${paths.length} addresses saved to ${save}`)
+    return
+  }
+  before ??= await collect(sites[0], paths, options)
+  const after = await collect(candidate, paths, options)
+  const differences = [
+    ...paths.flatMap((path) =>
+      compare(before.pages[path], after.pages[path], options.shapes).map(
+        (line) => `${path} ${line}`
+      )
+    ),
+    ...compareStyles(before.styles, after.styles)
+  ]
   console.info(
     `${paths.length} addresses compared, ${differences.length} difference(s)`
   )

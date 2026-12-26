@@ -176,6 +176,7 @@ Check these still hold before changing how entries are rendered, cached or publi
   - `purge.js` purges the zone cache; a failed purge is reported and does not fail the deploy
 - `npm run manifests` — dry run, saved under `.r2/dry-run/`. `--write` writes them
 - `npm run parity -- <reference> <candidate>` — compares status, redirect and cache header of every sitemap address; `--shapes` compares icons, `--styles` computed styles (needs `playwright-core`)
+  - `<site> --save <file>` keeps a snapshot, `<site> --against <file>` compares with it, to guard icons and styles in later releases
 - `npm run preview` — see Preview below
 - `npm test` — tests
 
