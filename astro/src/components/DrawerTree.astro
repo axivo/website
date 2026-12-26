@@ -20,7 +20,6 @@ const build = async (collection, section) => {
       children: pages.length
         ? buildTree(pages, `/${section.path}`, section)
         : [{ href: item.href, title: 'Home' }],
-      href: item.href,
       title: item.title
     }
   })
@@ -40,19 +39,17 @@ const nodes = section
   ? await own()
   : [
       {
-        children: [{ href: '/blog', title: 'Home' }],
-        href: '/blog',
+        // A blog page passes the tree its sidebar shows.
+        children: pages ?? [{ href: '/blog', title: 'Home' }],
         title: 'Blog'
       },
       { children: projects, title: 'Projects' },
       {
         children: await build('claude', claude),
-        href: `/${claude.path}`,
         title: 'Claude'
       },
       {
         children: await build('cluster', cluster),
-        href: `/${cluster.path}`,
         title: cluster.title
       }
     ]

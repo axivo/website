@@ -20,8 +20,6 @@ const links = items.flatMap((item) => item.items ?? [item])
 const current = links
   .filter((item) => `${pathname}/`.startsWith(`${item.href}/`))
   .sort((a, b) => b.href.length - a.href.length)[0]
-const row =
-  'block rounded-md px-3 py-2 text-gray-600 aria-[current]:bg-primary-100 aria-[current]:font-semibold aria-[current]:text-primary-800 dark:text-gray-400 dark:aria-[current]:bg-primary-500/10 dark:aria-[current]:text-primary-500'
 const link =
   'text-sm whitespace-nowrap text-gray-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-gray-100 aria-[current]:transition-none dark:text-gray-400 dark:hover:text-gray-200'
 const panel =
@@ -144,32 +142,11 @@ const entry =
           >
             Search…
           </button>
-          {section && !section.navigation ? (
-            <ul class="flex flex-col gap-1">
-              {links.map((item) => (
-                <li>
-                  <a
-                    class={row}
-                    href={item.href}
-                    aria-current={item === current ? 'page' : undefined}
-                  >
-                    {item.title}
-                  </a>
-                  {item === current && nodes && (
-                    <div class="ml-3 border-l border-gray-200 pl-3 dark:border-neutral-800">
-                      <Sidebar nodes={nodes} />
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <DrawerTree
-              current={current?.href}
-              pages={nodes}
-              section={section}
-            />
-          )}
+          <DrawerTree
+            current={current?.href}
+            pages={nodes}
+            section={section?.navigation ? section : undefined}
+          />
         </div>
         <div class="border-t border-gray-200 p-4 dark:border-neutral-800">
           <ThemeSwitch />
@@ -180,6 +157,18 @@ const entry =
 </header>
 
 <script>
+  // In the phone menu a folder name opens the folder. A second tap follows its
+  // page, where it has one.
+  document
+    .querySelector('[data-drawer]')
+    ?.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest('summary a')
+      const folder = link?.closest('details')
+      if (folder && !folder.open) {
+        event.preventDefault()
+        folder.open = true
+      }
+    })
   document.querySelector('[data-drawer]')?.addEventListener('toggle', () => {
     document.querySelector('.search')?.dispatchEvent(new Event('prepare'))
   })
