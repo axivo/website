@@ -144,7 +144,7 @@ const entry =
           >
             Search…
           </button>
-          {section ? (
+          {section && !section.navigation ? (
             <ul class="flex flex-col gap-1">
               {links.map((item) => (
                 <li>
@@ -164,7 +164,11 @@ const entry =
               ))}
             </ul>
           ) : (
-            <DrawerTree />
+            <DrawerTree
+              current={current?.href}
+              pages={nodes}
+              section={section}
+            />
           )}
         </div>
         <div class="border-t border-gray-200 p-4 dark:border-neutral-800">
