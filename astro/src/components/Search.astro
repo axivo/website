@@ -32,6 +32,8 @@ const { section } = Astro.props
     let library: Promise<typeof import('@docsearch/js')> | undefined
     let started = false
     let wanted = false
+    // Letters typed between asking for search and its box appearing.
+    let typed = ''
     const fetchLibrary = () => (library ??= import('@docsearch/js'))
     const load = async (show: boolean) => {
       wanted ||= show
@@ -51,6 +53,11 @@ const { section } = Astro.props
               ...(section && { facetFilters: [`section:${section}`] })
             }
           })),
+          onClose: () => {
+            typed = ''
+            wanted = false
+          },
+          onOpen: () => requestAnimationFrame(deliver),
           onReady: () => queueMicrotask(() => wanted && instance?.open()),
           placeholder: 'Search...',
           translations: { button: { buttonText: 'Search…' } }
@@ -60,7 +67,25 @@ const { section } = Astro.props
         library = undefined
         started = false
         wanted = false
+        typed = ''
       }
+    }
+    const deliver = () => {
+      const input = document.querySelector<HTMLInputElement>('.DocSearch-Input')
+      if (!input) {
+        requestAnimationFrame(deliver)
+        return
+      }
+      if (typed) {
+        const value = Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          'value'
+        )!
+        value.set!.call(input, typed + input.value)
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      typed = ''
+      wanted = false
     }
     const open = () => load(true)
     const shortcut = (event: KeyboardEvent) => {
@@ -71,6 +96,12 @@ const { section } = Astro.props
       const combo =
         event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)
       const slash = event.key === '/' && !typing
+      const plain = !event.metaKey && !event.ctrlKey && !event.altKey
+      if (wanted && !typing && plain && event.key.length === 1) {
+        event.preventDefault()
+        typed += event.key
+        return
+      }
       // Once loaded the library answers ⌘K itself, but not the slash.
       if (instance) {
         if (slash && !instance.isOpen) {
