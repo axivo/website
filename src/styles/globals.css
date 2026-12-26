@@ -169,6 +169,10 @@ body {
     li {
       @apply my-[0.5em] leading-6;
     }
+    /* The first line of an item, above its quote, keeps the item's height. */
+    .entry-body li > p:has(+ blockquote) {
+      @apply leading-6;
+    }
     :not(.image-card) > a[href^="http"]:not(:has(code))::after {
       @apply ml-[0.25em] inline-block size-[1em] bg-current;
       content: "";
@@ -356,7 +360,7 @@ body {
   h3::before,
   h4::before {
     /* 33px wide and 41px left of the heading, the line runs through its middle. */
-    @apply absolute top-0 -left-[41px] flex size-[33px] items-center justify-center rounded-full border-4 border-(--page-bg) bg-gray-200 -indent-px text-base leading-4 font-normal text-neutral-800 inset-ring inset-ring-gray-300;
+    @apply absolute top-0 -left-[41px] flex size-[33px] items-center justify-center rounded-full border-4 border-(--page-bg) bg-gray-200 text-base leading-4 font-normal text-neutral-800 inset-ring inset-ring-gray-300;
     content: counter(step);
   }
 }

@@ -138,7 +138,9 @@ const schema =
     <Fragment>
       <h1>{title}</h1>
       <Meta collection={collection} data={post.data} />
-      <EntryNode node={entry.tree} />
+      <div class="entry-body">
+        <EntryNode node={entry.tree} />
+      </div>
       {related.length > 1 && (
         <RelatedPosts posts={related} title={collection.related} />
       )}
