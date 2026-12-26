@@ -56,6 +56,7 @@ Check these still hold before changing how entries are rendered, cached or publi
     ├── worker.js                           Worker entry: the Astro handler behind the page caches
     ├── components/
     │   ├── Breadcrumbs.astro               Bar below the navbar with the page path and the Explore menu
+    │   ├── Chevron.astro                   Arrow of the navbar and Explore menus, turned while open
     │   ├── CodeTools.astro                 Copy and word wrap buttons on code blocks
     │   ├── Description.astro               An entry description with its Markdown drawn
     │   ├── Diagrams.astro                  Draws the Mermaid blocks of a page

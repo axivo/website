@@ -5,6 +5,7 @@
  * Below the medium breakpoint the menus, search, page tree and theme move into a
  * full screen drawer.
  */
+import Chevron from '@/components/Chevron.astro'
 import DrawerTree from '@/components/DrawerTree.astro'
 import Icon from '@/components/Icon.astro'
 import Search from '@/components/Search.astro'
@@ -80,16 +81,7 @@ const entry =
           <details class="relative" data-menu>
             <summary class:list={[link, 'cursor-pointer list-none']}>
               {item.title}
-              <svg
-                class="inline size-3 transition-transform in-open:rotate-180"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                aria-hidden="true"
-              >
-                <path d="m4 6 4 4 4-4" />
-              </svg>
+              <Chevron />
             </summary>
             <div class={panel}>
               {item.items.map((child) => (

@@ -2,6 +2,7 @@
 /**
  * @fileoverview Bar below the navbar with the page path and the Explore menu.
  */
+import Chevron from '@/components/Chevron.astro'
 import Icon from '@/components/Icon.astro'
 
 const { trail, source } = Astro.props
@@ -42,16 +43,7 @@ const item =
     <details class="relative shrink-0" data-menu>
       <summary class="cursor-pointer list-none">
         Explore
-        <svg
-          class="inline size-3 transition-transform in-open:rotate-180"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          aria-hidden="true"
-        >
-          <path d="m4 6 4 4 4-4"></path>
-        </svg>
+        <Chevron />
       </summary>
       <div class="absolute top-[calc(100%+0.25rem)] right-0 min-w-64 rounded-md border border-black/5 bg-(--page-bg) py-1 shadow-lg dark:border-white/20">
         <button class={item} type="button" data-copy>
