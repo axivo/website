@@ -49,13 +49,18 @@ const { items } = Astro.props
         buttons[i]!.id = `${name}-tab-${i}`
         buttons[i]!.setAttribute('aria-controls', panel.id)
       })
-      const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
+      const last = buttons.length - 1
       buttons.forEach((button, i) => {
         button.addEventListener('click', () => select(i))
         button.addEventListener('keydown', (event) => {
-          const step = steps[event.key]
-          if (step) {
-            const next = (i + step + buttons.length) % buttons.length
+          const targets: Record<string, number> = {
+            ArrowLeft: i > 0 ? i - 1 : last,
+            ArrowRight: i < last ? i + 1 : 0,
+            End: last,
+            Home: 0
+          }
+          const next = targets[event.key]
+          if (next !== undefined) {
             event.preventDefault()
             select(next)
             buttons[next]!.focus()
