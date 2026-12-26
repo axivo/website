@@ -349,7 +349,7 @@ Secrets required in `.dev.vars` for the HTTPS path:
 
 ### Deploy
 
-Workers Builds, project `website`: build `npm test && npx cf build`, deploy `npm run deploy`, branch previews `npx cf previews deploy`. The `axivo.com` domain is set in the dashboard, not in `cloudflare.config.ts`.
+Workers Builds, project `website`: build `npm run build` (tests, then `cf build`), deploy `npm run deploy`, branch previews `npx cf previews deploy`. The `axivo.com` domain is set in the dashboard, not in `cloudflare.config.ts`.
 
 Secrets required in the deploy environment:
 

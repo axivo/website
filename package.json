@@ -7,7 +7,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "build": "astro build",
+    "build": "npm test && cf build",
     "deploy": "npm run manifests -- --write && npx cf deploy --prebuilt && npm run purge",
     "dev": "astro dev",
     "format": "prettier --write .",
