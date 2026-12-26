@@ -12,7 +12,8 @@
  *   node scripts/parity.js <candidate> --save <file> [--limit N] [--shapes] [--styles]
  *   node scripts/parity.js <candidate> --against <file>
  *
- * A snapshot remembers the options it was saved with. Exits with 1 when a
+ * A snapshot holds only the addresses of its day: save again after adding pages.
+ * It also remembers the options it was saved with. Exits with 1 when a
  * difference is found.
  */
 
