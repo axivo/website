@@ -10,6 +10,8 @@ import { metadata } from '@/config/site.js'
 
 export const prerender = false
 
+// Lists and single entries are read fresh, as on the previous site.
+const fresh = { 'cache-control': 'public, max-age=0, must-revalidate' }
 const noStore = { 'cache-control': 'no-store' }
 
 /**
@@ -71,7 +73,9 @@ export async function GET({ url }) {
       const entry =
         key.startsWith('src/content/') && (await env.CONTENT_BUCKET.head(key))
       return entry
-        ? Response.json(decodeMetadata(entry.customMetadata))
+        ? Response.json(decodeMetadata(entry.customMetadata), {
+            headers: fresh
+          })
         : Response.json(
             { error: 'Object not found' },
             { status: 404, headers: noStore }
@@ -80,9 +84,11 @@ export async function GET({ url }) {
     const object = await env.CONTENT_BUCKET.get(metadata[collection])
     const manifest = object ? await object.json() : { objects: [], total: 0 }
     if (url.searchParams.get('output') !== 'tags') {
-      return Response.json(manifest)
+      return Response.json(manifest, { headers: fresh })
     }
-    const headers = object ? { 'cache-control': 'public, s-maxage=86400' } : {}
+    const headers = object
+      ? { 'cache-control': 'public, s-maxage=86400' }
+      : fresh
     return Response.json(getTagCounts(manifest.objects), { headers })
   } catch (error) {
     console.error('[metadata] error', error?.message, error?.stack)
