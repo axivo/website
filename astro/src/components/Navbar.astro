@@ -157,18 +157,18 @@ const entry =
 </header>
 
 <script>
-  // In the phone menu a folder name opens the folder. A second tap follows its
-  // page, where it has one.
-  document
-    .querySelector('[data-drawer]')
-    ?.addEventListener('click', (event) => {
-      const link = (event.target as Element).closest('summary a')
-      const folder = link?.closest('details')
-      if (folder && !folder.open) {
-        event.preventDefault()
-        folder.open = true
-      }
-    })
+  // A folder with a page of its own, a date, leads there and the menu stays
+  // open, as on the previous site.
+  const drawer = document.querySelector('[data-drawer]')
+  drawer?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('summary a')) {
+      sessionStorage.setItem('drawer', 'open')
+    }
+  })
+  if (sessionStorage.getItem('drawer')) {
+    sessionStorage.removeItem('drawer')
+    drawer?.setAttribute('open', '')
+  }
   document.querySelector('[data-drawer]')?.addEventListener('toggle', () => {
     document.querySelector('.search')?.dispatchEvent(new Event('prepare'))
   })
