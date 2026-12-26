@@ -48,7 +48,7 @@ Check these still hold before changing how entries are rendered, cached or publi
 │   ├── parity.js                           Compares two deployments of the site, address by address
 │   ├── preview.js                          Preview script for local LAN-accessible HTTPS server
 │   ├── purge.js                            Purges the zone cache after a deploy, so year long pages of the previous build are not served
-│   └── seed.js                             Loads sample entries into the local R2 bucket
+│   └── seed.js                             Loads a folder of entries into the local R2 bucket, run by hand
 └── src/
     ├── assets/fonts/                       Fonts of the site and the social card
     ├── assets/icons/                       Every icon, one SVG file each; `Icon.astro` finds them by name
@@ -339,7 +339,7 @@ The `npm run preview` command runs `scripts/preview.js`, which produces a local 
 2. Credentials missing — logs a notice and runs the preview server in plain HTTP on the LAN IP
    - Useful for fresh clones that haven't set up the Cloudflare token yet
 
-The bucket is simulated locally. With `CONTENT_SOURCE=remote` the preview first copies the real entries into it, reading only; without it, `scripts/seed.js` fills it with samples. Either way the preview writes the manifests into the simulated bucket before building.
+The bucket is simulated locally. With `CONTENT_SOURCE=remote` the preview first copies the real entries into it, reading only; without it, the bucket keeps what is already there, and `node scripts/seed.js <folder>` adds entries by hand. Either way the preview writes the manifests into the simulated bucket before building.
 
 Secrets required in `.dev.vars` for the HTTPS path:
 
