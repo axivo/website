@@ -20,14 +20,6 @@ I'm a site reliability engineer specialized in:
 
 The site is an Astro application deployed to Cloudflare Workers via `@astrojs/cloudflare`. Content lives outside the deployment artifact: reflections and blog posts are MDX files in R2, fetched and rendered at request time. Cloudflare's zone CDN absorbs warm traffic without invoking the Worker; the Worker only runs on cold misses, post-purge first hits, and dynamic paths (`/metadata`, `/og`). Documentation pages are built ahead of time and served as static files. The whole thing runs for the price of a coffee per month.
 
-### Configuration
-
-- `astro.config.mjs` — pages are static by default, and the Cloudflare adapter serves the routes that opt out with `prerender = false`
-  - Local access uses the certificate cached for the preview hostname, bound to the LAN address. It is only read there, never issued or renewed; without it, the servers answer on plain HTTP at localhost
-  - `BUILD_ID` scopes the page caches to one build, so a deploy drops them
-  - The chunk size warning is raised because DocSearch is one large file, loaded on first use
-- `cloudflare.config.ts` — the domain is set in the dashboard. The bucket is simulated during local development; a deployed Worker binds the real one, and its routes only read it
-
 ### Design Rules
 
 Check these still hold before changing how entries are rendered, cached or published:
@@ -377,9 +369,7 @@ Declared in `cloudflare.config.ts`:
 
 ## Coding Standards
 
-- JSDoc `@fileoverview` on every file, `@param`/`@returns` on all functions. Root configuration files are the exception
-- No comments in the root configuration files; what a reader needs about them goes in this file
-- Comments in stylesheets stay: they are notes for the next reader, a short one above a custom class or an odd rule
+- JSDoc `@fileoverview` on every file, `@param`/`@returns` on all functions
 - No empty lines inside functions
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)
 - Alphabetical ordering for imports, exports, and configuration arrays
@@ -407,7 +397,7 @@ Declared in `cloudflare.config.ts`:
 
 ## Style
 
-References for third-party component styling. Provenance notes belong here, not in the stylesheets.
+References for third-party component styling. CSS files stay clean — no inline comment blocks, no provenance notes. Look here instead.
 
 ### Algolia DocSearch
 
@@ -426,7 +416,7 @@ Theme switching follows the rest of the site: declare full palette in `:root`, o
 
 Color pairs: `gray-200 / neutral-800` for borders and `gray-100 / neutral-900` for raised gray panels. Stick to these pairs unless there's a specific reason to deviate — they keep additions visually coherent with the rest of the site.
 
-Verify variable wiring before relying on it. Some DocSearch elements consume _different_ variables than their names suggest. The kbd-keys at `.DocSearch-Commands-Key` use `--docsearch-background-color`, not `--docsearch-key-background` (which exists in some legacy docs but is not consumed by the v4 stylesheet). Always grep the published `style.css` for the property name to confirm it reaches the element you think.
+Verify variable wiring before relying on it. Some DocSearch elements consume *different* variables than their names suggest. The kbd-keys at `.DocSearch-Commands-Key` use `--docsearch-background-color`, not `--docsearch-key-background` (which exists in some legacy docs but is not consumed by the v4 stylesheet). Always grep the published `style.css` for the property name to confirm it reaches the element you think.
 
 ## Issues
 
