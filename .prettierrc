@@ -11,6 +11,12 @@
       "options": {
         "parser": "astro"
       }
+    },
+    {
+      "files": [".github/renovate.json5", ".vscode/*.json"],
+      "options": {
+        "parser": "json-stringify"
+      }
     }
   ],
   "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
