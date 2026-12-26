@@ -25,11 +25,11 @@ const contains = (node) =>
         >
           <summary
             class:list={[
-              'flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-400 dark:hover:bg-primary-100/5 dark:hover:text-gray-50',
+              'flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-gray-50',
               // The phone menu marks the group holding the current page.
               (node.href === pathname ||
                 (collapsed && level === 0 && contains(node))) &&
-                'bg-primary-100 text-primary-800 dark:bg-[hsl(var(--primary-hue)_100%_77%/0.1)] dark:text-primary-500 font-semibold'
+                'bg-primary-100 text-primary-800 dark:bg-primary-500/10 dark:text-primary-500 font-semibold'
             ]}
           >
             {node.href ? (
@@ -53,7 +53,7 @@ const contains = (node) =>
         </details>
       ) : (
         <a
-          class="aria-[current]:bg-primary-100 aria-[current]:font-semibold aria-[current]:text-primary-800 dark:aria-[current]:bg-primary-500/10 dark:aria-[current]:text-primary-500 block rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-400 dark:hover:bg-primary-100/5 dark:hover:text-gray-50"
+          class="aria-[current]:bg-primary-100 aria-[current]:font-semibold aria-[current]:text-primary-800 dark:aria-[current]:bg-primary-500/10 dark:aria-[current]:text-primary-500 block rounded-sm px-2 py-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-gray-50"
           href={node.href}
           aria-current={node.href === pathname ? 'page' : undefined}
         >

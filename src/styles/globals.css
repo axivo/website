@@ -65,19 +65,6 @@ body {
   font-feature-settings: "rlig", "calt", "ss01";
 }
 
-/* Code takes the same glyph shapes as text, and code blocks are drawn without
-   smoothing, which looks a little heavier on a Mac. */
-pre,
-code,
-kbd,
-samp {
-  font-feature-settings: "rlig", "calt", "ss01";
-}
-
-pre {
-  @apply subpixel-antialiased;
-}
-
 /* Selected text, and the ring around what the keyboard is on. */
 ::selection {
   background: hsl(var(--primary-hue) 100% var(--primary-lightness) / 0.3);
@@ -233,7 +220,7 @@ pre {
     @apply rounded-[0.375em] border border-black/4 bg-black/3 px-[0.25em] py-[0.12em] font-mono text-[0.9em] leading-[1.333] wrap-anywhere dark:border-white/10 dark:bg-white/10;
   }
   pre {
-    @apply mt-5 overflow-x-auto rounded-xl p-4 text-sm ring-1 ring-black/5 ring-inset dark:ring-white/10;
+    @apply mt-5 overflow-x-auto rounded-md bg-white p-4 text-sm ring-1 ring-gray-300 ring-inset dark:bg-black dark:ring-neutral-700;
     code {
       @apply block text-xs;
     }

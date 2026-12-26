@@ -98,7 +98,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
         {toc.map((item) => (
           <a
             class:list={[
-              'block py-1 subpixel-antialiased text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
+              'block py-1 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
               ['font-semibold', 'pl-3', 'pl-6'][item.depth - 2]
             ]}
             href={`#${item.slug}`}
@@ -171,22 +171,15 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
   }
   addEventListener('scroll', spy, { passive: true })
   spy()
-  // A long sidebar starts at the current page, as on the previous site.
+  // A long sidebar starts at the current page.
   const current = document.querySelector<HTMLElement>(
     'aside [aria-current="page"]'
   )
   const list = current?.closest<HTMLElement>('.overflow-y-auto')
   if (current && list) {
-    // The row is centered together with whatever is open below it. The
-    // previous site did so before its theme switch was drawn, in a list that
-    // much taller, and pages still open at the same place.
-    const height = list.clientHeight + 33
-    const row = current.closest('li')!.getBoundingClientRect()
-    const top = row.top - list.getBoundingClientRect().top
-    list.scrollTop = Math.min(
-      top - (height - row.height) / 2,
-      list.scrollHeight - height
-    )
+    const { top } = current.getBoundingClientRect()
+    list.scrollTop +=
+      top - list.getBoundingClientRect().top - list.clientHeight / 2
   }
   const toggle = document.querySelector('[data-sidebar-toggle]')
   toggle?.addEventListener('click', () => {
