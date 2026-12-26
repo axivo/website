@@ -384,6 +384,7 @@ Declared in `cloudflare.config.ts`:
 - A comment says why, never that another site did it that way
 - One place per rule
 - A visible change is proven by `npm run parity` or a measurement, not by eye
+- Peers decide the best implementation, measured; Floren is asked on taste
 
 ### CSS Conventions
 
