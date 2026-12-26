@@ -43,7 +43,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
         <Sidebar nodes={nodes} />
       </div>
       <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-neutral-800">
-        <div class="[.sidebar-collapsed_&]:hidden">
+        <div class="grow [.sidebar-collapsed_&]:hidden">
           <ThemeSwitch />
         </div>
         <button
