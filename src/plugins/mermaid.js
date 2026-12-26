@@ -15,8 +15,12 @@ function remarkMermaid() {
         delete node.value
         delete node.lang
         node.type = 'paragraph'
-        node.data = { hProperties: { className: ['mermaid'] } }
-        node.children = [{ type: 'text', value }]
+        // Out of the syntax tree, so no later plugin rewrites the diagram's arrows.
+        node.data = {
+          hChildren: [{ type: 'text', value }],
+          hProperties: { className: ['mermaid'] }
+        }
+        node.children = []
       }
       node.children?.forEach(visit)
     }

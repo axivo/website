@@ -238,6 +238,9 @@ body {
       scrollbar-gutter: stable;
       scrollbar-width: thin;
     }
+    td code {
+      @apply wrap-break-word;
+    }
     td,
     th {
       @apply border-b border-gray-200 py-2 pr-4 pl-0 dark:border-gray-700;
@@ -371,6 +374,9 @@ body {
 
 .image-card {
   @apply mt-5 mb-7 block w-fit overflow-hidden rounded-2xl bg-white shadow-md dark:bg-neutral-800;
+  img {
+    @apply w-full;
+  }
 }
 
 .markdown .file-tree {
