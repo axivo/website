@@ -1,0 +1,58 @@
+---
+/**
+ * @fileoverview Expandable tree of the phone menu: a section's tabs inside a
+ * section, the whole site elsewhere.
+ */
+import { getCollection } from 'astro:content'
+import Sidebar from '@/components/Sidebar.astro'
+import { section as claude } from '@/config/claude.js'
+import { section as cluster } from '@/config/cluster.js'
+import { navigation } from '@/config/menu.js'
+import { buildTree } from '@/lib/tree.js'
+
+const { current, pages, section } = Astro.props
+const build = async (collection, section) => {
+  const entries = await getCollection(collection)
+  return section.navigation.map((item) => {
+    const tab = item.href.split('/').pop()
+    const pages = entries.filter((entry) => entry.id.split('/')[0] === tab)
+    return {
+      children: pages.length
+        ? buildTree(pages, `/${section.path}`, section)
+        : [{ href: item.href, title: 'Home' }],
+      title: item.title
+    }
+  })
+}
+// Inside a section, the current tab keeps the tree its sidebar shows.
+const own = async () => {
+  const collection = section.path === claude.path ? 'claude' : 'cluster'
+  const tabs = await build(collection, section)
+  return tabs.map((node, index) =>
+    section.navigation[index].href === current && pages
+      ? { ...node, children: pages }
+      : node
+  )
+}
+const projects = navigation.flatMap((item) => item.items ?? [])
+const nodes = section
+  ? await own()
+  : [
+      {
+        // A blog page passes the tree its sidebar shows.
+        children: pages ?? [{ href: '/blog', title: 'Home' }],
+        title: 'Blog'
+      },
+      { children: projects, title: 'Projects' },
+      {
+        children: await build('claude', claude),
+        title: 'Claude'
+      },
+      {
+        children: await build('cluster', cluster),
+        title: cluster.title
+      }
+    ]
+---
+
+<Sidebar nodes={nodes} collapsed />

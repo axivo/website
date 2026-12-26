@@ -1,0 +1,176 @@
+---
+/**
+ * @fileoverview Documentation page: sidebar, content and table of contents.
+ */
+import ArrowRight from '@/assets/icons/arrow-right.svg'
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import CodeTools from '@/components/CodeTools.astro'
+import Diagrams from '@/components/Diagrams.astro'
+import Icon from '@/components/Icon.astro'
+import Pager from '@/components/Pager.astro'
+import Sidebar from '@/components/Sidebar.astro'
+import ThemeSwitch from '@/components/ThemeSwitch.astro'
+import Base from '@/layouts/Base.astro'
+
+const {
+  title,
+  description,
+  headings,
+  nodes,
+  schema,
+  section,
+  separator,
+  source,
+  trail,
+  updated
+} = Astro.props
+const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
+---
+
+<Base
+  title={title}
+  description={description}
+  schema={schema}
+  nodes={nodes}
+  section={section}
+  separator={separator}
+  wide
+>
+  <Breadcrumbs trail={trail} source={source} />
+  <div class="flex w-full max-md:flex-col">
+    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col p-4 max-md:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
+      <div class="min-h-0 grow overflow-y-auto [.sidebar-collapsed_&]:invisible">
+        <Sidebar nodes={nodes} />
+      </div>
+      <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-neutral-800">
+        <div class="grow [.sidebar-collapsed_&]:hidden">
+          <ThemeSwitch />
+        </div>
+        <button
+          class="cursor-pointer rounded-md p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800"
+          type="button"
+          aria-label="Toggle sidebar"
+          aria-expanded="true"
+          data-sidebar-toggle
+        >
+          <Icon
+            name="go/GoSidebarExpand"
+            size={12}
+            class="[.sidebar-collapsed_&]:hidden"
+          />
+          <Icon
+            name="go/GoSidebarCollapse"
+            size={12}
+            class="hidden [.sidebar-collapsed_&]:block"
+          />
+        </button>
+      </div>
+    </aside>
+    <article class="markdown min-h-[calc(100dvh-4rem)] min-w-0 grow px-4 pt-4 pb-8 md:px-12">
+      <slot />
+      <Diagrams />
+      <CodeTools />
+      {updated && (
+        <p class="mt-12 mb-8 text-end text-xs text-gray-600 dark:text-gray-400">
+          Last updated on{' '}
+          <time datetime={updated}>
+            {new Date(updated).toLocaleDateString('en-US', {
+              dateStyle: 'long',
+              timeZone: 'UTC'
+            })}
+          </time>
+        </p>
+      )}
+      <Pager nodes={nodes} />
+    </article>
+    <nav
+      class="sticky top-[97px] h-[calc(100dvh-97px)] w-64 shrink-0 overflow-y-auto px-4 pt-6 pb-4 text-sm max-xl:hidden"
+      aria-label="Table of contents"
+    >
+      {toc.length > 0 && (
+        <p class="mb-6 font-semibold tracking-tight">On This Page</p>
+      )}
+      {toc.map((item) => (
+        <a
+          class:list={[
+            'block py-1 text-gray-500 hover:text-current aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
+            ['font-semibold', 'pl-3', 'pl-6'][item.depth - 2]
+          ]}
+          href={`#${item.slug}`}
+          data-toc
+        >
+          {item.text}
+        </a>
+      ))}
+      <a
+        class="mt-4 block border-t border-gray-200 pt-4 text-xs text-gray-500 hover:text-current dark:border-neutral-800"
+        href="https://github.com/axivo/website/discussions"
+      >
+        Question? Give us feedback{' '}
+        <Icon name="link-arrow" size="1em" class="inline align-baseline" />
+      </a>
+      <button
+        class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-500 hover:text-current"
+        type="button"
+        data-top
+      >
+        Scroll to top{' '}
+        <ArrowRight class="inline size-[1.1em] -rotate-90 rounded-full border border-current" />
+      </button>
+    </nav>
+  </div>
+</Base>
+
+<script>
+  const top = document.querySelector('[data-top]')
+  top?.addEventListener('click', () => scrollTo({ behavior: 'smooth', top: 0 }))
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')]
+  const headings = links.flatMap((link) => {
+    const heading = document.getElementById(
+      decodeURIComponent(link.hash.slice(1))
+    )
+    return heading ? [{ heading, link }] : []
+  })
+  // The active heading is the last one that passed under the sticky bars, so a
+  // jump to any position still finds it.
+  const spy = () => {
+    const active =
+      headings.findLast(
+        ({ heading }) => heading.getBoundingClientRect().top <= 120
+      ) ?? headings[0]
+    // The way back up shows once the third heading of the list is reached.
+    top?.classList.toggle('invisible', !active || headings.indexOf(active) < 2)
+    if (!active || active.link.hasAttribute('aria-current')) {
+      return
+    }
+    links.forEach((link) =>
+      link.toggleAttribute('aria-current', link === active.link)
+    )
+    const nav = active.link.closest('nav')!
+    const { offsetTop, offsetHeight } = active.link
+    if (
+      offsetTop < nav.scrollTop ||
+      offsetTop + offsetHeight > nav.scrollTop + nav.clientHeight
+    ) {
+      nav.scrollTo({ top: offsetTop - nav.clientHeight / 2 })
+    }
+  }
+  addEventListener('scroll', spy, { passive: true })
+  spy()
+  // A long sidebar starts at the current page, as on the previous site.
+  const current = document.querySelector<HTMLElement>(
+    'aside [aria-current="page"]'
+  )
+  const list = current?.closest<HTMLElement>('.overflow-y-auto')
+  if (current && list) {
+    const offset =
+      current.getBoundingClientRect().top - list.getBoundingClientRect().top
+    list.scrollTop += offset - list.clientHeight / 2
+  }
+  const toggle = document.querySelector('[data-sidebar-toggle]')
+  toggle?.addEventListener('click', () => {
+    const closed =
+      document.documentElement.classList.toggle('sidebar-collapsed')
+    toggle.setAttribute('aria-expanded', String(!closed))
+  })
+</script>

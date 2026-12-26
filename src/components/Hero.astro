@@ -1,0 +1,31 @@
+---
+/**
+ * @fileoverview Landing page banner.
+ *
+ * Gradient title, content slot and theme-aware image.
+ */
+const { title, image } = Astro.props
+---
+
+<div class="plain-features py-4 md:py-8">
+  <div class="mx-auto flex max-w-[70rem] flex-col-reverse items-center gap-4 px-4 text-center md:flex-row md:gap-8 md:px-2.5 md:text-left">
+    <div class="min-w-0 flex-1 md:-mt-8">
+      <h1 class="inline-flex bg-[linear-gradient(146deg,#000,#757a7d)] bg-clip-text text-5xl leading-tight font-bold tracking-[-2px] text-transparent md:text-[clamp(2.5rem,8vw,4rem)] dark:bg-[linear-gradient(146deg,#fff,#757a7d)]">
+        {title}
+      </h1>
+      <div class="flex flex-wrap items-center justify-center text-lg leading-normal md:justify-start [&>p]:w-full md:text-[clamp(1.2rem,3vw,1.4rem)]">
+        <slot />
+      </div>
+    </div>
+    <div class="w-[clamp(12rem,30vw,24rem)] shrink-0">
+      <img
+        class:list={[image.dark && 'dark:hidden']}
+        src={image.light ?? image}
+        alt={title}
+      />
+      {image.dark && (
+        <img class="hidden dark:block" src={image.dark} alt={title} />
+      )}
+    </div>
+  </div>
+</div>

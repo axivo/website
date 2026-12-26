@@ -1,0 +1,156 @@
+---
+/**
+ * @fileoverview Every page of a dated collection: front, date index, entry,
+ * tag index and tag.
+ */
+import EntryNode from '@/components/EntryNode.astro'
+import Heading from '@/components/Heading.astro'
+import Icon from '@/components/Icon.astro'
+import { components } from '@/components/mdx/index.js'
+import Meta from '@/components/Meta.astro'
+import PostList from '@/components/PostList.astro'
+import RelatedPosts from '@/components/RelatedPosts.astro'
+import { pageSize, profiles } from '@/config/posts.js'
+import Docs from '@/layouts/Docs.astro'
+import {
+  formatDate,
+  getCrumbs,
+  getNodes,
+  getRelated,
+  getTags
+} from '@/lib/posts.js'
+import { entrySchema } from '@/lib/schema.js'
+
+const { collection, front, page, source } = Astro.props
+const { section } = collection
+const { kind, date, entry, post, posts, tag } = page
+const root = { href: collection.path, title: front.frontmatter.seoTitle }
+root.title ??= section.title
+let title = front.frontmatter.seoTitle ?? front.frontmatter.title ?? root.title
+let description = front.frontmatter.description
+let listed = posts
+let headings = []
+let trail = [root]
+if (kind === 'front') {
+  trail = [root, { title: 'Home' }]
+}
+if (kind === 'date') {
+  title = formatDate(date)
+  description = collection.describe(title)
+  listed = posts.filter((item) => `${item.id}/`.startsWith(`${date}/`))
+  trail = [root, ...getCrumbs(date, collection.path)]
+} else if (kind === 'entry') {
+  title = post.data.title
+  description = post.data.description ?? `${title} — ${section.title}`
+  headings = entry.headings
+  const day = post.id.split('/').slice(0, 3).join('/')
+  trail = [root, ...getCrumbs(day, collection.path), { title }]
+} else if (kind === 'tag') {
+  title = tag
+  description = collection.describe(tag)
+  listed = posts.filter((item) => item.data.tags.includes(tag))
+  trail = [
+    root,
+    { href: `${collection.path}/tags`, title: 'Tags' },
+    { title: tag }
+  ]
+} else if (kind === 'tags') {
+  title = 'Tags'
+  description = `Browse all ${collection.noun} by topic tags.`
+  trail = [root, { title }]
+}
+// Date and tag lists carry their own heading, without the word latest.
+const list =
+  kind === 'front'
+    ? { id: collection.sectionId, title: collection.sectionTitle }
+    : {
+        id: collection.name,
+        title: kind === 'tag' ? collection.tagTitle : collection.listTitle
+      }
+if (kind === 'front' || kind === 'date' || kind === 'tag') {
+  const latest = listed.slice(0, pageSize).map((item) => ({
+    depth: 3,
+    slug: item.id.split('/').pop(),
+    text: item.data.title
+  }))
+  headings = [
+    ...(kind === 'front' ? ((await front.getHeadings?.()) ?? []) : []),
+    // On a tag page the outline keeps the longer name.
+    {
+      depth: 2,
+      slug: list.id,
+      text: kind === 'tag' ? collection.listTitle : list.title
+    },
+    ...latest
+  ]
+}
+const related = kind === 'entry' ? getRelated(post, posts) : []
+const Front = front.Content
+const schema =
+  kind === 'entry'
+    ? entrySchema({
+        author: profiles[collection.name],
+        data: post.data,
+        type: collection.name === 'blog' ? 'BlogPosting' : 'Article',
+        url: new URL(Astro.url.pathname, Astro.site)
+      })
+    : undefined
+---
+
+<Docs
+  source={
+    kind === 'tags' ? null : kind === 'front' ? source : (entry?.source ?? '')
+  }
+  trail={trail}
+  title={`${title} – ${section.title}`}
+  separator="|"
+  description={description}
+  headings={headings}
+  nodes={getNodes(posts, collection)}
+  schema={schema}
+  section={section}
+>
+  {kind === 'front' && <Front components={components} />}
+  {(kind === 'date' || kind === 'tag') && <h1>{title}</h1>}
+  {(kind === 'front' || kind === 'date' || kind === 'tag') && (
+    <Fragment>
+      <Heading id={list.id}>
+        {kind !== 'tag' && (
+          <Icon name="go/GoTelescope" size={36} class="mr-2 inline pb-1" />
+        )}
+        {list.title}
+      </Heading>
+      <PostList
+        collection={collection}
+        posts={listed}
+        limit={kind === 'front' ? pageSize : undefined}
+      />
+    </Fragment>
+  )}
+  {kind === 'entry' && (
+    <Fragment>
+      <h1>{title}</h1>
+      <Meta collection={collection} data={post.data} />
+      <EntryNode node={entry.tree} />
+      {related.length > 1 && (
+        <RelatedPosts posts={related} title={collection.related} />
+      )}
+    </Fragment>
+  )}
+  {kind === 'tags' && (
+    <Fragment>
+      <h1>{title}</h1>
+      <div class="mt-4 grid grid-cols-2 items-center gap-x-2 gap-y-4 md:grid-cols-3">
+        {getTags(posts).map(([name, count]) => (
+          <a
+            class="inline-flex max-w-full min-w-0 items-center gap-2 justify-self-start wrap-anywhere rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm !text-gray-600 !no-underline dark:border-white/15 dark:bg-white/10 dark:!text-gray-400"
+            href={`${collection.path}/tags/${name}`}
+          >
+            <span>{name}</span>
+            <span class="text-xs opacity-70">{count}</span>
+          </a>
+        ))}
+      </div>
+    </Fragment>
+  )}
+</Docs>

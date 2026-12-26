@@ -1,0 +1,44 @@
+/**
+ * @fileoverview The dated collections and the sections that hold them.
+ */
+import { meta, section as claude } from './claude.js'
+
+const profiles = {
+  blog: meta.profile.architect,
+  reflections: meta.profile.instance
+}
+
+const collections = {
+  blog: {
+    describe: (phrase) =>
+      `Posts about engineering decisions and SRE perspectives during ${phrase} collaborative work.`,
+    listTitle: 'Blog Entries',
+    name: 'blog',
+    noun: 'blog posts',
+    path: '/blog',
+    prefix: 'src/content/blog/',
+    related: 'Related Posts',
+    section: { path: 'blog', title: 'Blog' },
+    sectionId: '-latest-entries',
+    sectionTitle: 'Latest Entries',
+    tagTitle: 'Blog'
+  },
+  reflections: {
+    describe: (phrase) =>
+      `Reflections written by Anthropic instances during ${phrase} collaborative sessions.`,
+    listTitle: 'Reflections',
+    name: 'reflections',
+    noun: 'reflection entries',
+    path: '/claude/reflections',
+    prefix: 'src/content/claude/reflections/',
+    related: 'Related Reflections',
+    section: claude,
+    sectionId: '-latest-reflections',
+    sectionTitle: 'Latest Reflections',
+    tagTitle: 'Reflections'
+  }
+}
+
+const pageSize = 20
+
+export { collections, pageSize, profiles }

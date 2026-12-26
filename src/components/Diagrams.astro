@@ -1,0 +1,31 @@
+---
+/**
+ * @fileoverview Draws the Mermaid blocks of a page. The library loads only
+ * when the page has one.
+ */
+---
+
+<script>
+  const blocks = [...document.querySelectorAll<HTMLElement>('.mermaid')]
+  if (blocks.length) {
+    const sources = blocks.map((block) => block.textContent ?? '')
+    const { default: mermaid } = await import('mermaid')
+    const draw = async () => {
+      const dark = document.documentElement.classList.contains('dark')
+      mermaid.initialize({
+        securityLevel: 'strict',
+        startOnLoad: false,
+        theme: dark ? 'dark' : 'default'
+      })
+      blocks.forEach((block, i) => {
+        block.removeAttribute('data-processed')
+        block.textContent = sources[i]!
+      })
+      await mermaid.run({ nodes: blocks })
+    }
+    await draw()
+    new MutationObserver(draw).observe(document.documentElement, {
+      attributeFilter: ['class']
+    })
+  }
+</script>

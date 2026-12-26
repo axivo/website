@@ -1,52 +1,40 @@
 /**
- * @fileoverview Preview script for local LAN-accessible Wrangler dev server.
+ * @fileoverview Preview script for local LAN-accessible HTTPS server.
  *
- * Detects the Mac's primary LAN IPv4 address from network interfaces, ensures
- * a publicly-trusted Let's Encrypt certificate exists for the configured
- * preview hostname, builds the OpenNext bundle, and runs
- * `opennextjs-cloudflare preview` bound to the LAN IP with HTTPS enabled.
+ * Ensures a publicly-trusted Let's Encrypt certificate exists for the
+ * preview hostname, builds the site, and serves the build over HTTPS bound
+ * to the Mac's primary LAN IPv4 address. With `CONTENT_SOURCE=remote` the local
+ * bucket is first filled from the real one, which is only read.
  *
  * Certificate management uses ACME via the official `acme-client` library
  * with a DNS-01 challenge handled through the Cloudflare API. Issued PEMs
  * are cached under `./certs/` and reused on subsequent runs until the
  * remaining validity drops below the renewal threshold.
  *
- * Usage: node scripts/preview.js
+ * `astro preview` with the Cloudflare adapter ignores certificate settings,
+ * so the same Vite preview server is started here with them.
+ *
+ * Usage: npm run preview
  */
 
-import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { networkInterfaces } from 'node:os'
-import { spawn } from 'node:child_process'
+import { cloudflare as cfVitePlugin } from '@cloudflare/vite-plugin'
 import acme from 'acme-client'
+import { build } from 'astro'
 import Cloudflare from 'cloudflare'
 import { config } from 'dotenv'
-import { cloudflare, domain } from '@axivo/website/global'
-import { copyAssets } from '@axivo/website/assets'
+import { preview as vitePreview } from 'vite'
+import { cloudflare, domain } from '../src/config/global.js'
+import { withBucket } from '../src/lib/bucket.js'
+import { getLanAddress } from '../src/lib/local.js'
+import { writeManifests } from '../src/lib/manifest.js'
+import { mirror } from '../src/lib/mirror.js'
+import { withRemoteBucket } from '../src/lib/remote.js'
+import { startLog } from './log.js'
 
 const certDir = './certs'
 const renewalThresholdMs = 30 * 24 * 60 * 60 * 1000
-
-/**
- * Removes log files left by previous preview runs from `./logs/`. Scoped
- * to `preview-*.log` and `wrangler-*.log` to avoid touching unrelated
- * files in the directory. Silently skips when the directory is missing.
- *
- * @returns {void}
- */
-function cleanLogs() {
-  let entries
-  try {
-    entries = readdirSync('./logs')
-  } catch {
-    return
-  }
-  for (const entry of entries) {
-    if (entry.startsWith('preview-') || entry.startsWith('wrangler-')) {
-      unlinkSync(join('./logs', entry))
-    }
-  }
-}
 
 /**
  * Reads the cached ACME account key for the active environment when
@@ -84,13 +72,19 @@ async function getCertificate(host) {
   if (existsSync(certPath) && existsSync(keyPath)) {
     const { environment: certEnvironment, ms } = getCertificateMs(certPath)
     if (certEnvironment !== environment) {
-      console.info(`Reissuing '${environment}' certificate for '${host}' host ...`)
+      console.info(
+        `Reissuing '${environment}' certificate for '${host}' host ...`
+      )
     } else if (ms > renewalThresholdMs) {
       const remainingDays = Math.floor(ms / 86_400_000)
-      console.info(`Valid '${environment}' certificate for '${host}' host expiring in ${remainingDays} days`)
+      console.info(
+        `Valid '${environment}' certificate for '${host}' host expiring in ${remainingDays} days`
+      )
       return { certPath, keyPath }
     } else {
-      console.info(`Reissuing '${environment}' certificate for '${host}' host ...`)
+      console.info(
+        `Reissuing '${environment}' certificate for '${host}' host ...`
+      )
     }
   } else {
     console.info(`Issuing '${environment}' certificate for '${host}' host ...`)
@@ -100,7 +94,9 @@ async function getCertificate(host) {
   const client = new acme.Client({ accountKey, directoryUrl })
   const cf = new Cloudflare({ apiToken: process.env.ZONE_DNS_TOKEN })
   const challengeRecords = new Map()
-  const [certificateKey, csr] = await acme.crypto.createCsr({ altNames: [host] })
+  const [certificateKey, csr] = await acme.crypto.createCsr({
+    altNames: [host]
+  })
   const certificate = await client.auto({
     challengeCreateFn: async (authz, challenge, keyAuthorization) => {
       if (challenge.type !== 'dns-01') {
@@ -114,7 +110,7 @@ async function getCertificate(host) {
         ttl: 1
       })
       challengeRecords.set(authz.identifier.value, record.id)
-      await new Promise(resolve => setTimeout(resolve, 10_000))
+      await new Promise((resolve) => setTimeout(resolve, 10_000))
     },
     challengeRemoveFn: async (authz, challenge) => {
       if (challenge.type !== 'dns-01') {
@@ -158,7 +154,9 @@ function getCertificateMs(certPath) {
   try {
     const pem = readFileSync(certPath, 'utf8')
     const { issuer, notAfter } = acme.crypto.readCertificateInfo(pem)
-    const environment = issuer.commonName?.includes('STAGING') ? 'staging' : 'production'
+    const environment = issuer.commonName?.includes('STAGING')
+      ? 'staging'
+      : 'production'
     return { environment, ms: new Date(notAfter).getTime() - Date.now() }
   } catch {
     return { environment: null, ms: 0 }
@@ -166,116 +164,53 @@ function getCertificateMs(certPath) {
 }
 
 /**
- * Detects the primary LAN IPv4 address by walking network interfaces and
- * selecting the first non-internal IPv4 entry. Prefers en0 (Wi-Fi/Ethernet
- * on macOS) when present, otherwise falls back to the first matching entry.
- *
- * @returns {string} The detected LAN IPv4 address.
- * @throws {Error} If no non-internal IPv4 address is available.
- */
-function getLanAddress() {
-  const interfaces = networkInterfaces()
-  const preferred = interfaces.en0?.find(entry => entry.family === 'IPv4' && !entry.internal)
-  if (preferred) {
-    return preferred.address
-  }
-  for (const entries of Object.values(interfaces)) {
-    const entry = entries?.find(item => item.family === 'IPv4' && !item.internal)
-    if (entry) {
-      return entry.address
-    }
-  }
-  throw new Error('No IPv4 address found')
-}
-
-/**
- * Generates a log file path under `./logs/` with the format
- * `preview-YYYY-MM-DD_HH-MM-SS_mmm.log`, matching wrangler's own log
- * filename convention. The millisecond suffix guarantees uniqueness when
- * the script is invoked multiple times within the same second.
- *
- * @returns {string} The absolute log file path.
- */
-function getLogPath() {
-  const now = new Date()
-  const pad = (value, length = 2) => String(value).padStart(length, '0')
-  const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-  const time = `${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`
-  const ms = pad(now.getMilliseconds(), 3)
-  mkdirSync('./logs', { recursive: true })
-  return join('./logs', `preview-${date}_${time}_${ms}.log`)
-}
-
-/**
- * Runs the preview pipeline: loads `.dev.vars`, clears stale logs,
- * detects the LAN IP, optionally issues a Let's Encrypt certificate
- * when Cloudflare credentials are available, opens a timestamped log
- * stream, builds the OpenNext bundle, and runs the LAN-bound preview
- * server. Falls back to plain HTTP when credentials are missing so
- * fresh clones can preview without ACME setup. Exits with the child
- * process's status code so build or preview failures propagate to the
- * shell.
+ * Loads `.dev.vars`, issues or reuses the certificate when Cloudflare
+ * credentials are available, builds the site and serves it on the LAN
+ * address. Falls back to plain HTTP when credentials are missing.
  *
  * @returns {Promise<void>}
  */
 async function preview() {
-  config({ path: '.dev.vars' })
-  cleanLogs()
-  const ip = getLanAddress()
-  let previewArgs
+  const { parsed } = config({ path: '.dev.vars', quiet: true })
+  startLog(parsed)
+  const host = `${cloudflare.zone.subdomain}.${domain.name}`
+  let https
   if (process.env.ZONE_DNS_TOKEN && process.env.ZONE_ID) {
-    const host = `${cloudflare.zone.subdomain}.${domain.name}`
     const { certPath, keyPath } = await getCertificate(host)
-    previewArgs = [
-      'preview',
-      '--https-cert-path', certPath,
-      '--https-key-path', keyPath,
-      '--ip', ip,
-      '--local-protocol', 'https'
-    ]
+    https = { cert: readFileSync(certPath), key: readFileSync(keyPath) }
   } else {
-    console.info('Cloudflare credentials not found, starting plain HTTP preview')
-    previewArgs = ['preview', '--ip', ip]
+    console.info(
+      'Cloudflare credentials not found, starting plain HTTP preview'
+    )
   }
-  const logPath = getLogPath()
-  const logStream = createWriteStream(logPath, { flags: 'a' })
-  const buildStatus = await startProcess('opennextjs-cloudflare', ['build'], logStream)
-  if (buildStatus !== 0) {
-    logStream.end()
-    process.exit(buildStatus)
+  if (process.env.CONTENT_SOURCE === 'remote') {
+    const count = await withRemoteBucket((source) =>
+      withBucket((target) => mirror(source, target))
+    )
+    console.info(`Copied ${count} objects from R2 to the local bucket`)
   }
-  copyAssets()
-  const previewStatus = await startProcess('opennextjs-cloudflare', previewArgs, logStream)
-  logStream.end()
-  process.exit(previewStatus)
-}
-
-/**
- * Spawns a child command, mirroring its stdout and stderr to both the
- * parent process and the provided log stream. Resolves with the child's
- * exit status.
- *
- * @param {string} command - The executable to run.
- * @param {string[]} args - Arguments to pass to the executable.
- * @param {WriteStream} logStream - Open log stream to mirror output into.
- * @returns {Promise<number>} The exit status of the child process.
- */
-function startProcess(command, args, logStream) {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, {
-      env: { ...process.env, FORCE_COLOR: '1', NODE_OPTIONS: '--no-webstorage' }
-    })
-    child.stdout.on('data', chunk => {
-      process.stdout.write(chunk)
-      logStream.write(chunk)
-    })
-    child.stderr.on('data', chunk => {
-      process.stderr.write(chunk)
-      logStream.write(chunk)
-    })
-    child.on('error', reject)
-    child.on('close', code => resolve(code ?? 0))
+  // The lists carry highlighted code, so they are written from the entries.
+  await withBucket((bucket) =>
+    writeManifests(bucket, (key, body) => bucket.put(key, body))
+  )
+  await build({})
+  const server = await vitePreview({
+    appType: 'mpa',
+    configFile: false,
+    plugins: [cfVitePlugin({ viteEnvironment: { name: 'ssr' } })],
+    preview: {
+      allowedHosts: [host],
+      // The deployed Worker sends no CORS headers.
+      cors: false,
+      host: getLanAddress(),
+      https,
+      port: cloudflare.zone.port
+    }
   })
+  const { port } = server.httpServer.address()
+  console.info(
+    `Preview: ${https ? `https://${host}` : `http://${getLanAddress()}`}:${port}/`
+  )
 }
 
 await preview()

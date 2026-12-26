@@ -1,0 +1,108 @@
+---
+/**
+ * @fileoverview HTML shell shared by every section.
+ *
+ * Provides the document metadata, the theme, the navbar and the footer.
+ */
+import Footer from '@/components/Footer.astro'
+import Navbar from '@/components/Navbar.astro'
+import { brand, themeColor } from '@/config/site.js'
+import { toPlain } from '@/lib/text.js'
+import '@docsearch/css'
+import '@/styles/globals.css'
+import '@/styles/search.css'
+
+const {
+  bare,
+  title,
+  description,
+  nodes,
+  schema,
+  section,
+  separator = '-',
+  wide
+} = Astro.props
+const heading = `${title} ${separator} ${brand}`
+const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(
+  /\/$/,
+  ''
+)
+// The card draws the marks, the text tags take the words alone.
+const text = toPlain(description)
+const suffix = ` – ${section?.title}`
+const card = new URLSearchParams({
+  title: title.endsWith(suffix) ? title.slice(0, -suffix.length) : title,
+  ...(description && { description })
+})
+const image = new URL(`/og?${card}`, Astro.site).href
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading}</title>
+    <meta name="description" content={text} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="apple-touch-icon-precomposed" href="/apple-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content={themeColor.light}
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content={themeColor.dark}
+    />
+    <meta name="application-name" content={brand} />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={brand} />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={text} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={heading} />
+    <meta name="twitter:description" content={text} />
+    <meta name="twitter:image" content={image} />
+    {schema && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+      />
+    )}
+    <script is:inline>
+      const theme = localStorage.getItem('theme') ?? 'system'
+      const isDark =
+        theme === 'dark' ||
+        (theme === 'system' &&
+          matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.classList.toggle('dark', isDark)
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-(--page-bg) focus:px-3 focus:py-2"
+      href="#content"
+    >
+      Skip to Content
+    </a>
+    <Navbar brand={brand} nodes={nodes} section={section} />
+    <main
+      id="content"
+      class:list={[
+        'mx-auto w-full max-w-(--content-width) grow',
+        !wide && 'p-8'
+      ]}
+    >
+      <slot />
+    </main>
+    <Footer brand={brand} sidebar={wide} bare={bare} />
+  </body>
+</html>

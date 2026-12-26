@@ -1,0 +1,42 @@
+---
+/**
+ * @fileoverview Feature card for landing pages.
+ *
+ * Title, text and theme-aware image, clickable as a whole.
+ */
+import Heading from '@/components/Heading.astro'
+
+const { id, title, href, image } = Astro.props
+const dark = image?.dark
+const external = href.startsWith('http')
+---
+
+<div class="relative flex flex-col gap-2 lift overflow-hidden rounded-2xl bg-white px-7 py-6 text-black dark:bg-neutral-800 dark:text-white">
+  <Heading
+    as="h3"
+    id={id}
+    class="relative z-10 w-fit text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]"
+  >
+    {title}
+  </Heading>
+  <div class="opacity-80">
+    <slot />
+  </div>
+  {image && (
+    <div class="mt-auto -mr-12 ml-auto">
+      <img
+        class:list={[dark && 'dark:hidden']}
+        src={image.light ?? image}
+        alt={title}
+      />
+      {dark && <img class="hidden dark:block" src={dark} alt={title} />}
+    </div>
+  )}
+  <a
+    class="absolute inset-0"
+    href={href}
+    aria-label={title}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  ></a>
+</div>

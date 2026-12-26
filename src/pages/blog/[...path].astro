@@ -1,0 +1,28 @@
+---
+/**
+ * @fileoverview Pages of the blog, rendered when asked for.
+ */
+import PostRoute from '@/components/PostRoute.astro'
+import { collections } from '@/config/posts.js'
+import * as front from '@/content/pages/blog.mdx'
+import source from '@/content/pages/blog.mdx?raw'
+
+import { loadPage } from '@/lib/entries.js'
+
+export const prerender = false
+
+const page = await loadPage(collections.blog, Astro.params.path)
+if (!page) {
+  return new Response(null, { status: 404 })
+}
+if (page.kind === 'moved') {
+  return Astro.redirect(page.post.href, 308)
+}
+---
+
+<PostRoute
+  collection={collections.blog}
+  front={front}
+  source={source}
+  page={page}
+/>

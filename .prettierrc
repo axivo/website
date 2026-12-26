@@ -5,11 +5,15 @@
       "options": {
         "singleQuote": false
       }
+    },
+    {
+      "files": "*.astro",
+      "options": {
+        "parser": "astro"
+      }
     }
   ],
-  "plugins": [
-    "prettier-plugin-tailwindcss"
-  ],
+  "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
   "semi": false,
   "singleQuote": true,
   "trailingComma": "none"

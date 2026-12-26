@@ -1,0 +1,78 @@
+/**
+ * @fileoverview DocSearch colors and frame, following the site theme.
+ */
+
+:root {
+  --docsearch-focus-color: var(--color-primary-500);
+  --docsearch-font-family: var(--font-sans);
+  --docsearch-highlight-color: var(--color-primary-500);
+  --docsearch-hit-highlight-color: var(--color-primary-100);
+  --docsearch-primary-color: var(--color-primary-500);
+  --docsearch-soft-primary-color: var(--color-primary-100);
+  --docsearch-key-color: var(--color-gray-700);
+  --docsearch-modal-width: 600px;
+  --docsearch-spacing: 12px;
+  --docsearch-modal-shadow: none;
+  --docsearch-hit-shadow: none;
+  --docsearch-footer-shadow: none;
+  --docsearch-background-color: var(--color-gray-100);
+  --docsearch-subtle-color: var(--color-gray-200);
+  --docsearch-footer-background: var(--color-gray-100);
+  --docsearch-hit-background: var(--color-gray-100);
+  --docsearch-modal-background: var(--color-gray-100);
+  --docsearch-searchbox-background: var(--color-gray-100);
+  --docsearch-searchbox-focus-background: var(--color-gray-100);
+  --docsearch-hit-color: var(--color-gray-900);
+  --docsearch-text-color: var(--color-gray-900);
+  --docsearch-muted-color: var(--color-gray-600);
+  --docsearch-secondary-text-color: var(--color-gray-600);
+  --docsearch-icon-color: var(--color-gray-600);
+}
+
+:root.dark {
+  --docsearch-hit-highlight-color: color-mix(
+    in oklab,
+    var(--color-primary-500) 20%,
+    transparent
+  );
+  --docsearch-soft-primary-color: color-mix(
+    in oklab,
+    var(--color-primary-500) 20%,
+    transparent
+  );
+  --docsearch-key-color: var(--color-gray-300);
+  --docsearch-background-color: var(--color-neutral-900);
+  --docsearch-subtle-color: var(--color-neutral-800);
+  --docsearch-footer-background: var(--color-neutral-900);
+  --docsearch-hit-background: var(--color-neutral-900);
+  --docsearch-modal-background: var(--color-neutral-900);
+  --docsearch-searchbox-background: var(--color-neutral-900);
+  --docsearch-searchbox-focus-background: var(--color-neutral-900);
+  --docsearch-hit-color: var(--color-gray-100);
+  --docsearch-text-color: var(--color-gray-100);
+  --docsearch-muted-color: var(--color-gray-400);
+  --docsearch-secondary-text-color: var(--color-gray-400);
+  --docsearch-icon-color: var(--color-gray-400);
+}
+
+.search .DocSearch-Button-Keys::after {
+  background: var(--docsearch-background-color);
+  border-radius: 0.25rem;
+  color: var(--docsearch-muted-color);
+  content: "/";
+  font-size: 0.75rem;
+  line-height: 1rem;
+  padding: 0.125rem 0.5rem;
+}
+
+.search .DocSearch-Search-Icon {
+  display: none;
+}
+
+.search .DocSearch-Button {
+  background: color-mix(in oklab, currentcolor 6%, transparent);
+  border-radius: 0.5rem;
+  margin: 0;
+  width: 11.25rem;
+  justify-content: space-between;
+}

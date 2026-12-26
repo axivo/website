@@ -1,0 +1,10 @@
+---
+/**
+ * @fileoverview Icon inside a content heading.
+ */
+import Icon from '@/components/Icon.astro'
+
+const { name, size } = Astro.props
+---
+
+<Icon name={name} size={size} class="inline pb-1" />

@@ -1,0 +1,42 @@
+---
+/**
+ * @fileoverview One entry in a list.
+ */
+import Description from '@/components/Description.astro'
+import Meta from '@/components/Meta.astro'
+
+const { collection, post } = Astro.props
+const { description, tags, title } = post.data
+const id = post.id.split('/').pop()
+const pill =
+  'rounded-full border border-black/10 bg-black/5 px-3 py-1 text-xs !text-gray-600 !no-underline transition-colors hover:border-black/20 hover:bg-black/10 dark:border-white/15 dark:bg-white/10 dark:!text-gray-400 dark:hover:border-white/25 dark:hover:bg-white/15'
+---
+
+<div class="py-4" data-card data-id={id} data-title={title}>
+  <h3 class="!mt-0 !mb-1 !border-none !text-2xl font-semibold" id={id}>
+    <a
+      class="!text-current !no-underline transition-all duration-300 hover:[text-shadow:0_2px_4px_rgb(0_0_0/0.2)] dark:hover:[text-shadow:0_2px_4px_rgb(255_255_255/0.4)]"
+      href={post.href}
+    >
+      {title}
+    </a>
+  </h3>
+  <Meta collection={collection} data={post.data} />
+  {tags.length > 0 && (
+    <div class="mt-2 flex flex-wrap gap-1.5">
+      {[...tags].sort().map((tag) => (
+        <a class={pill} href={`${collection.path}/tags/${tag}`}>
+          {tag}
+        </a>
+      ))}
+    </div>
+  )}
+  {description && (
+    <div class="[&_p]:!my-4">
+      <Description text={description} />
+    </div>
+  )}
+  <a class="cta !mt-0 !px-4 !py-1.5 !text-sm" href={post.href}>
+    Read more <span>→</span>
+  </a>
+</div>

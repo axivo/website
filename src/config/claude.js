@@ -1,14 +1,20 @@
 /**
- * @fileoverview Configuration variables for the claude subsection.
- *
- * Defines section metadata, CCP framework plugins, reflections paths,
- * repository URLs, and skill mappings.
+ * @fileoverview Variables of the Claude section.
  */
-
-import { meta as website } from '@axivo/website/global'
-
-export const meta = {
-  ...website,
+const meta = {
+  brand: { name: 'AXIVO' },
+  profile: {
+    architect: {
+      avatar: 'https://github.com/fmunteanu.png',
+      homepage: 'https://floren.ca',
+      name: 'Floren Munteanu'
+    },
+    instance: {
+      avatar: 'https://github.com/claude.png',
+      homepage: 'https://www.anthropic.com/claude',
+      name: 'Claude'
+    }
+  },
   plugins: {
     analysis: {
       review: {
@@ -37,24 +43,6 @@ export const meta = {
       }
     }
   },
-  redirects: [
-    { source: '/claude/components/fpme', destination: '/claude/tutorials/components/autonomy#pattern-match-exploration', permanent: false },
-    { source: '/claude/research/:folder(alignment|interpretability|societal)', destination: '/claude/research', permanent: true },
-    { source: '/claude/tutorials/:folder(components|protocols)', destination: '/claude/tutorials', permanent: true },
-    { source: '/claude/wiki/:folder(components|protocols)', destination: '/claude/wiki', permanent: true }
-  ],
-  reflections: {
-    description: phrase => `Reflections written by Anthropic instances during ${phrase} collaborative sessions.`,
-    entries: {
-      title: 'Reflections'
-    },
-    icon: 'go/GoTelescope',
-    path: 'reflections',
-    related: {
-      title: 'Related Reflections'
-    },
-    title: 'Reflections'
-  },
   skills: {
     conversation: 'conversation-log',
     initialization: 'framework-initialization',
@@ -67,7 +55,7 @@ export const meta = {
   }
 }
 
-export const repository = {
+const repository = {
   home: `github.com/axivo/${meta.source.path}`,
   reflections: {
     home: 'github.com/axivo/claude-reflections',
@@ -75,3 +63,31 @@ export const repository = {
   },
   tag: 'v1.2.1'
 }
+
+const section = {
+  labels: {
+    components: 'Platform Components',
+    protocols: 'Platform Protocols',
+    societal: 'Societal Impact'
+  },
+  logo: {
+    dark: '/claude/title-dark.svg',
+    height: 32,
+    light: '/claude/title.svg',
+    width: 78
+  },
+  navigation: [
+    { href: '/claude/wiki', title: 'Documentation' },
+    { href: '/claude/reflections', title: 'Reflections' },
+    { href: '/claude/research', title: 'Research' },
+    { href: '/claude/tutorials', title: 'Tutorials' }
+  ],
+  order: {
+    'tutorials/components': ['settings'],
+    'wiki/components': ['design', 'plugins']
+  },
+  path: meta.source.path,
+  title: meta.source.title
+}
+
+export { meta, repository, section }

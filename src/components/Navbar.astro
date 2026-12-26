@@ -1,0 +1,186 @@
+---
+/**
+ * @fileoverview Sticky top bar with the logo, the menus and the project link.
+ *
+ * Below the medium breakpoint the menus, search, page tree and theme move into a
+ * full screen drawer.
+ */
+import ChevronDown from '@/assets/icons/chevron-down.svg'
+import DrawerTree from '@/components/DrawerTree.astro'
+import Icon from '@/components/Icon.astro'
+import { entry, panel } from '@/components/menu.js'
+import Search from '@/components/Search.astro'
+import Sidebar from '@/components/Sidebar.astro'
+import ThemeSwitch from '@/components/ThemeSwitch.astro'
+import { navigation, repository } from '@/config/menu.js'
+
+const { brand, nodes, section } = Astro.props
+const items = section?.navigation ?? navigation
+const { pathname } = Astro.url
+const links = items.flatMap((item) => item.items ?? [item])
+// The longest match, since a section index is a prefix of its other tabs.
+const current = links
+  .filter((item) => `${pathname}/`.startsWith(`${item.href}/`))
+  .sort((a, b) => b.href.length - a.href.length)[0]
+const link =
+  'text-sm whitespace-nowrap text-slate-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-gray-100 aria-[current]:transition-none dark:text-slate-400 dark:hover:text-slate-200'
+---
+
+<header class="sticky top-0 z-30 w-full print:hidden">
+  <div class="absolute -z-1 size-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800"></div>
+  <nav class="mx-auto flex h-16 max-w-(--content-width) items-center justify-end gap-4 px-6">
+    <div class="me-auto flex items-center gap-4">
+      <a
+        href="/"
+        aria-label={`${brand} Home Page`}
+        class="flex items-center transition-transform hover:-translate-y-[0.1rem]"
+      >
+        <img
+          class="dark:hidden"
+          src="/home/title.svg"
+          alt={brand}
+          width="91"
+          height="32"
+        />
+        <img
+          class="hidden dark:block"
+          src="/home/title-dark.svg"
+          alt={brand}
+          width="91"
+          height="32"
+        />
+      </a>
+      {section?.logo && (
+        <a
+          href={`/${section.path}`}
+          class="flex items-center transition-transform hover:-translate-y-[0.1rem]"
+        >
+          <img
+            class="dark:hidden"
+            src={section.logo.light}
+            alt={section.title}
+            width={section.logo.width}
+            height={section.logo.height}
+          />
+          <img
+            class="hidden dark:block"
+            src={section.logo.dark}
+            alt={section.title}
+            width={section.logo.width}
+            height={section.logo.height}
+          />
+        </a>
+      )}
+    </div>
+    <div class="flex items-center gap-4 max-md:hidden">
+      {items.map((item) =>
+        item.items ? (
+          <details class="relative" data-menu>
+            <summary class:list={[link, 'cursor-pointer list-none']}>
+              {item.title}
+              <ChevronDown class="ml-1.5 inline size-3 transition-transform in-open:rotate-180" />
+            </summary>
+            <div class={panel}>
+              {item.items.map((child) => (
+                <a class={entry} href={child.href}>
+                  <Icon name={child.icon} size={24} />
+                  <span class="flex flex-col">
+                    <span class="font-medium">{child.title}</span>
+                    <span class="text-xs whitespace-nowrap opacity-70">
+                      {child.description}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <a
+            class={link}
+            href={item.href}
+            aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
+          >
+            {item.title}
+          </a>
+        )
+      )}
+    </div>
+    <Search section={section?.path} />
+    <a href={repository} aria-label={`${brand} Repository`}>
+      <Icon name="github" size={24} />
+    </a>
+    <details class="group md:hidden" data-menu data-drawer>
+      <summary class="cursor-pointer list-none" aria-label="Menu">
+        <Icon name="menu" size={24} class="group-open:hidden" />
+        <Icon name="close" size={24} class="hidden group-open:block" />
+      </summary>
+      <div class="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-(--page-bg)">
+        <div class="min-h-0 grow overflow-y-auto p-4">
+          <button
+            class="mb-3 w-full cursor-pointer rounded-lg bg-gray-100 px-3 py-2 text-left text-gray-500 dark:bg-neutral-800 dark:text-gray-400"
+            type="button"
+            data-search
+          >
+            Search…
+          </button>
+          <DrawerTree
+            current={current?.href}
+            pages={nodes}
+            section={section?.navigation ? section : undefined}
+          />
+        </div>
+        <div class="border-t border-gray-200 p-4 dark:border-neutral-800">
+          <ThemeSwitch />
+        </div>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<script>
+  // A folder with a page of its own, a date, leads there and the menu stays
+  // open. On that page its name only opens and closes it, as on the previous
+  // site. Clicks meant for a new tab are left alone.
+  const drawer = document.querySelector('[data-drawer]')
+  const trim = (path: string) => path.replace(/\/$/, '')
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>(
+      'summary a'
+    )
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) {
+      return
+    }
+    if (trim(link.pathname) === trim(location.pathname)) {
+      event.preventDefault()
+      const folder = link.closest('details')!
+      folder.open = !folder.open
+    } else if (link.closest('[data-drawer]')) {
+      sessionStorage.setItem('drawer', 'open')
+    }
+  })
+  if (sessionStorage.getItem('drawer')) {
+    sessionStorage.removeItem('drawer')
+    drawer?.setAttribute('open', '')
+  }
+  document.querySelector('[data-drawer]')?.addEventListener('toggle', () => {
+    document.querySelector('.search')?.dispatchEvent(new Event('prepare'))
+  })
+  document.querySelector('[data-search]')?.addEventListener('click', () => {
+    document.querySelector('[data-drawer]')?.removeAttribute('open')
+    document.querySelector<HTMLElement>('.DocSearch-Button')?.click()
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      document.querySelectorAll('details[data-menu][open]').forEach((menu) => {
+        menu.removeAttribute('open')
+      })
+    }
+  })
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('details[data-menu][open]').forEach((menu) => {
+      if (!menu.contains(event.target as Node)) {
+        menu.removeAttribute('open')
+      }
+    })
+  })
+</script>

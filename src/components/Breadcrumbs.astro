@@ -1,0 +1,116 @@
+---
+/**
+ * @fileoverview Bar below the navbar with the page path and the Explore menu.
+ */
+import ArrowRight from '@/assets/icons/arrow-right.svg'
+import ChevronDown from '@/assets/icons/chevron-down.svg'
+import Icon from '@/components/Icon.astro'
+import { entry, panel } from '@/components/menu.js'
+
+const { trail, source } = Astro.props
+---
+
+<div class="sticky top-16 z-20 w-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800">
+  <div class="mx-auto flex max-w-(--content-width) items-center justify-between gap-4 px-6 py-1.5 text-sm text-gray-600 dark:text-gray-400">
+    <ol class="flex min-w-0 items-center gap-1 whitespace-nowrap">
+      <li class="shrink-0">
+        <Icon name="go/GoHome" size={18} />
+      </li>
+      {trail.map((crumb, index) => (
+        <li class="flex min-w-0 items-center gap-1 last:shrink-[0.2]">
+          {index > 0 && <ArrowRight class="size-3.5 shrink-0" />}
+          {crumb.href && index < trail.length - 1 ? (
+            <a
+              class="truncate hover:text-black dark:hover:text-gray-200"
+              href={crumb.href}
+            >
+              {crumb.title}
+            </a>
+          ) : (
+            <span
+              class:list={[
+                'truncate',
+                index === trail.length - 1 &&
+                  'font-medium text-black dark:text-gray-100'
+              ]}
+            >
+              {crumb.title}
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+    <details
+      class:list={['relative shrink-0', source === null && 'invisible']}
+      data-menu
+    >
+      <summary class="cursor-pointer list-none">
+        Explore
+        <ChevronDown class="ml-1.5 inline size-3 transition-transform in-open:rotate-180" />
+      </summary>
+      <div class={panel}>
+        <button
+          class:list={[entry, 'w-full cursor-pointer text-left']}
+          type="button"
+          data-copy
+        >
+          <Icon name="markdown" size={24} />
+          <span class="flex flex-col">
+            <span class="font-medium">Copy Page</span>
+            <span class="text-xs opacity-70">
+              Copy page content as Markdown
+            </span>
+          </span>
+        </button>
+        <a
+          class:list={[entry, 'w-full cursor-pointer text-left']}
+          href="#"
+          target="_blank"
+          rel="noreferrer"
+          data-claude
+        >
+          <Icon name="claude" size={24} />
+          <span class="flex flex-col">
+            <span class="font-medium">
+              Open in Claude{' '}
+              <Icon
+                name="link-arrow"
+                size="1em"
+                class="inline align-baseline"
+              />
+            </span>
+            <span class="text-xs opacity-70">
+              Ask questions about this page
+            </span>
+          </span>
+        </a>
+      </div>
+    </details>
+  </div>
+</div>
+<template id="page-source">{source}</template>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>('#page-source')
+  const menu = document.querySelector('[data-copy]')?.closest('details')
+  document.querySelector('[data-copy]')?.addEventListener('click', () => {
+    // Entries keep their title apart from the text, so it goes back on top.
+    const text = template?.content.textContent ?? ''
+    const title = document.querySelector('h1')?.textContent?.trim()
+    // Date indexes have no file of their own, and copy nothing, as before.
+    if (text) {
+      navigator.clipboard.writeText(
+        title && !/^(# |---\n)|\n# /.test(text) ? `# ${title}\n\n${text}` : text
+      )
+    }
+    menu?.removeAttribute('open')
+  })
+  document.querySelector('[data-claude]')?.addEventListener('click', () => {
+    menu?.removeAttribute('open')
+  })
+  const claude = document.querySelector<HTMLAnchorElement>('[data-claude]')
+  if (claude) {
+    const query = `Please read ${location.href} so we can explore this topic together.`
+    claude.href = `https://claude.ai/new?q=${encodeURIComponent(query)}`
+  }
+</script>

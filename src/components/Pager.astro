@@ -1,0 +1,36 @@
+---
+/**
+ * @fileoverview Links to the pages before and after this one, in sidebar order.
+ */
+import ArrowRight from '@/assets/icons/arrow-right.svg'
+const { nodes } = Astro.props
+const pathname = Astro.url.pathname.replace(/\/$/, '')
+const flatten = (list) =>
+  list.flatMap((node) => [
+    ...(node.href ? [node] : []),
+    ...flatten(node.children ?? [])
+  ])
+const pages = flatten(nodes)
+const index = pages.findIndex((page) => page.href === pathname)
+const previous = index > 0 ? pages[index - 1] : undefined
+const next = index < 0 ? undefined : pages[index + 1]
+const link =
+  'flex max-w-1/2 items-center gap-1 py-4 text-base font-medium wrap-break-word text-gray-600 transition-colors hover:text-gray-800 md:text-lg dark:text-gray-400 dark:hover:text-gray-200'
+---
+
+{(previous || next) && (
+  <div class="pager mb-8 flex items-center border-t border-gray-200 pt-8 dark:border-neutral-800 print:hidden">
+    {previous && (
+      <a class:list={[link, 'pe-4']} href={previous.href}>
+        <ArrowRight class="size-5 shrink-0 rotate-180" />
+        {previous.title}
+      </a>
+    )}
+    {next && (
+      <a class:list={[link, 'ms-auto ps-4 text-end']} href={next.href}>
+        {next.title}
+        <ArrowRight class="size-5 shrink-0" />
+      </a>
+    )}
+  </div>
+)}

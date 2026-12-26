@@ -1,0 +1,18 @@
+---
+/**
+ * @fileoverview Theme-aware image with an optional card frame.
+ */
+const { alt, href, src, template } = Astro.props
+const image = typeof src === 'string' ? { light: src } : src
+const Tag = href ? 'a' : 'div'
+---
+
+<Tag href={href} class:list={[template === 'card' && 'image-card']}>
+  <img class:list={[image.dark && 'dark:hidden']} src={image.light} alt={alt} />
+  {image.dark && <img class="hidden dark:block" src={image.dark} alt={alt} />}
+  {Astro.slots.has('default') && (
+    <div class="image-caption">
+      <slot />
+    </div>
+  )}
+</Tag>

@@ -1,0 +1,31 @@
+---
+/**
+ * @fileoverview Linked card inside a content page.
+ */
+import { setSource } from '@/plugins/media.js'
+import { slug } from 'github-slugger'
+
+const { title, href, image, style, styleContainer } = Astro.props
+const id = slug(title)
+---
+
+<div
+  class="relative flex flex-col gap-2 lift overflow-hidden rounded-2xl bg-white px-7 py-6 dark:bg-neutral-800"
+  style={style}
+>
+  <h3
+    class="!m-0 !border-none !text-[1.125rem] leading-tight font-semibold tracking-[-1px]"
+    id={id}
+  >
+    {title}
+  </h3>
+  <div class="text-xs leading-5 opacity-80 [&_p]:!m-0 [&_p]:!leading-5">
+    <slot />
+  </div>
+  {image && (
+    <div class="mt-auto" style={styleContainer}>
+      <img class="w-full" src={setSource(image)} alt={title} />
+    </div>
+  )}
+  <a class="absolute inset-0" href={href} aria-label={title}></a>
+</div>

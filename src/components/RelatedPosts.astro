@@ -1,0 +1,31 @@
+---
+/**
+ * @fileoverview Entries related to the one above, as two cards.
+ */
+import Description from '@/components/Description.astro'
+import Heading from '@/components/Heading.astro'
+import Icon from '@/components/Icon.astro'
+import Card from '@/components/mdx/Card.astro'
+import { formatDate } from '@/lib/posts.js'
+import { slug } from 'github-slugger'
+
+const { posts, title } = Astro.props
+---
+
+<div class="mt-12 border-t border-gray-200 pt-8 dark:border-neutral-800">
+  <Heading id={slug(title)} class="!mt-2 flex items-center !border-none !pb-0">
+    <Icon name="go/GoTelescope" size={36} class="mr-2 inline" />
+    {title}
+  </Heading>
+  <div class="my-8 grid gap-8 md:grid-cols-2">
+    {posts.map((post) => (
+      <Card title={post.data.title} href={post.href}>
+        <div class="relative max-h-20 overflow-hidden after:absolute after:inset-x-0 after:bottom-0 after:h-20 after:bg-linear-to-b after:from-transparent after:to-white dark:after:to-neutral-800">
+          <Description
+            text={`**${formatDate(post.id.split('/').slice(0, 3).join('/'))}** — ${post.data.description ?? ''}`}
+          />
+        </div>
+      </Card>
+    ))}
+  </div>
+</div>

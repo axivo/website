@@ -1,0 +1,21 @@
+---
+/**
+ * @fileoverview An entry description, with its Markdown drawn. One that does
+ * not parse shows as written.
+ */
+import EntryNode from '@/components/EntryNode.astro'
+import { toHast } from '@/lib/markdown.js'
+
+const { text } = Astro.props
+// Most descriptions are plain words, which need no parsing on a render.
+let nodes
+if (/[*_`[<~&\\]|https?:|www\./.test(text)) {
+  try {
+    nodes = (await toHast(text)).children
+  } catch {
+    console.warn(`Description that does not parse: ${text}`)
+  }
+}
+---
+
+{nodes ? nodes.map((node) => <EntryNode node={node} />) : <p>{text}</p>}

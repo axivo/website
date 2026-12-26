@@ -1,0 +1,142 @@
+---
+/**
+ * @fileoverview Algolia DocSearch, scoped to the current section.
+ *
+ * The library is large, so it loads the first time somebody reaches for search.
+ * A plain button and the keyboard shortcuts stand in until then.
+ */
+const { section } = Astro.props
+---
+
+<div class="search max-md:hidden" data-section={section}>
+  <button class="DocSearch DocSearch-Button" type="button" aria-label="Search">
+    <span class="DocSearch-Button-Container">
+      <span class="DocSearch-Button-Placeholder">Search…</span>
+    </span>
+    <span class="DocSearch-Button-Keys"></span>
+  </button>
+</div>
+
+<script>
+  import type { DocSearchInstance } from '@docsearch/js'
+  import { algolia } from '@/config/site.js'
+
+  const container = document.querySelector<HTMLElement>('.search')
+  if (container) {
+    const { section } = container.dataset
+    const button = container.querySelector('button')!
+    let instance: DocSearchInstance | undefined
+    let library: Promise<typeof import('@docsearch/js')> | undefined
+    let started = false
+    let wanted = false
+    // Letters typed between asking for search and its box appearing.
+    let typed = ''
+    const fetchLibrary = () => (library ??= import('@docsearch/js'))
+    const load = async (show: boolean) => {
+      wanted ||= show
+      if (started) {
+        return
+      }
+      started = true
+      try {
+        const { default: docsearch } = await fetchLibrary()
+        instance = docsearch({
+          ...algolia,
+          container,
+          // The library only ever draws ⌘K or Ctrl K. Left off, it draws
+          // nothing, and the stylesheet shows the slash, right everywhere.
+          keyboardShortcuts: { 'Ctrl/Cmd+K': false },
+          indices: algolia.indices.map((index) => ({
+            ...index,
+            searchParameters: {
+              ...index.searchParameters,
+              ...(section && { facetFilters: [`section:${section}`] })
+            }
+          })),
+          onClose: () => {
+            typed = ''
+            wanted = false
+          },
+          onOpen: () => requestAnimationFrame(() => deliver()),
+          onReady: () => queueMicrotask(() => wanted && instance?.open()),
+          placeholder: 'Search...',
+          translations: { button: { buttonText: 'Search…' } }
+        })
+      } catch {
+        // A failed download leaves the button and keys ready for another try.
+        library = undefined
+        started = false
+        wanted = false
+        typed = ''
+      }
+    }
+    // The box follows within a few frames. Give up after a second or so.
+    const deliver = (tries = 60) => {
+      const input = document.querySelector<HTMLInputElement>('.DocSearch-Input')
+      if (!input) {
+        if (tries > 0) {
+          requestAnimationFrame(() => deliver(tries - 1))
+        }
+        return
+      }
+      if (typed) {
+        const value = Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          'value'
+        )!
+        value.set!.call(input, typed + input.value)
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      typed = ''
+      wanted = false
+    }
+    // The library swaps its input for a new one when results are slow, and the
+    // cursor would be lost with the old one.
+    document.addEventListener('focusout', ({ target }) => {
+      const old = target as HTMLElement
+      if (old.matches?.('.DocSearch-Input')) {
+        requestAnimationFrame(() => {
+          if (!old.isConnected) {
+            document.querySelector<HTMLElement>('.DocSearch-Input')?.focus()
+          }
+        })
+      }
+    })
+    const open = () => load(true)
+    const shortcut = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement
+      const typing =
+        target.isContentEditable ||
+        /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)
+      const combo =
+        event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)
+      const slash = event.key === '/' && !typing
+      const plain = !event.metaKey && !event.ctrlKey && !event.altKey
+      if (wanted && !typing && plain && event.key.length === 1) {
+        event.preventDefault()
+        typed += event.key
+        return
+      }
+      // Once loaded the library answers the slash itself, but not ⌘K, which
+      // it was told to leave alone.
+      if (instance) {
+        if (combo && !instance.isOpen) {
+          event.preventDefault()
+          instance.open()
+        }
+      } else if (combo || slash) {
+        event.preventDefault()
+        open()
+      }
+    }
+    addEventListener('keydown', shortcut)
+    button.addEventListener('click', open)
+    // The phone menu asks early, so the tap on search opens it at once and the
+    // keyboard comes up.
+    container.addEventListener('prepare', () => load(false))
+    button.addEventListener('focus', () => fetchLibrary().catch(() => {}))
+    button.addEventListener('pointerenter', () =>
+      fetchLibrary().catch(() => {})
+    )
+  }
+</script>

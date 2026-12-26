@@ -1,0 +1,78 @@
+---
+/**
+ * @fileoverview Entry cards with a count and, past one page, paging.
+ */
+import PostCard from '@/components/PostCard.astro'
+import { pageSize } from '@/config/posts.js'
+
+const { collection, posts, limit } = Astro.props
+const shown = limit ? posts.slice(0, limit) : posts
+const summary = '!mt-1 text-sm !leading-5 text-gray-600 dark:text-gray-400'
+---
+
+<post-list class="mb-16 block" data-size={pageSize}>
+  {posts.length > pageSize && (
+    <p class={summary} data-summary>
+      ○ Showing 1-{pageSize} of {posts.length} entries
+    </p>
+  )}
+  {shown.map((post) => (
+    <PostCard collection={collection} post={post} />
+  ))}
+  {!limit && posts.length > pageSize && (
+    <div class="mt-4 flex items-center justify-between">
+      <button
+        class="cta !mt-0 cursor-pointer !px-4 !py-1.5 !text-sm"
+        type="button"
+        data-step="-1"
+      >
+        ← Previous
+      </button>
+      <span data-page />
+      <button
+        class="cta !mt-0 cursor-pointer !px-4 !py-1.5 !text-sm"
+        type="button"
+        data-step="1"
+      >
+        Next →
+      </button>
+    </div>
+  )}
+</post-list>
+
+<script>
+  class PostList extends HTMLElement {
+    connectedCallback() {
+      const buttons = [
+        ...this.querySelectorAll<HTMLButtonElement>('[data-step]')
+      ]
+      if (!buttons.length) {
+        return
+      }
+      const cards = [...this.querySelectorAll<HTMLElement>('[data-card]')]
+      const size = Number(this.dataset.size)
+      const pages = Math.ceil(cards.length / size)
+      let page = 1
+      const show = () => {
+        const start = (page - 1) * size
+        cards.forEach((card, i) => {
+          card.hidden = i < start || i >= start + size
+        })
+        this.querySelector('[data-summary]')!.textContent =
+          `○ Showing ${start + 1}-${Math.min(start + size, cards.length)} of ${cards.length} entries`
+        this.querySelector('[data-page]')!.textContent = `${page} / ${pages}`
+        buttons[0]!.style.visibility = page > 1 ? '' : 'hidden'
+        buttons[1]!.style.visibility = page < pages ? '' : 'hidden'
+      }
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          page += Number(button.dataset.step)
+          show()
+          this.scrollIntoView()
+        })
+      }
+      show()
+    }
+  }
+  customElements.define('post-list', PostList)
+</script>

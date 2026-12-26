@@ -38,14 +38,15 @@ If you have an idea for a new feature or an improvement to an existing one:
 
 ## Project Structure
 
-This project is built with [Next.js](https://nextjs.org/) and uses the [Nextra](https://nextra.site/) docs theme. The repository is structured as follows:
+This project is built with [Astro](https://astro.build) and deployed to Cloudflare Workers. The repository is structured as follows:
 
-- `packages/website/`: Local `@axivo/website` package with subpath exports
 - `public/`: Static assets organized by section
-- `src/app/`: Next.js app routes with section layouts
-- `src/components/`: Shared React components
+- `scripts/`: Preview, deploy and sample data scripts
+- `src/components/`: Astro components, `mdx/` holds what content files can use
 - `src/config/`: Site configuration and section variables
 - `src/content/`: MDX content organized by section
+- `src/pages/`: One file per address
+- `test/`: Tests
 
 ## Development Workflow
 
@@ -79,7 +80,7 @@ If you'd like to contribute code or documentation changes, please follow this wo
    npm run dev
    ```
 
-6. Visit `http://localhost:3000` in your browser to see the website.
+6. Visit the address the server prints (`http://localhost:4321` without a certificate) in your browser to see the website.
 
 ### Making Changes
 
@@ -88,8 +89,8 @@ If you'd like to contribute code or documentation changes, please follow this wo
 2. **Follow Guidelines:**
    * Adhere to the project's coding standards documented in `CLAUDE.md`.
    * Perform a self-review of your changes.
-   * Test your changes locally using the development server.
-   * Build the static site to verify no errors: `npm run build`
+   * Test your changes locally using the development server, and run `npm test`.
+   * Build the site to verify no errors: `npm run build`
 
 3. **Submit a Pull Request:**
    * Push your changes to your fork (`git push origin feature/my-new-feature`).
