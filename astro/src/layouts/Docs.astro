@@ -2,6 +2,7 @@
 /**
  * @fileoverview Documentation page: sidebar, content and table of contents.
  */
+import ArrowRight from '@/assets/icons/arrow-right.svg'
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import CodeTools from '@/components/CodeTools.astro'
 import Diagrams from '@/components/Diagrams.astro'
@@ -54,10 +55,12 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
         >
           <Icon
             name="go/GoSidebarExpand"
+            size={12}
             class="[.sidebar-collapsed_&]:hidden"
           />
           <Icon
             name="go/GoSidebarCollapse"
+            size={12}
             class="hidden [.sidebar-collapsed_&]:block"
           />
         </button>
@@ -101,14 +104,16 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
         class="mt-4 block border-t border-gray-200 pt-4 text-xs text-gray-500 hover:text-current dark:border-neutral-800"
         href="https://github.com/axivo/website/discussions"
       >
-        Question? Give us feedback ↗
+        Question? Give us feedback{' '}
+        <Icon name="link-arrow" size="1em" class="inline align-baseline" />
       </a>
       <button
         class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-500 hover:text-current"
         type="button"
         data-top
       >
-        Scroll to top ↑
+        Scroll to top{' '}
+        <ArrowRight class="inline size-[1.1em] -rotate-90 rounded-full border border-current" />
       </button>
     </nav>
   </div>

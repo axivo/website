@@ -50,7 +50,7 @@ Check these still hold before changing how entries are rendered, cached or publi
 │   └── seed.js                             Loads sample entries into the local R2 bucket
 └── src/
     ├── assets/fonts/                       Fonts of the site and the social card
-    ├── assets/icons/                       Arrows of menus, pager, sidebar and path, imported as components
+    ├── assets/icons/                       Every icon, one SVG file each; `Icon.astro` finds them by name
     ├── content.config.js                   Collections of the pages built ahead of time
     ├── content/                            MDX content: claude/, k3s-cluster/, pages/ (collection front pages)
     ├── middleware.js                       Applies the site's header policy to server answers
@@ -106,7 +106,6 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   ├── claude.js                       Variables of the Claude section
     │   ├── cluster.js                      Variables of the K3s Cluster section
     │   ├── global.js                       Global configuration variables
-    │   ├── icons.js                        Icon path data
     │   ├── menu.js                         Navbar entries shared by every section
     │   ├── pages.js                        Landing pages that are not content entries
     │   ├── posts.js                        The dated collections and the sections that hold them
@@ -301,7 +300,7 @@ The dynamic path relies on four pieces:
 - Content — `Bleed`, `Button`, `Callout`, `CardGrid`, `FeatureCard`, `Cards` (`Cards.Card`), `Collapse`, `FileTree` (`File`, `Folder`), `Hero`, `Icon`, `Image`, `Steps`, `Tabs` (`Tabs.Tab`), `Var`, `Video`
 - Overrides — `h2` and `h3` add permalinks
 
-Icons are SVG paths in `src/config/icons.js`.
+Icons are SVG files in `src/assets/icons/`, named as `Icon` asks for them.
 
 ### Request Flow
 
