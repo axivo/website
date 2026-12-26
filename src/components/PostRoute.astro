@@ -105,7 +105,8 @@ const schema =
       ? null
       : kind === 'front'
         ? stripModules(source)
-        : entry && toFrontmatter(post.data) + entry.source
+        : entry &&
+          `${toFrontmatter(post.data)}# ${post.data.title}\n\n${entry.source}`
   }
   trail={trail}
   title={`${title} – ${section.title}`}
