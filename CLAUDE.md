@@ -426,6 +426,12 @@ Active workarounds that compensate for upstream behavior. Each entry documents t
 - Workaround — `src/lib/markdown.js` imports it from `node_modules/@mdx-js/mdx/lib/plugin/`
 - Removal condition — the package exports it. Check the import after every `@mdx-js/mdx` update
 
+### `css-what` and `domutils` overrides
+
+- Symptom — `npm audit` flags the versions that `svgo` (through Astro) and `html-to-react` (through `@cf-wasm/og`) ask for
+- Workaround — `overrides` in `package.json` moves both to their patched majors
+- Removal condition — the parents ask for the patched versions. After an `npm update`, remove the overrides and run `npm audit`; check `/og` still draws
+
 ### Root `.gitignore` ignores `*.txt`
 
 - Workaround — `public/robots.txt` has its own exception
