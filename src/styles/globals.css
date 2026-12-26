@@ -316,8 +316,7 @@ body {
 }
 
 .steps {
-  /* One pixel left of `ml-4`, which puts the line through the circles' middle. */
-  @apply mb-12 ml-[15px] border-l border-gray-200 pl-[25px] dark:border-neutral-800;
+  @apply mb-12 ml-4 border-l border-gray-200 pl-6 dark:border-neutral-800;
   counter-reset: step;
   h3 {
     @apply relative;
@@ -327,12 +326,18 @@ body {
     @apply text-2xl;
   }
   h3::before {
-    @apply absolute top-0 -left-[2.6rem] flex size-8 items-center justify-center rounded-full bg-gray-100 text-base dark:bg-neutral-800;
+    /* 33px wide and 41px left of the heading, the line runs through its middle. */
+    @apply absolute top-0 -left-[41px] flex size-[33px] items-center justify-center rounded-full border-4 border-(--page-bg) bg-gray-200 -indent-px text-base leading-4 font-normal text-neutral-800 inset-ring inset-ring-gray-300;
     content: counter(step);
   }
 }
 .steps-bullet h3::before {
   content: "●";
+}
+
+/* Its own rule: a `dark:` utility can't follow `::before`. */
+.dark .steps h3::before {
+  @apply bg-neutral-800 text-neutral-300 inset-ring-neutral-700;
 }
 
 .image-card {
@@ -347,11 +352,6 @@ body {
   li {
     @apply my-0 leading-5;
   }
-}
-
-.dark .steps h3::before {
-  background: var(--color-neutral-800);
-  color: var(--color-neutral-100);
 }
 
 .alert-quote {
