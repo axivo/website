@@ -185,12 +185,15 @@ body {
     p:first-child {
       @apply mt-0;
     }
+    li {
+      @apply leading-5;
+    }
   }
   :not(pre) > code {
     @apply rounded-[0.375em] border border-black/5 bg-black/5 px-[0.25em] py-[0.12em] font-mono text-[0.9em] leading-[1.333] wrap-anywhere dark:border-white/10 dark:bg-white/10;
   }
   pre {
-    @apply mt-5 overflow-x-auto rounded-xl border border-black/5 p-4 text-sm dark:border-white/10;
+    @apply mt-5 overflow-x-auto rounded-xl p-4 text-sm ring-1 ring-black/5 ring-inset dark:ring-white/10;
     code {
       @apply block text-xs;
     }
