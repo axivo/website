@@ -65,6 +65,19 @@ body {
   font-feature-settings: "rlig", "calt", "ss01";
 }
 
+/* Code takes the same glyph shapes as text, and code blocks are drawn without
+   smoothing, which looks a little heavier on a Mac. */
+pre,
+code,
+kbd,
+samp {
+  font-feature-settings: "rlig", "calt", "ss01";
+}
+
+pre {
+  @apply subpixel-antialiased;
+}
+
 /* The hero and the card grids keep the font's own shapes. */
 .plain-features {
   font-feature-settings: initial;

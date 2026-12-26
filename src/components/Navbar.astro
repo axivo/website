@@ -23,7 +23,7 @@ const current = links
   .filter((item) => `${pathname}/`.startsWith(`${item.href}/`))
   .sort((a, b) => b.href.length - a.href.length)[0]
 const link =
-  'text-sm whitespace-nowrap text-slate-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-gray-100 aria-[current]:transition-none dark:text-slate-400 dark:hover:text-slate-200'
+  'text-sm whitespace-nowrap text-slate-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-gray-100 aria-[current]:transition-none aria-[current]:subpixel-antialiased dark:text-slate-400 dark:hover:text-slate-200'
 ---
 
 <header class="sticky top-0 z-30 w-full print:hidden">
