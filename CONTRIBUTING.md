@@ -56,7 +56,7 @@ If you'd like to contribute code or documentation changes, please follow this wo
 
 #### Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 22.23.4 or later)
+- [Node.js](https://nodejs.org/) (version 24 or later)
 
 #### Installation
 

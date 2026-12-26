@@ -4,7 +4,7 @@ Website powered by [Astro](https://astro.build), deployed to Cloudflare Workers.
 
 ## Local Development
 
-Install [Node.js](https://nodejs.org) 24, the version in `.node-version` (22.23.4 or later also works), then use the following commands:
+Install [Node.js](https://nodejs.org) 24, the version in `.node-version`, then use the following commands:
 
 ```shell
 # Install the dependencies

@@ -388,6 +388,7 @@ Declared in `cloudflare.config.ts`:
 - No hardcoded domain or protocol — use `domain` from `src/config/global.js`
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
 - Use `npm update` to stay on the latest releases
+- Versions in `package.json` keep the patch at zero (`^4.8.0`), so a patch release never edits the file. `npm install` writes the full version, so set the patch back after it
 
 ### Write for a Peer Reading It First
 
