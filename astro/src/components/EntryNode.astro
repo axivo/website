@@ -21,15 +21,13 @@ const props = node.type.startsWith('mdxJsx') ? toProps(node) : node.properties
 
 {isPlain(node, components) ? (
   <Fragment set:html={toHtml(node, { allowDangerousHtml: true })} />
+) : Tag && node.children.length === 0 ? (
+  <Tag {...props} />
 ) : Tag ? (
   <Tag {...props}>
-    {node.children.length > 0 && (
-      <Fragment>
-        {node.children.map((child) => (
-          <Astro.self node={child} />
-        ))}
-      </Fragment>
-    )}
+    {node.children.map((child) => (
+      <Astro.self node={child} />
+    ))}
   </Tag>
 ) : (
   node.children.map((child) => <Astro.self node={child} />)
