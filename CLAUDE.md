@@ -27,7 +27,6 @@ The site is an Astro application deployed to Cloudflare Workers via `@astrojs/cl
   - `BUILD_ID` scopes the page caches to one build, so a deploy drops them
   - The chunk size warning is raised because DocSearch is one large file, loaded on first use
 - `cloudflare.config.ts` — the domain is set in the dashboard. The bucket is simulated during local development; a deployed Worker binds the real one, and its routes only read it
-- `.gitignore` — its groups are local secrets, logs, operating system and editor leftovers, and build output. The `public/robots.txt` exception is explained under Issues
 
 ### Design Rules
 
@@ -379,7 +378,7 @@ Declared in `cloudflare.config.ts`:
 ## Coding Standards
 
 - JSDoc `@fileoverview` on every file, `@param`/`@returns` on all functions. Root configuration files are the exception
-- No comments in the root configuration files or `.gitignore`; what a reader needs about them goes in this file
+- No comments in the root configuration files; what a reader needs about them goes in this file
 - Comments in stylesheets stay: they are notes for the next reader, a short one above a custom class or an odd rule
 - No empty lines inside functions
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)

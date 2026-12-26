@@ -1,34 +1,43 @@
+# Claude
 .claude/
 
+# Environment
 .env
 .env.local
 
+# Logs
 *.log
 *.txt
 logs/
 !**/llms.txt/
 !public/robots.txt
 
+# MacOS
 **/.DS_Store
 .AppleDouble
 .LSOverride
 Icon
 ._*
 
+# Astro
 .astro/
 .cloudflare/
 .r2/
 dist/
 
+# Node.js
 certs/
 node_modules/
 
+# Temporary files
 *.bak
 *.swp
 *.tmp
 *~
 
+# VS Code
 .history/
 
+# Wrangler
 .dev.vars
 .wrangler/
