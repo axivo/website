@@ -7,7 +7,7 @@ import { pageSize } from '@/config/posts.js'
 
 const { collection, posts, limit } = Astro.props
 const shown = limit ? posts.slice(0, limit) : posts
-const summary = 'text-sm text-gray-600 dark:text-gray-400'
+const summary = '!mt-1 text-sm !leading-5 text-gray-600 dark:text-gray-400'
 ---
 
 <post-list class="block" data-size={pageSize}>

@@ -84,10 +84,12 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       <Pager nodes={nodes} />
     </article>
     <nav
-      class="sticky top-[97px] h-[calc(100dvh-97px)] w-64 shrink-0 overflow-y-auto p-4 text-sm max-xl:hidden"
+      class="sticky top-[97px] h-[calc(100dvh-97px)] w-64 shrink-0 overflow-y-auto px-4 pt-6 pb-4 text-sm max-xl:hidden"
       aria-label="Table of contents"
     >
-      {toc.length > 0 && <p class="mb-2 font-semibold">On This Page</p>}
+      {toc.length > 0 && (
+        <p class="mb-6 font-semibold tracking-tight">On This Page</p>
+      )}
       {toc.map((item) => (
         <a
           class:list={[
@@ -121,10 +123,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
 
 <script>
   const top = document.querySelector('[data-top]')
-  const show = () => top?.classList.toggle('invisible', window.scrollY === 0)
   top?.addEventListener('click', () => scrollTo({ behavior: 'smooth', top: 0 }))
-  addEventListener('scroll', show, { passive: true })
-  show()
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')]
   const headings = links.flatMap((link) => {
     const heading = document.getElementById(
@@ -139,6 +138,8 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       headings.findLast(
         ({ heading }) => heading.getBoundingClientRect().top <= 120
       ) ?? headings[0]
+    // The way back up shows once the third heading of the list is reached.
+    top?.classList.toggle('invisible', !active || headings.indexOf(active) < 2)
     if (!active || active.link.hasAttribute('aria-current')) {
       return
     }

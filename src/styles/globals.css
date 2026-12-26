@@ -140,17 +140,20 @@ body {
   li {
     @apply my-2 leading-6;
   }
-  :not(.image-card) > a[href^="http"]::after {
-    content: " ↗";
+  :not(.image-card) > a[href^="http"]:not(:has(code))::after {
+    @apply ml-[0.25em] inline-block size-[1em] bg-current;
+    content: "";
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2017L17%207M7%207h10v10%27%2F%3E%3C%2Fsvg%3E")
+      center / contain no-repeat;
   }
   h1 {
     @apply text-4xl font-bold tracking-tight;
   }
   h2 {
-    @apply mt-10 mb-4 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
+    @apply mt-10 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
   }
   h3 {
-    @apply mt-8 mb-3 text-2xl font-semibold;
+    @apply mt-8 text-2xl font-semibold;
   }
   h4 {
     @apply mt-8 text-xl font-semibold text-slate-900 dark:text-slate-100;
@@ -162,13 +165,25 @@ body {
     @apply text-primary-500 underline underline-offset-2;
   }
   ul {
-    @apply mt-2 ml-6 list-disc;
+    @apply my-2 ml-6 list-disc;
   }
   ol {
-    @apply mt-2 ml-6 list-decimal;
+    @apply my-2 ml-6 list-decimal;
+  }
+  li > p:first-child {
+    @apply mt-0;
+  }
+  blockquote:not(.alert) {
+    @apply my-4 border-l-4 border-l-slate-700 px-4 text-sm dark:border-l-slate-200;
+    p {
+      @apply mt-[1.25em] leading-5;
+    }
+    p:first-child {
+      @apply mt-0;
+    }
   }
   :not(pre) > code {
-    @apply rounded-[0.375em] border border-black/5 bg-black/5 px-[0.25em] py-[0.12em] font-mono text-[0.9em] wrap-anywhere dark:border-white/10 dark:bg-white/10;
+    @apply rounded-[0.375em] border border-black/5 bg-black/5 px-[0.25em] py-[0.12em] font-mono text-[0.9em] leading-[1.333] wrap-anywhere dark:border-white/10 dark:bg-white/10;
   }
   pre {
     @apply mt-5 overflow-x-auto rounded-xl border border-black/5 p-4 text-sm dark:border-white/10;
@@ -304,4 +319,42 @@ body {
 
 html:has([data-drawer][open]) {
   overflow: hidden;
+}
+
+/* Crossfades from one page to the next, as the previous site did. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-new(root) {
+  animation-name: fade-in;
+}
+
+::view-transition-old(root) {
+  animation-name: fade-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0s;
+  }
 }
