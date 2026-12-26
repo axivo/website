@@ -13,7 +13,7 @@ const sections = [
   ['/k3s-cluster', 'K3s Cluster']
 ]
 
-const prerender = false
+export const prerender = false
 
 /**
  * Answers /llms.txt: each section's front page, then its direct subsections.
@@ -60,4 +60,4 @@ async function GET({ site }) {
   })
 }
 
-export { GET, prerender }
+export { GET }

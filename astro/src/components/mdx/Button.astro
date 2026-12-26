@@ -1,0 +1,17 @@
+---
+/**
+ * @fileoverview Button on its own line.
+ */
+const { class: className, ...props } = Astro.props
+---
+
+<button
+  class:list={[
+    'mt-6 block cursor-pointer rounded-md border border-black/10 px-3 py-1.5 text-sm dark:border-white/15',
+    className
+  ]}
+  type="button"
+  {...props}
+>
+  <slot />
+</button>

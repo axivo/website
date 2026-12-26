@@ -5,17 +5,17 @@
  */
 import { toHtml } from 'hast-util-to-html'
 import { components } from '@/components/mdx/index.js'
-import { isPlain, toProps } from '@/lib/jsx.js'
+import { getComponent, isPlain, toProps } from '@/lib/jsx.js'
 
 const { node } = Astro.props
 const name = node.type.startsWith('mdxJsx') ? node.name : node.tagName
-const Component = Object.hasOwn(components, name ?? '')
-  ? components[name]
-  : undefined
-if (!Component && /^[A-Z]/.test(name ?? '')) {
-  throw new Error(`Unknown component in an entry: ${name}`)
+const Component = getComponent(components, name)
+// A name the site lacks shows its content, as the previous site did.
+const unknown = !Component && /^[A-Z]/.test(name ?? '')
+if (unknown) {
+  console.warn(`Unknown component in an entry: ${name}`)
 }
-const Tag = Component ?? name
+const Tag = unknown ? undefined : (Component ?? name)
 const props = node.type.startsWith('mdxJsx') ? toProps(node) : node.properties
 ---
 

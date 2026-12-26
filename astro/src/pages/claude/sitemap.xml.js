@@ -4,6 +4,8 @@
 import { getRoutes } from '@/lib/routes.js'
 import { sitemap } from '@/lib/sitemap.js'
 
+export const prerender = false
+
 /**
  * Answers /claude/sitemap.xml.
  *

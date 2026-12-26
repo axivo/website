@@ -4,7 +4,7 @@
 import { getRoutes } from '@/lib/routes.js'
 import { sitemap } from '@/lib/sitemap.js'
 
-const prerender = false
+export const prerender = false
 
 /**
  * Answers /sitemap.xml.
@@ -16,4 +16,4 @@ async function GET({ site }) {
   return sitemap(await getRoutes(), site)
 }
 
-export { GET, prerender }
+export { GET }

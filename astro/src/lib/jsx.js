@@ -24,6 +24,23 @@ function toValue(node) {
 }
 
 /**
+ * Finds a component by its name, members such as `Tabs.Tab` included.
+ *
+ * @param {object} components - Components by name
+ * @param {string} name - Tag name
+ * @returns {Function|undefined} Component
+ */
+function getComponent(components, name) {
+  return name
+    ?.split('.')
+    .reduce(
+      (found, part) =>
+        found && Object.hasOwn(found, part) ? found[part] : undefined,
+      components
+    )
+}
+
+/**
  * Gives the props of a component node.
  *
  * @param {object} node - MDX JSX node
@@ -56,10 +73,10 @@ function isPlain(node, components) {
   if (node.type.startsWith('mdxJsx')) {
     return false
   }
-  if (node.tagName && Object.hasOwn(components, node.tagName)) {
+  if (getComponent(components, node.tagName)) {
     return false
   }
   return node.children?.every((child) => isPlain(child, components)) ?? true
 }
 
-export { isPlain, toProps }
+export { getComponent, isPlain, toProps }
