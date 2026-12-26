@@ -57,7 +57,7 @@ const { section } = Astro.props
             typed = ''
             wanted = false
           },
-          onOpen: () => requestAnimationFrame(deliver),
+          onOpen: () => requestAnimationFrame(() => deliver()),
           onReady: () => queueMicrotask(() => wanted && instance?.open()),
           placeholder: 'Search...',
           translations: { button: { buttonText: 'Search…' } }
@@ -70,10 +70,13 @@ const { section } = Astro.props
         typed = ''
       }
     }
-    const deliver = () => {
+    // The box follows within a few frames. Give up after a second or so.
+    const deliver = (tries = 60) => {
       const input = document.querySelector<HTMLInputElement>('.DocSearch-Input')
       if (!input) {
-        requestAnimationFrame(deliver)
+        if (tries > 0) {
+          requestAnimationFrame(() => deliver(tries - 1))
+        }
         return
       }
       if (typed) {

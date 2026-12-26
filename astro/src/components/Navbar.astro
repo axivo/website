@@ -158,10 +158,22 @@ const entry =
 
 <script>
   // A folder with a page of its own, a date, leads there and the menu stays
-  // open, as on the previous site.
+  // open. On that page its name only opens and closes it, as on the previous
+  // site. Clicks meant for a new tab are left alone.
   const drawer = document.querySelector('[data-drawer]')
-  drawer?.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('summary a')) {
+  const trim = (path: string) => path.replace(/\/$/, '')
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>(
+      'summary a'
+    )
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) {
+      return
+    }
+    if (trim(link.pathname) === trim(location.pathname)) {
+      event.preventDefault()
+      const folder = link.closest('details')!
+      folder.open = !folder.open
+    } else if (link.closest('[data-drawer]')) {
       sessionStorage.setItem('drawer', 'open')
     }
   })
