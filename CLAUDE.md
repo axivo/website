@@ -402,7 +402,7 @@ Declared in `cloudflare.config.ts`:
 
 - Utility-first for color and styling — use Tailwind utilities, inside `@apply` in the stylesheets, for any color in Tailwind's default palette
 - Theme colors `primary-100`, `primary-500` and `primary-800` and the fonts are declared in `@theme` of `src/styles/globals.css`
-- Raw `var(...)` only when a utility cannot express it — `color-mix()`, gradient stops, third-party variables (`--docsearch-*`, `--plyr-*`, `--alert-color`)
+- Raw `var(...)` only when a utility cannot express it — `color-mix()`, gradient stops, third-party variables (`--docsearch-*`, `--media-*`, `--alert-color`)
 - Dark mode uses the `.dark` class through `@custom-variant dark`
 - One vocabulary per declaration block — don't mix `text-black` and `color: var(--color-black)` in the same rule
 
