@@ -41,7 +41,7 @@ const Skin = controls
   : Fragment
 ---
 
-<div class="mt-5">
+<div class="mt-5 [--media-accent-color:var(--color-primary-500)] [--media-accent-text-color:white] [--media-controls-before-start:visible]">
   <Player>
     <Skin class:list={[provider && 'aspect-video']}>
       {provider === 'youtube' ? (
