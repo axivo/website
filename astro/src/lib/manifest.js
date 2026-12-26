@@ -8,6 +8,8 @@
 import { metadata } from '../config/site.js'
 import { highlight } from './highlight.js'
 
+const batch = 20
+
 const prefixes = {
   blog: 'src/content/blog/',
   reflections: 'src/content/claude/reflections/'
@@ -37,7 +39,28 @@ function toRecord(key, uploaded, custom) {
 }
 
 /**
- * Lists the entries of a collection, oldest first.
+ * Reads the record of one object. A body is read only for code, and one left
+ * unread would hold its connection open.
+ *
+ * @param {object} bucket - R2 bucket, local or remote
+ * @param {object} item - Listed object, its key and upload time
+ * @returns {Promise<object>} Manifest record
+ */
+async function readRecord(bucket, { key, uploaded }) {
+  const object = await bucket.head(key)
+  const record = toRecord(key, uploaded, object.customMetadata)
+  const declared = record.features?.includes('syntax:code')
+  delete record.features
+  if (declared) {
+    const body = await (await bucket.get(key)).text()
+    record.features = { highlight: await highlight(body) }
+  }
+  return record
+}
+
+/**
+ * Lists the entries of a collection, oldest first. Objects are read a few at
+ * a time, so thousands of entries don't wait on one another.
  *
  * @param {object} bucket - R2 bucket, local or remote
  * @param {string} prefix - Bucket key prefix
@@ -48,17 +71,11 @@ async function readRecords(bucket, prefix) {
   let cursor
   do {
     const list = await bucket.list({ cursor, prefix })
-    for (const { key, uploaded } of list.objects) {
-      // Bodies are read only for code. One left unread holds its connection.
-      const object = await bucket.head(key)
-      const record = toRecord(key, uploaded, object.customMetadata)
-      const declared = record.features?.includes('syntax:code')
-      delete record.features
-      if (declared) {
-        const body = await (await bucket.get(key)).text()
-        record.features = { highlight: await highlight(body) }
-      }
-      records.push(record)
+    for (let start = 0; start < list.objects.length; start += batch) {
+      const items = list.objects.slice(start, start + batch)
+      records.push(
+        ...(await Promise.all(items.map((item) => readRecord(bucket, item))))
+      )
     }
     cursor = list.truncated ? list.cursor : undefined
   } while (cursor)
