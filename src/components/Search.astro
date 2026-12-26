@@ -18,7 +18,7 @@ const { section } = Astro.props
 </div>
 
 <script>
-  import type { DocSearchInstance } from '@docsearch/js'
+  import type { DocSearchInstance } from '@docsearch/js/docsearch'
   import { algolia } from '@/config/site.js'
 
   const container = document.querySelector<HTMLElement>('.search')
@@ -26,12 +26,12 @@ const { section } = Astro.props
     const { section } = container.dataset
     const button = container.querySelector('button')!
     let instance: DocSearchInstance | undefined
-    let library: Promise<typeof import('@docsearch/js')> | undefined
+    let library: Promise<typeof import('@docsearch/js/docsearch')> | undefined
     let started = false
     let wanted = false
     // Letters typed between asking for search and its box appearing.
     let typed = ''
-    const fetchLibrary = () => (library ??= import('@docsearch/js'))
+    const fetchLibrary = () => (library ??= import('@docsearch/js/docsearch'))
     /**
      * Loads the search once. The library only ever draws ⌘K or Ctrl K; left off,
      * it draws nothing, and the stylesheet shows the slash, right everywhere. A
@@ -106,8 +106,8 @@ const { section } = Astro.props
     })
     const open = () => load(true)
     /**
-     * Handles the search keys. Once loaded the library answers the slash itself,
-     * but not ⌘K, which it was told to leave alone.
+     * Handles the search keys. The library was told to leave ⌘K alone, and it
+     * misses the slash while its button holds the focus, as after closing.
      */
     const shortcut = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement
@@ -124,7 +124,7 @@ const { section } = Astro.props
         return
       }
       if (instance) {
-        if (combo && !instance.isOpen) {
+        if ((combo || slash) && !instance.isOpen) {
           event.preventDefault()
           instance.open()
         }
