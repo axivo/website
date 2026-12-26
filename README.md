@@ -1,6 +1,6 @@
 # AXIVO
 
-Website powered by [Next.js](https://nextjs.org) and [Nextra](https://nextra.site) docs theme.
+Website powered by [Astro](https://astro.build), deployed to Cloudflare Workers.
 
 ## Local Development
 
@@ -10,9 +10,11 @@ For local development and testing, use the following commands:
 # Install the dependencies
 npm install
 
-# Preview on Cloudflare Workers runtime
-npx wrangler login
+# Build and preview on the Cloudflare Workers runtime
 npm run preview
+
+# Run the tests
+npm test
 ```
 
 ### Credentials
@@ -20,11 +22,7 @@ npm run preview
 Create a `.dev.vars` file in the project root for local builds:
 
 ```shell
-NEXTJS_ENV=development
-WRANGLER_LOG=debug
-WRANGLER_LOG_PATH=./logs
-
-KV_PURGE_SECRET=<your-kv-purge-secret>
+CONTENT_SOURCE=remote
 R2_ACCESS_KEY_ID=<your-access-key-id>
 R2_SECRET_ACCESS_KEY=<your-secret-access-key>
 R2_ENDPOINT=<your-r2-endpoint>
@@ -35,7 +33,7 @@ ZONE_ID=<your-zone-id>
 
 > [!NOTE]
 >
-> For Cloudflare Worker deployments, variables are configured as encrypted environment secrets.
+> For Cloudflare builds, the same variables are set in the build settings, the keys as secrets. Without `CONTENT_SOURCE=remote`, the preview reads sample entries.
 
 ## Dependency Management
 
