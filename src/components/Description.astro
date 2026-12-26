@@ -9,7 +9,7 @@ import { toHast } from '@/lib/markdown.js'
 const { text } = Astro.props
 // Most descriptions are plain words, which need no parsing on a render.
 let nodes
-if (/[*_`[<~]|https?:|www\./.test(text)) {
+if (/[*_`[<~&\\]|https?:|www\./.test(text)) {
   try {
     nodes = (await toHast(text)).children
   } catch {
