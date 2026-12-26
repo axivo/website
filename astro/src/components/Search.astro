@@ -59,6 +59,7 @@ const { section } = Astro.props
         // A failed download leaves the button and keys ready for another try.
         library = undefined
         started = false
+        wanted = false
       }
     }
     const open = () => load(true)
