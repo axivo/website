@@ -3,7 +3,8 @@
  *
  * Ensures a publicly-trusted Let's Encrypt certificate exists for the
  * preview hostname, builds the site, and serves the build over HTTPS bound
- * to the Mac's primary LAN IPv4 address.
+ * to the Mac's primary LAN IPv4 address. With `CONTENT_SOURCE=remote` the local
+ * bucket is first filled from the real one, which is only read.
  *
  * Certificate management uses ACME via the official `acme-client` library
  * with a DNS-01 challenge handled through the Cloudflare API. Issued PEMs
@@ -25,7 +26,10 @@ import Cloudflare from 'cloudflare'
 import { config } from 'dotenv'
 import { preview as vitePreview } from 'vite'
 import { cloudflare, domain } from '../src/config/global.js'
+import { withBucket } from '../src/lib/bucket.js'
 import { getLanAddress } from '../src/lib/local.js'
+import { mirror } from '../src/lib/mirror.js'
+import { withRemoteBucket } from '../src/lib/remote.js'
 import { startLog } from './log.js'
 
 const certDir = './certs'
@@ -177,6 +181,12 @@ async function preview() {
     console.info(
       'Cloudflare credentials not found, starting plain HTTP preview'
     )
+  }
+  if (process.env.CONTENT_SOURCE === 'remote') {
+    const count = await withRemoteBucket((source) =>
+      withBucket((target) => mirror(source, target))
+    )
+    console.info(`Copied ${count} objects from R2 to the local bucket`)
   }
   await build({})
   const server = await vitePreview({
