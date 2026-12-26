@@ -248,6 +248,7 @@ The Worker is the authoritative source for cache policy of its answers, and `pub
 - Status table in `src/lib/policy.js`
   - 60s for 404/410, 24h for 301/307/308, no-store for 302, 15s for 500 and 504, 30s for 502 and 503
   - An answer that says `no-store|no-cache|private` keeps saying so
+- No `Vary` rewrite — the Next.js site needed one for its RSC variants; Astro answers one variant per address, so there is nothing to normalize
 - `/og` images — `public, s-maxage=86400` and `x-robots-tag: noindex`. The same URL always draws the same image, since the title and description are in the query
 - `/metadata` — only the `output=tags` response is cached, for a day, and only when the manifest exists. Lists and single entries are read fresh
 - HEAD as GET — HEAD shares the cache entry of GET and drops the body, so monitoring and health checks see consistent latency
