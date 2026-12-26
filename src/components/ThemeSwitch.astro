@@ -21,7 +21,7 @@ const themes = [
     <Icon name="moon" size={12} class="hidden dark:block" />
     <span data-current>System</span>
   </summary>
-  <div class="absolute bottom-[calc(100%+0.5rem)] left-0 z-30 min-w-full rounded-md border border-black/5 bg-(--page-bg)/90 py-1 text-sm shadow-lg backdrop-blur-md dark:border-white/20">
+  <div class="absolute bottom-[calc(100%+0.625rem)] left-0 z-30 ring-2 ring-blue-300 ring-offset-2 ring-offset-(--page-bg) min-w-full rounded-md border border-black/5 bg-(--page-bg)/90 py-1 text-sm shadow-lg backdrop-blur-md dark:border-white/20">
     {themes.map(([value, label]) => (
       <button
         class="group hover:bg-primary-100 hover:text-primary-800 aria-pressed:bg-primary-100 aria-pressed:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 dark:aria-pressed:bg-primary-500/10 dark:aria-pressed:text-primary-500 flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-1.5 whitespace-nowrap text-gray-800 dark:text-gray-100"
