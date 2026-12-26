@@ -14,7 +14,7 @@ const pill =
 
 <div class="py-4" data-card data-id={id} data-title={title}>
   <h3
-    class="!mt-0 !mb-1 !border-none !text-2xl font-semibold tracking-tight"
+    class="!mt-0 !mb-1 !border-none !text-2xl group font-semibold tracking-tight"
     id={id}
   >
     <a
@@ -23,6 +23,11 @@ const pill =
     >
       {title}
     </a>
+    <a
+      class="hover:!text-primary-500 ml-1 !text-gray-600 !no-underline opacity-0 transition-opacity group-hover:opacity-100 after:px-1 after:content-['#'] focus-visible:opacity-100 dark:!text-gray-400"
+      href={`#${id}`}
+      aria-label="Permalink for this section"
+    ></a>
   </h3>
   <Meta collection={collection} data={post.data} />
   {tags.length > 0 && (
