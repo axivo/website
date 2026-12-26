@@ -176,7 +176,7 @@ Check these still hold before changing how entries are rendered, cached or publi
   - `cf deploy --prebuilt` ships the built Worker
   - `purge.js` purges the site's host from the zone cache; a failed purge fails the build, after the deploy happened
 - `npm run manifests` — dry run, saved under `.r2/dry-run/`. `--write` writes them
-- `npm run parity -- <reference> <candidate>` — compares status, redirect and cache header of every sitemap address; `--shapes` compares icons, `--styles` computed styles (needs `playwright-core`)
+- `npm run parity -- <reference> <candidate>` — compares status, redirect and cache header of every sitemap address; `--shapes` compares icons, `--styles` computed styles (needs `playwright-core` and a Chromium, its path in `CHROMIUM_PATH` when not the default one)
   - `<site> --save <file>` keeps a snapshot, `<site> --against <file>` compares with it, to guard icons and styles in later releases
 - `npm run preview` — see Preview below
 - `npm test` — tests

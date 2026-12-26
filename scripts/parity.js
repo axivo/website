@@ -117,9 +117,15 @@ async function readStyles(base) {
     console.info('Styles skipped: playwright-core is not installed')
     return {}
   }
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_PATH
-  })
+  let browser
+  try {
+    browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH
+    })
+  } catch {
+    console.info('Styles skipped: no browser, set CHROMIUM_PATH to one')
+    return {}
+  }
   const styles = {}
   for (const path of stylePaths) {
     const page = await browser.newPage({

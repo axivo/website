@@ -13,7 +13,10 @@ const allowed = [
   '<Image src="/a.webp" alt="a" />',
   '<Tabs items={["a", 1]} />',
   '<Card style={{ width: "1rem" }} />',
-  '<FileTree defaultOpen />'
+  '<FileTree defaultOpen />',
+  '<Var data={[-1, 2]} />',
+  '<iframe src="https://player.vimeo.com/video/1" />',
+  '[a](https://example.com/javascript:)'
 ]
 const rejected = [
   'import x from "y"',
@@ -26,7 +29,14 @@ const rejected = [
   '<Card style={{ ...props }} />',
   '<Card style={{ [a]: 1 }} />',
   '<Card title={`t`} />',
-  '<Card on={() => 1} />'
+  '<Card on={() => 1} />',
+  '<script>x</script>',
+  '<img src="a" onError="x()" />',
+  '<a href=" JavaScript:x()">a</a>',
+  '<a href={"java\\tscript:x()"}>a</a>',
+  '[a](javascript:x)',
+  '<iframe srcdoc="x" />',
+  '<button formaction="/x">a</button>'
 ]
 
 /**

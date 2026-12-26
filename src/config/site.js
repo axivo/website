@@ -10,14 +10,14 @@ const algolia = {
 const brand = 'AXIVO'
 const themeColor = { dark: 'rgb(17,17,17)', light: 'rgb(250,250,250)' }
 
-export { algolia, brand, themeColor }
-
-export const metadata = {
+const metadata = {
   blog: 'metadata/v1/blog.json',
   reflections: 'metadata/v1/reflections.json'
 }
 
-export const cdn = {
+const cdn = {
   prefixes: ['blog', 'claude/reflections'],
   url: 'https://cdn.axivo.com/public'
 }
+
+export { algolia, brand, cdn, metadata, themeColor }

@@ -13,7 +13,7 @@ test('a redirect below a section has its own cache time', () => {
   const sources = read('_redirects')
     .split('\n')
     .map((line) => line.split(' ')[0])
-    .filter((source) => /^\/(claude|k3s-cluster|:section)\//.test(source))
+    .filter((source) => /^\/(claude|k3s-cluster)\//.test(source))
   for (const source of sources) {
     const rule = `${source}\n  ! Cache-Control\n  Cache-Control: public, s-maxage=86400\n`
     assert.ok(headers.includes(rule), source)

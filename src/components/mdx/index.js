@@ -20,8 +20,8 @@ import LinkCard from './LinkCard.astro'
 import Steps from './Steps.astro'
 import Tab from './Tab.astro'
 import Tabs from './Tabs.astro'
-import Video from './Video.astro'
 import Var from './Var.astro'
+import Video from './Video.astro'
 
 // The names on the left are what content writes. `Icon` there is an icon inside
 // a heading, `Glyph.astro`; the `Icon.astro` of the folder above draws any icon.

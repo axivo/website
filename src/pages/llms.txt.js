@@ -1,8 +1,8 @@
 /**
  * @fileoverview The llms.txt index for AI readers.
  */
-import { home } from '@/config/pages.js'
 import { meta } from '@/config/claude.js'
+import { home } from '@/config/pages.js'
 import { brand } from '@/config/site.js'
 import { getRoutes } from '@/lib/routes.js'
 import { toPlain } from '@/lib/text.js'

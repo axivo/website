@@ -32,3 +32,19 @@ test('entries are written oldest first and empty lists are skipped', async () =>
     description: 'a b'
   })
 })
+
+test('an entry declaring code is stored with its highlighting', async () => {
+  const key = 'src/content/blog/a.mdx'
+  const bucket = {
+    get: async () => ({ text: async () => '```js\nconst a = 1\n```\n' }),
+    head: async () => ({
+      customMetadata: { date: '2000', features: '["syntax:code"]' }
+    }),
+    list: async ({ prefix }) => ({
+      objects: key.startsWith(prefix) ? [{ key, uploaded: new Date(0) }] : []
+    })
+  }
+  let written
+  await writeManifests(bucket, (name, body) => (written = JSON.parse(body)))
+  assert.ok(written.objects[0].features.highlight)
+})

@@ -3,6 +3,8 @@
  * description and last change.
  */
 import { getCollection } from 'astro:content'
+import { section as claude } from '@/config/claude.js'
+import { section as cluster } from '@/config/cluster.js'
 import { landings } from '@/config/pages.js'
 import { collections } from '@/config/posts.js'
 import { getPosts } from '@/lib/entries.js'
@@ -10,11 +12,7 @@ import * as blog from '@/content/pages/blog.mdx'
 import * as reflections from '@/content/pages/reflections.mdx'
 
 const fronts = { blog, reflections }
-const docs = { claude: '/claude', cluster: '/k3s-cluster' }
-const tagPages = {
-  blog: 'src/pages/blog/[...path].astro',
-  reflections: 'src/pages/claude/reflections/[...path].astro'
-}
+const docs = { claude: `/${claude.path}`, cluster: `/${cluster.path}` }
 
 /**
  * Returns the newest of some dates.
@@ -62,7 +60,9 @@ async function getRoutes() {
         title: front.frontmatter.seoTitle ?? front.frontmatter.title
       },
       {
-        lastModified: newest([stamps[tagPages[collection.name]]]),
+        lastModified: newest([
+          stamps[`src/pages${collection.path}/[...path].astro`]
+        ]),
         route: `${collection.path}/tags`,
         title: 'Tags'
       },

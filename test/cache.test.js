@@ -75,6 +75,18 @@ test('a query or a missing page stays out of KV', async () => {
   assert.equal(missing.near.size, 1)
 })
 
+test('a failing KV costs a render, never an error', async () => {
+  const { get, layers, near } = setLayers()
+  layers.kv.getWithMetadata = async () => {
+    throw new Error('down')
+  }
+  layers.kv.put = layers.kv.getWithMetadata
+  assert.equal(await (await get('/a')).text(), 'page')
+  near.clear()
+  assert.equal(await (await get('/a')).text(), 'page')
+  assert.equal(layers.calls, 2)
+})
+
 test('a private answer is not kept', async () => {
   const { get, near } = setLayers({ headers: { 'cache-control': 'no-store' } })
   await get('/a')

@@ -33,7 +33,7 @@ ZONE_ID=<your-zone-id>
 
 > [!NOTE]
 >
-> For Cloudflare builds, the same variables are set in the build settings, the keys as secrets. Without `CONTENT_SOURCE=remote`, the preview reads sample entries.
+> Cloudflare builds need only the `R2_*`, `ZONE_CACHE_TOKEN` and `ZONE_ID` variables, set in the build settings, the keys and token as secrets. Without `CONTENT_SOURCE=remote`, the preview reads what its local bucket already holds, and a fresh clone has no entries.
 
 ## Dependency Management
 
@@ -55,10 +55,10 @@ npm update
 
 ## Code Formatting
 
-This project uses [Prettier](https://prettier.io) with [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) to automatically sort Tailwind CSS utility classes in `@apply` directives and `class` attributes.
+This project uses [Prettier](https://prettier.io) with [prettier-plugin-astro](https://github.com/withastro/prettier-plugin-astro) and [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) to format Astro files and sort Tailwind CSS utility classes in `@apply` directives and `class` attributes.
 
-Install the required dependencies:
+To format the files, use the following command:
 
 ```shell
-npm install -D prettier prettier-plugin-tailwindcss
+npm run format
 ```

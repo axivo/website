@@ -41,3 +41,24 @@ test('the local bucket ends up like the source', async () => {
   assert.equal(await mirror(getSource(entries), target), 2)
   assert.deepEqual(Object.fromEntries(stored), entries)
 })
+
+test('every page of a listing is copied', async () => {
+  const keys = ['src/content/a.mdx', 'src/content/b.mdx']
+  const source = getSource({ [keys[0]]: 'a', [keys[1]]: 'b' })
+  source.list = async ({ cursor, prefix }) => {
+    const found = keys.filter((key) => key.startsWith(prefix))
+    const index = Number(cursor ?? 0)
+    return {
+      cursor: String(index + 1),
+      objects: found.slice(index, index + 1).map((key) => ({ key })),
+      truncated: index + 1 < found.length
+    }
+  }
+  const copied = []
+  const target = {
+    list: async () => ({ objects: [] }),
+    put: async (key) => copied.push(key)
+  }
+  assert.equal(await mirror(source, target), 2)
+  assert.deepEqual(copied, keys)
+})

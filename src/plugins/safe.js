@@ -1,5 +1,7 @@
 /**
- * @fileoverview Keeps code out of entries that come from R2.
+ * @fileoverview Keeps code out of entries that come from R2. A guard against
+ * mistakes, not a sanitizer: it also refuses `<script>`, `on*`, `srcdoc` and
+ * `formaction` attributes and `javascript:` addresses.
  *
  * MDX runs what it compiles, at build time. Entries are written outside this
  * repository, so they may use components with literal values only: no
@@ -17,12 +19,47 @@ const literals = new Set([
 ])
 
 /**
+ * Tells whether an address runs a script. Browsers ignore spaces and control
+ * characters inside the scheme.
+ *
+ * @param {*} value - Attribute value or link address
+ * @returns {boolean} True for a `javascript:` address
+ */
+function isScript(value) {
+  return (
+    typeof value === 'string' &&
+    /^javascript:/i.test(value.replace(/[\u0000-\u0020]/g, ''))
+  )
+}
+
+/**
+ * Tells whether a tag or attribute would run a script in the browser.
+ *
+ * @param {object} node - MDAST node
+ * @returns {boolean} True when the browser would run something
+ */
+function isActive(node) {
+  if (isScript(node.url) || node.name?.toLowerCase() === 'script') {
+    return true
+  }
+  return (node.attributes ?? []).some(
+    ({ name, value }) =>
+      /^(on|srcdoc$|formaction$)/i.test(name ?? '') ||
+      isScript(value?.data?.estree?.body[0].expression.value ?? value)
+  )
+}
+
+/**
  * Tells whether an estree node holds data only.
  *
  * @param {object} node - Estree node
  * @returns {boolean} True for literals, arrays and plain objects
  */
 function isLiteral(node) {
+  // A negative number is written as a minus applied to a number.
+  if (node.type === 'UnaryExpression') {
+    return node.operator === '-' && typeof node.argument.value === 'number'
+  }
   if (!literals.has(node.type)) {
     return false
   }
@@ -76,6 +113,9 @@ function remarkSafe() {
     const visit = (node) => {
       if (isCode(node)) {
         file.fail(`Code is not allowed in an R2 entry (${node.type})`, node)
+      }
+      if (isActive(node)) {
+        file.fail(`Script is not allowed in an R2 entry (${node.type})`, node)
       }
       node.children?.forEach(visit)
     }

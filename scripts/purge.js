@@ -6,19 +6,22 @@
 import { domain } from '../src/config/global.js'
 
 /**
- * Purges the site's host alone, so the media of the CDN host stays cached. A
- * failure fails the build: the deploy happened, but old pages would be served
- * for up to a year.
+ * Purges the site's host alone, so the media of the CDN host stays cached. On
+ * main, a failure or a missing credential fails the build: the deploy happened,
+ * but old pages would be served for up to a year.
  *
  * @returns {Promise<void>}
  */
 async function purge() {
   const { WORKERS_CI_BRANCH: branch, ZONE_CACHE_TOKEN, ZONE_ID } = process.env
-  if (branch !== 'main' || !ZONE_CACHE_TOKEN || !ZONE_ID) {
-    console.info('Not a deploy of main with zone credentials, purge skipped')
+  if (branch !== 'main') {
+    console.info('Not a deploy of main, purge skipped')
     return
   }
   try {
+    if (!ZONE_CACHE_TOKEN || !ZONE_ID) {
+      throw new Error('ZONE_CACHE_TOKEN and ZONE_ID are needed')
+    }
     const response = await fetch(
       `https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache`,
       {
