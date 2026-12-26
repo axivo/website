@@ -45,6 +45,7 @@ Check these still hold before changing how entries are rendered, cached or publi
 ├── scripts/
 │   ├── log.js                              Copies what the preview prints into a log file
 │   ├── manifests.js                        Writes the metadata manifests to the real bucket
+│   ├── parity.js                           Compares two deployments of the site, address by address
 │   ├── preview.js                          Preview script for local LAN-accessible HTTPS server
 │   ├── purge.js                            Purges the zone cache after a deploy, so year long pages of the previous build are not served
 │   └── seed.js                             Loads sample entries into the local R2 bucket
@@ -174,6 +175,7 @@ Check these still hold before changing how entries are rendered, cached or publi
   - `cf deploy --prebuilt` ships the built Worker
   - `purge.js` purges the zone cache; a failed purge is reported and does not fail the deploy
 - `npm run manifests` — dry run, saved under `.r2/dry-run/`. `--write` writes them, `--restore` puts back the lists saved before the first write
+- `npm run parity -- <reference> <candidate>` — compares status, redirect and cache header of every sitemap address; `--shapes` compares icons, `--styles` computed styles (needs `playwright-core`)
 - `npm run preview` — see Preview below
 - `npm test` — tests
 
