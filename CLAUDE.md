@@ -174,7 +174,7 @@ Check these still hold before changing how entries are rendered, cached or publi
   - `manifests.js --write` writes the metadata manifests to the live bucket
   - `cf deploy --prebuilt` ships the built Worker
   - `purge.js` purges the zone cache; a failed purge is reported and does not fail the deploy
-- `npm run manifests` — dry run, saved under `.r2/dry-run/`. `--write` writes them, `--restore` puts back the lists saved before the first write
+- `npm run manifests` — dry run, saved under `.r2/dry-run/`. `--write` writes them
 - `npm run parity -- <reference> <candidate>` — compares status, redirect and cache header of every sitemap address; `--shapes` compares icons, `--styles` computed styles (needs `playwright-core`)
 - `npm run preview` — see Preview below
 - `npm test` — tests
