@@ -102,7 +102,11 @@ const text = source?.replace(
     // Date indexes have no file of their own, so they copy nothing.
     const text = template?.content.textContent
     if (text) {
-      navigator.clipboard.writeText(text)
+      // The header also names the page, so a reader of the copy can find it.
+      const url = `${location.origin}${location.pathname}`
+      navigator.clipboard.writeText(
+        text.replace(/^---\n/, `---\nurl: ${url}\n`)
+      )
     }
     menu?.removeAttribute('open')
   })
