@@ -3,7 +3,8 @@
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { getComponent } from '../src/lib/jsx.js'
+import { toHast } from '../src/lib/markdown.js'
+import { getComponent, toProps } from '../src/lib/jsx.js'
 
 test('members are found, inherited names are not', () => {
   const Tab = () => {}
@@ -11,4 +12,9 @@ test('members are found, inherited names are not', () => {
   assert.equal(getComponent(components, 'Tabs.Tab'), Tab)
   assert.equal(getComponent(components, 'Missing.Tab'), undefined)
   assert.equal(getComponent(components, 'constructor'), undefined)
+})
+
+test('negative numbers reach a component as written', async () => {
+  const tree = await toHast('<Var data={[-1, 2]} size={-3} />')
+  assert.deepEqual(toProps(tree.children[0]), { data: [-1, 2], size: -3 })
 })

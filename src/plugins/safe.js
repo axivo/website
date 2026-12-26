@@ -1,7 +1,11 @@
 /**
  * @fileoverview Keeps code out of entries that come from R2. A guard against
- * mistakes, not a sanitizer: it also refuses `<script>`, `on*`, `srcdoc` and
- * `formaction` attributes and `javascript:` addresses.
+ * mistakes, not a sanitizer. It also refuses:
+ * - `<script>`, `<base>`, `<object>` and a `<meta>` that refreshes
+ * - `on*`, `srcdoc` and `formaction` attributes of HTML tags
+ * - `javascript:` addresses anywhere, `data:` ones of links and frames
+ *
+ * Other HTML passes, `data:` pictures and media included.
  *
  * MDX runs what it compiles, at build time. Entries are written outside this
  * repository, so they may use components with literal values only: no
@@ -18,34 +22,55 @@ const literals = new Set([
   'Property'
 ])
 
+const refused = new Set(['base', 'object', 'script'])
+
 /**
- * Tells whether an address runs a script. Browsers ignore spaces and control
- * characters inside the scheme.
+ * Tells whether an address has one of some schemes. Browsers ignore spaces and
+ * control characters inside a scheme.
  *
  * @param {*} value - Attribute value or link address
- * @returns {boolean} True for a `javascript:` address
+ * @param {RegExp} schemes - Schemes to look for
+ * @returns {boolean} True when the address starts with one
  */
-function isScript(value) {
+function hasScheme(value, schemes) {
   return (
     typeof value === 'string' &&
-    /^javascript:/i.test(value.replace(/[\u0000-\u0020]/g, ''))
+    schemes.test(value.replace(/[\u0000-\u0020]/g, ''))
   )
 }
 
 /**
- * Tells whether a tag or attribute would run a script in the browser.
+ * Tells whether a tag, attribute or link would run something in the browser,
+ * or send the page elsewhere.
  *
  * @param {object} node - MDAST node
- * @returns {boolean} True when the browser would run something
+ * @returns {boolean} True when the node is refused
  */
 function isActive(node) {
-  if (isScript(node.url) || node.name?.toLowerCase() === 'script') {
+  const tag = node.name?.toLowerCase()
+  const attributes = (node.attributes ?? []).map(({ name, value }) => ({
+    name: name?.toLowerCase(),
+    value: value?.data?.estree?.body[0].expression.value ?? value
+  }))
+  const refreshes = attributes.some(
+    ({ name, value }) =>
+      name === 'http-equiv' && String(value).toLowerCase() === 'refresh'
+  )
+  if (refused.has(tag) || (tag === 'meta' && refreshes)) {
     return true
   }
-  return (node.attributes ?? []).some(
+  const links = ['link', 'definition'].includes(node.type)
+  if (hasScheme(node.url, links ? /^(javascript|data):/i : /^javascript:/i)) {
+    return true
+  }
+  // A component takes its own props, so these names mean nothing there.
+  const html = /^[a-z]/.test(node.name ?? '')
+  return attributes.some(
     ({ name, value }) =>
-      /^(on|srcdoc$|formaction$)/i.test(name ?? '') ||
-      isScript(value?.data?.estree?.body[0].expression.value ?? value)
+      (html && /^(on|srcdoc$|formaction$)/.test(name)) ||
+      hasScheme(value, /^javascript:/i) ||
+      ((name === 'href' || (tag === 'iframe' && name === 'src')) &&
+        hasScheme(value, /^data:/i))
   )
 }
 

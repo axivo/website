@@ -16,7 +16,11 @@ const allowed = [
   '<FileTree defaultOpen />',
   '<Var data={[-1, 2]} />',
   '<iframe src="https://player.vimeo.com/video/1" />',
-  '[a](https://example.com/javascript:)'
+  '[a](https://example.com/javascript:)',
+  '<Tabs onlyOne once />',
+  '![a](data:image/png;base64,AA==)',
+  '<img src="data:image/png;base64,AA==" />',
+  '<meta name="a" content="b" />'
 ]
 const rejected = [
   'import x from "y"',
@@ -36,7 +40,15 @@ const rejected = [
   '<a href={"java\\tscript:x()"}>a</a>',
   '[a](javascript:x)',
   '<iframe srcdoc="x" />',
-  '<button formaction="/x">a</button>'
+  '<button formaction="/x">a</button>',
+  '<base href="//other.example" />',
+  '<object data="/x" />',
+  '<meta http-equiv="Refresh" content="0;url=//other.example" />',
+  '<a href="data:text/html,x">a</a>',
+  '[a](data:text/html,x)',
+  '[a][b]\n\n[b]: data:text/html,x',
+  '<iframe src="data:text/html,x" />',
+  '<Cards.Card href="data:text/html,x" />'
 ]
 
 /**
