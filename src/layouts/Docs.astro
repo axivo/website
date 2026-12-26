@@ -38,11 +38,11 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
 >
   <Breadcrumbs trail={trail} source={source} />
   <div class="flex w-full max-md:flex-col">
-    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col px-4 pb-5 max-md:hidden print:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
+    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col px-4 pb-4 max-md:hidden print:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
       <div class="min-h-0 grow [scrollbar-gutter:stable] overflow-y-auto py-4 [scrollbar-width:thin] [.sidebar-collapsed_&]:invisible">
         <Sidebar nodes={nodes} />
       </div>
-      <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-neutral-800">
+      <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-4 dark:border-neutral-800">
         <div class="grow [.sidebar-collapsed_&]:hidden">
           <ThemeSwitch />
         </div>
@@ -84,39 +84,52 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       <Pager nodes={nodes} />
     </article>
     <nav
-      class="sticky top-[97px] h-[calc(100dvh-97px)] w-64 shrink-0 [scrollbar-gutter:stable] overflow-y-auto px-4 pt-6 pb-4 text-sm [scrollbar-width:thin] max-xl:hidden print:hidden"
+      class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col text-sm max-xl:hidden print:hidden"
       aria-label="Table of contents"
     >
       {toc.length > 0 && (
-        <p class="mb-6 font-semibold tracking-tight">On This Page</p>
+        <p class="px-4 pt-6 font-semibold tracking-tight">On This Page</p>
       )}
-      {toc.map((item) => (
+      <div
+        class="relative min-h-0 [scrollbar-gutter:stable] overflow-y-auto px-4 [scrollbar-width:thin] data-[empty]:hidden [&:not([data-empty])]:py-5"
+        data-empty={toc.length === 0 ? true : undefined}
+        data-toc-list
+      >
+        {toc.map((item) => (
+          <a
+            class:list={[
+              'block py-1 subpixel-antialiased text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
+              ['font-semibold', 'pl-3', 'pl-6'][item.depth - 2]
+            ]}
+            href={`#${item.slug}`}
+            data-toc
+          >
+            {item.text}
+          </a>
+        ))}
+      </div>
+      <div
+        class:list={[
+          'mx-4 py-4',
+          toc.length > 0 && 'border-t border-gray-200 dark:border-neutral-800'
+        ]}
+      >
         <a
-          class:list={[
-            'block py-1 subpixel-antialiased text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
-            ['font-semibold', 'pl-3', 'pl-6'][item.depth - 2]
-          ]}
-          href={`#${item.slug}`}
-          data-toc
+          class="block text-xs text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
+          href="https://github.com/axivo/website/discussions"
         >
-          {item.text}
+          Question? Give us feedback{' '}
+          <Icon name="link-arrow" size="1em" class="inline align-baseline" />
         </a>
-      ))}
-      <a
-        class="mt-4 block border-t border-gray-200 pt-4 text-xs text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 dark:border-neutral-800"
-        href="https://github.com/axivo/website/discussions"
-      >
-        Question? Give us feedback{' '}
-        <Icon name="link-arrow" size="1em" class="inline align-baseline" />
-      </a>
-      <button
-        class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300"
-        type="button"
-        data-top
-      >
-        Scroll to top{' '}
-        <ArrowRight class="inline size-[1.1em] -rotate-90 rounded-full border border-current" />
-      </button>
+        <button
+          class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
+          type="button"
+          data-top
+        >
+          Scroll to top{' '}
+          <ArrowRight class="inline size-[1.1em] -rotate-90 rounded-full border border-current" />
+        </button>
+      </div>
     </nav>
   </div>
 </Base>
@@ -146,7 +159,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
     if (!active || active === last) {
       return
     }
-    const nav = active.link.closest('nav')!
+    const nav = active.link.closest<HTMLElement>('[data-toc-list]')!
     const { offsetTop, offsetHeight } = active.link
     if (
       offsetTop < nav.scrollTop ||

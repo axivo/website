@@ -202,7 +202,7 @@ pre {
     @apply mt-5 leading-7;
   }
   :not(.image-card, .pager) > a:not([aria-label], .cta) {
-    @apply text-primary-500 underline [text-underline-position:from-font];
+    @apply text-primary-500 underline [text-underline-position:from-font] hover:no-underline;
   }
   ul {
     @apply my-2 ml-8 list-disc;
