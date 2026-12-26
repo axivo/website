@@ -183,7 +183,7 @@ body {
     @apply mt-8 text-2xl font-semibold tracking-tight;
   }
   h4 {
-    @apply mt-8 text-xl font-semibold text-slate-900 dark:text-slate-100;
+    @apply mt-8 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
   }
   p {
     @apply mt-5 leading-7;
@@ -318,25 +318,30 @@ body {
 .steps {
   @apply mb-12 ml-4 border-l border-gray-200 pl-6 dark:border-neutral-800;
   counter-reset: step;
-  h3 {
+  h3,
+  h4 {
     @apply relative;
     counter-increment: step;
   }
   h4 {
     @apply text-2xl;
   }
-  h3::before {
+  h3::before,
+  h4::before {
     /* 33px wide and 41px left of the heading, the line runs through its middle. */
     @apply absolute top-0 -left-[41px] flex size-[33px] items-center justify-center rounded-full border-4 border-(--page-bg) bg-gray-200 -indent-px text-base leading-4 font-normal text-neutral-800 inset-ring inset-ring-gray-300;
     content: counter(step);
   }
 }
-.steps-bullet h3::before {
+.steps-bullet h3::before,
+.steps-bullet h4::before {
+  @apply text-[15px];
   content: "●";
 }
 
 /* Its own rule: a `dark:` utility can't follow `::before`. */
-.dark .steps h3::before {
+.dark .steps h3::before,
+.dark .steps h4::before {
   @apply bg-neutral-800 text-neutral-300 inset-ring-neutral-700;
 }
 
