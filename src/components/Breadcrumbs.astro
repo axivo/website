@@ -18,7 +18,13 @@ const { trail, source } = Astro.props
       </li>
       {/* Short of room, the pages above give up their names before this one. */}
       {trail.map((crumb, index) => (
-        <li class="flex min-w-0 items-center gap-1 not-first:min-w-4.5 not-last:shrink-[9999]">
+        <li
+          class:list={[
+            'flex items-center gap-1 not-last:shrink-[9999]',
+            // A name may shorten to nothing, the arrow before it stays.
+            index > 0 ? 'min-w-4.5 last:min-w-0' : 'min-w-0'
+          ]}
+        >
           {index > 0 && <ArrowRight class="size-3.5 shrink-0" />}
           {crumb.href && index < trail.length - 1 ? (
             <a
