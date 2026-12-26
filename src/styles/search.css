@@ -78,6 +78,10 @@
   opacity: 0.85;
 }
 
+.search .DocSearch-Button:focus-visible {
+  outline: 1px auto -webkit-focus-ring-color;
+}
+
 .search .DocSearch-Button-Placeholder {
   color: var(--color-gray-600);
   font-size: 0.875rem;
