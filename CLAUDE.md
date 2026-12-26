@@ -64,11 +64,11 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   ├── DocsPage.astro                  A content entry rendered with its section's sidebar and path
     │   ├── DrawerTree.astro                Expandable tree of the phone menu: a section's tabs inside a section, the whole site elsewhere
     │   ├── EntryNode.astro                 Renders one node of an R2 entry with the components the site's own pages use
-    │   ├── FeatureCard.astro               Feature card for landing pages
     │   ├── Footer.astro                    Site footer with the theme switch, copyright and trademark notice
     │   ├── Heading.astro                   Section heading with a permalink
-    │   ├── Hero.astro                      Landing page banner
     │   ├── Icon.astro                      Inline SVG icon by name
+    │   ├── LandingCard.astro               Feature card for landing pages
+    │   ├── LandingHero.astro               Landing page banner
     │   ├── Meta.astro                      Date, time and author line of an entry
     │   ├── Navbar.astro                    Sticky top bar with the logo, the menus and the project link
     │   ├── Pager.astro                     Links to the pages before and after this one, in sidebar order
@@ -82,20 +82,20 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   ├── code-theme.js                   Code colors of both themes
     │   ├── menu.js                         Looks of the drop down menus
     │   └── mdx/
-    │       ├── Banner.astro                Text beside a theme-aware image, inside a content page
     │       ├── Bleed.astro                 Block wider than the text around it
     │       ├── Button.astro                Button on its own line
     │       ├── Callout.astro               Quote and alert boxes with an optional attribution
-    │       ├── Card.astro                  Linked card inside a content page
     │       ├── CardGrid.astro              Two column grid of feature cards inside a page
     │       ├── Cards.astro                 Grid of linked cards
     │       ├── Collapse.astro              Content shown only when open
+    │       ├── FeatureCard.astro           Linked card inside a content page
     │       ├── File.astro                  One file of a file tree
     │       ├── FileTree.astro              File tree frame
     │       ├── Folder.astro                One folder or file of a file tree
     │       ├── Glyph.astro                 Icon inside a content heading
     │       ├── H2.astro                    Level two content heading with a permalink
     │       ├── H3.astro                    Level three content heading with a permalink
+    │       ├── Hero.astro                  Text beside a theme-aware image, inside a content page
     │       ├── Image.astro                 Theme-aware image with an optional card frame
     │       ├── LinkCard.astro              One linked card of a grid
     │       ├── Steps.astro                 Headings shown as numbered or bulleted steps

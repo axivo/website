@@ -110,8 +110,8 @@ const { section } = Astro.props
         /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)
       const combo =
         event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)
-      const slash = event.key === '/' && !typing
       const plain = !event.metaKey && !event.ctrlKey && !event.altKey
+      const slash = event.key === '/' && !typing && plain
       if (wanted && !typing && plain && event.key.length === 1) {
         event.preventDefault()
         typed += event.key

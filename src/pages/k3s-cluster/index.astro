@@ -2,9 +2,9 @@
 /**
  * @fileoverview Landing page of the K3s Cluster section.
  */
-import FeatureCard from '@/components/FeatureCard.astro'
+import LandingCard from '@/components/LandingCard.astro'
 import Heading from '@/components/Heading.astro'
-import Hero from '@/components/Hero.astro'
+import LandingHero from '@/components/LandingHero.astro'
 import Icon from '@/components/Icon.astro'
 import { section } from '@/config/cluster.js'
 import Base from '@/layouts/Base.astro'
@@ -73,7 +73,7 @@ const cards = [
   description={description}
   section={section}
 >
-  <Hero title={section.title} image="/k3s-cluster/hero.svg">
+  <LandingHero title={section.title} image="/k3s-cluster/hero.svg">
     <p class="leading-7">
       Comprehensive framework for deploying and managing production-ready
       Kubernetes clusters on bare-metal and virtual machines, leveraging Ansible
@@ -82,7 +82,7 @@ const cards = [
     <a class="cta" href="/k3s-cluster/wiki">
       Get Started <span>→</span>
     </a>
-  </Hero>
+  </LandingHero>
   <Heading
     id="-key-technologies"
     class="mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden text-slate-900 dark:text-slate-100"
@@ -92,7 +92,7 @@ const cards = [
   </Heading>
   <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
     {cards.map(({ text, ...card }) => (
-      <FeatureCard {...card}>{text}</FeatureCard>
+      <LandingCard {...card}>{text}</LandingCard>
     ))}
   </div>
 </Base>

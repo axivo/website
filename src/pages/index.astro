@@ -6,9 +6,9 @@
  */
 import { Code } from 'astro:components'
 import { darkTheme, lightTheme } from '@/components/code-theme.js'
-import FeatureCard from '@/components/FeatureCard.astro'
+import LandingCard from '@/components/LandingCard.astro'
 import Heading from '@/components/Heading.astro'
-import Hero from '@/components/Hero.astro'
+import LandingHero from '@/components/LandingHero.astro'
 import Icon from '@/components/Icon.astro'
 import Base from '@/layouts/Base.astro'
 import { home } from '@/config/pages.js'
@@ -37,7 +37,7 @@ const highlight = {
   description={description}
   schema={siteSchema(brand, Astro.site.href.replace(/\/$/, ''))}
 >
-  <Hero
+  <LandingHero
     title="Imagine. Create."
     image={{ dark: '/home/hero-dark.svg', light: '/home/hero.svg' }}
   >
@@ -54,7 +54,7 @@ const highlight = {
       Welcome to our public web space. Our goal is to create projects delivering
       beautiful engineering experiences.
     </p>
-  </Hero>
+  </LandingHero>
 
   <Heading
     id="-latest-projects"
@@ -65,7 +65,7 @@ const highlight = {
   </Heading>
 
   <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-    <FeatureCard
+    <LandingCard
       id="claude-collaboration-platform"
       title="Claude Collaboration Platform"
       href="/claude"
@@ -76,8 +76,8 @@ const highlight = {
     >
       Scalable framework enabling Anthropic instances to use specialized
       profiles, persistent memory and methodologies.
-    </FeatureCard>
-    <FeatureCard
+    </LandingCard>
+    <LandingCard
       id="k3s-cluster"
       title="K3s Cluster"
       href="/k3s-cluster"
@@ -88,7 +88,7 @@ const highlight = {
     >
       Comprehensive framework for deploying and managing production-ready
       Kubernetes clusters, leveraging Ansible automation.
-    </FeatureCard>
+    </LandingCard>
   </div>
 </Base>
 

@@ -24,21 +24,44 @@ const { items } = Astro.props
 </tab-group>
 
 <script>
+  let group = 0
   class TabGroup extends HTMLElement {
     connectedCallback() {
-      const buttons = [...this.querySelectorAll(':scope > div > [role="tab"]')]
+      const buttons = [
+        ...this.querySelectorAll<HTMLElement>(':scope > div > [role="tab"]')
+      ]
       const panels = [
         ...this.querySelectorAll<HTMLElement>(':scope > [data-tab]')
       ]
       const select = (index: number) => {
-        buttons.forEach((button, i) =>
-          button.setAttribute('aria-selected', String(i === index))
-        )
+        // Only the selected tab is a tab stop; arrows reach the others.
+        buttons.forEach((button, i) => {
+          button.ariaSelected = String(i === index)
+          button.tabIndex = i === index ? 0 : -1
+        })
         panels.forEach((panel, i) => (panel.hidden = i !== index))
       }
-      buttons.forEach((button, i) =>
+      // Tells a screen reader which panel each tab shows.
+      const name = `tabs-${group++}`
+      panels.forEach((panel, i) => {
+        panel.id = `${name}-panel-${i}`
+        panel.setAttribute('aria-labelledby', `${name}-tab-${i}`)
+        buttons[i]!.id = `${name}-tab-${i}`
+        buttons[i]!.setAttribute('aria-controls', panel.id)
+      })
+      const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
+      buttons.forEach((button, i) => {
         button.addEventListener('click', () => select(i))
-      )
+        button.addEventListener('keydown', (event) => {
+          const step = steps[event.key]
+          if (step) {
+            const next = (i + step + buttons.length) % buttons.length
+            event.preventDefault()
+            select(next)
+            buttons[next]!.focus()
+          }
+        })
+      })
       select(0)
     }
   }

@@ -10,12 +10,12 @@ import githubLight from 'shiki/themes/github-light.mjs'
 
 const overrides = {
   'github-dark': {
-    // Sets var(--x-color-slate-200) color for string tokens
+    // Tailwind slate-200 for string tokens
     'string,punctuation.definition.string,string punctuation.section.embedded source':
       '#e2e8f0'
   },
   'github-light': {
-    // Sets var(--x-color-slate-700) color for string tokens
+    // Tailwind slate-700 for string tokens
     'string,punctuation.definition.string,string punctuation.section.embedded source':
       '#314158'
   }

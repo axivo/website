@@ -153,8 +153,9 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
     )
     // The way back up shows once the third heading of the list is reached.
     top?.classList.toggle('invisible', !active || headings.indexOf(active) < 2)
-    links.forEach((link) =>
-      link.toggleAttribute('aria-current', link === active?.link)
+    // An empty value would read as "not current" to a screen reader.
+    links.forEach(
+      (link) => (link.ariaCurrent = link === active?.link ? 'location' : null)
     )
     if (!active || active === last) {
       return

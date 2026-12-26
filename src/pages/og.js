@@ -2,7 +2,8 @@
  * @fileoverview Social card image of a page, from its title and description.
  *
  * The same URL always draws the same image, since both are in the query.
- * Keep `s-maxage` first in the cache header.
+ * Keep `s-maxage` first in the cache header: `src/lib/cache.js` takes the first
+ * age it finds there.
  */
 import { ImageResponse } from '@cf-wasm/og/workerd'
 import { env } from 'cloudflare:workers'

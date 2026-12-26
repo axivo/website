@@ -11,14 +11,13 @@
   const button =
     'cursor-pointer rounded-md border border-gray-300 bg-(--page-bg) p-1.5 text-sm dark:border-neutral-700'
   const icons = { copied, copy, wrap }
-  const draw = (name: keyof typeof icons) => icons[name]
   const create = (title: string, name: keyof typeof icons, extra = '') => {
     const element = document.createElement('button')
     element.type = 'button'
     element.title = title
     element.setAttribute('aria-label', title)
     element.className = `${button} ${extra}`
-    element.innerHTML = draw(name)
+    element.innerHTML = icons[name]
     return element
   }
   document.querySelectorAll<HTMLPreElement>('.markdown pre').forEach((pre) => {
@@ -37,8 +36,8 @@
       } catch {
         return
       }
-      copyButton.innerHTML = draw('copied')
-      setTimeout(() => (copyButton.innerHTML = draw('copy')), 1000)
+      copyButton.innerHTML = icons.copied
+      setTimeout(() => (copyButton.innerHTML = icons.copy), 1000)
     })
     bar.append(wrapButton, copyButton)
     pre.replaceWith(frame)

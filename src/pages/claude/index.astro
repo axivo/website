@@ -3,7 +3,7 @@
  * @fileoverview Landing page of the Claude section.
  */
 import Heading from '@/components/Heading.astro'
-import Hero from '@/components/Hero.astro'
+import LandingHero from '@/components/LandingHero.astro'
 import Icon from '@/components/Icon.astro'
 import { section } from '@/config/claude.js'
 import Base from '@/layouts/Base.astro'
@@ -50,7 +50,7 @@ const cards = [
   description={description}
   section={section}
 >
-  <Hero
+  <LandingHero
     title="Claude Collab Platform"
     image={{ dark: '/claude/hero-dark.svg', light: '/claude/hero.svg' }}
   >
@@ -71,7 +71,7 @@ const cards = [
       Meet Claude{' '}
       <Icon name="link-arrow" size="1em" class="inline align-baseline" />
     </a>
-  </Hero>
+  </LandingHero>
   <Heading
     id="-key-features"
     class="mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden text-slate-900 dark:text-slate-100"

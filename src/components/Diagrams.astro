@@ -10,8 +10,14 @@
   if (blocks.length) {
     const sources = blocks.map((block) => block.textContent ?? '')
     const { default: mermaid } = await import('mermaid')
+    const isDark = () => document.documentElement.classList.contains('dark')
+    let dark: boolean | undefined
     const draw = async () => {
-      const dark = document.documentElement.classList.contains('dark')
+      // Other classes of the page change too, and none of them recolors.
+      if (dark === isDark()) {
+        return
+      }
+      dark = isDark()
       mermaid.initialize({
         securityLevel: 'strict',
         startOnLoad: false,
