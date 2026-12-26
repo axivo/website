@@ -32,8 +32,8 @@
         "npm"
       ],
       "matchPackageNames": [
-        "nextra",
-        "nextra-theme-docs"
+        "@astrojs/**",
+        "astro"
       ],
       "matchUpdateTypes": [
         "patch"

@@ -1,0 +1,74 @@
+---
+/**
+ * @fileoverview Light, dark or system theme selector.
+ */
+import Icon from '@/components/Icon.astro'
+
+const { class: className } = Astro.props
+const themes = [
+  ['light', 'Light'],
+  ['dark', 'Dark'],
+  ['system', 'System']
+]
+---
+
+<details class:list={['theme-switch relative', className]} data-menu>
+  <summary
+    class="flex h-7 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-xs font-medium text-gray-600 transition-colors in-open:bg-gray-200 in-open:text-gray-900 hover:bg-gray-200 hover:text-gray-900 dark:text-gray-400 dark:in-open:bg-white/10 dark:in-open:text-gray-50 dark:hover:bg-white/5 dark:hover:text-gray-50"
+    aria-label="Change theme"
+  >
+    <Icon name="sun" size={12} class="dark:hidden" />
+    <Icon name="moon" size={12} class="hidden dark:block" />
+    <span data-current>System</span>
+  </summary>
+  <div class="absolute bottom-[calc(100%+0.625rem)] left-0 z-30 ring-blue-300 md:ring-2 min-w-full rounded-md border border-black/5 bg-(--page-bg)/90 py-1 text-sm shadow-lg backdrop-blur-md dark:border-white/20">
+    {themes.map(([value, label]) => (
+      <button
+        class="group hover:bg-primary-100 hover:text-primary-800 aria-pressed:bg-primary-100 aria-pressed:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 dark:aria-pressed:bg-primary-500/10 dark:aria-pressed:text-primary-500 flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-1.5 whitespace-nowrap text-gray-800 dark:text-gray-100"
+        type="button"
+        aria-pressed="false"
+        data-theme={value}
+      >
+        {label}
+        <Icon
+          name="check"
+          size="1em"
+          class="invisible group-aria-pressed:visible"
+        />
+      </button>
+    ))}
+  </div>
+</details>
+
+<script>
+  const switches = document.querySelectorAll<HTMLElement>('.theme-switch')
+  const media = matchMedia('(prefers-color-scheme: dark)')
+  const apply = () => {
+    const theme = localStorage.getItem('theme') ?? 'system'
+    switches.forEach((menu) => {
+      menu.querySelectorAll<HTMLElement>('[data-theme]').forEach((option) => {
+        const selected = option.dataset.theme === theme
+        option.setAttribute('aria-pressed', String(selected))
+        if (selected) {
+          menu.querySelector('[data-current]')!.textContent =
+            option.textContent!.trim()
+        }
+      })
+    })
+    document.documentElement.classList.toggle(
+      'dark',
+      theme === 'dark' || (theme === 'system' && media.matches)
+    )
+  }
+  switches.forEach((menu) =>
+    menu.querySelectorAll<HTMLElement>('[data-theme]').forEach((option) =>
+      option.addEventListener('click', () => {
+        localStorage.setItem('theme', option.dataset.theme!)
+        menu.removeAttribute('open')
+        apply()
+      })
+    )
+  )
+  media.addEventListener('change', apply)
+  apply()
+</script>

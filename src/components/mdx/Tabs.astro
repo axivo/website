@@ -1,0 +1,85 @@
+---
+/**
+ * @fileoverview Tab group. Every panel shows until the script selects one.
+ */
+interface Props {
+  items: string[]
+}
+
+const { items } = Astro.props
+---
+
+<tab-group class="mt-4 block">
+  <div
+    class="flex gap-2 border-b border-gray-200 pb-px dark:border-neutral-800"
+    role="tablist"
+  >
+    {items.map((item) => (
+      <button
+        class="aria-selected:border-primary-500 aria-selected:text-primary-500 -mb-0.5 cursor-pointer border-b-2 border-transparent p-2 text-base/5 font-medium not-aria-selected:text-gray-600 dark:not-aria-selected:text-gray-200"
+        type="button"
+        role="tab"
+      >
+        {item}
+      </button>
+    ))}
+  </div>
+  <slot />
+</tab-group>
+
+<script>
+  let group = 0
+  class TabGroup extends HTMLElement {
+    /**
+     * Wires the tabs to their panels, so a screen reader knows which panel each
+     * tab shows.
+     */
+    connectedCallback() {
+      const buttons = [
+        ...this.querySelectorAll<HTMLElement>(':scope > div > [role="tab"]')
+      ]
+      const panels = [
+        ...this.querySelectorAll<HTMLElement>(':scope > [data-tab]')
+      ]
+      /**
+       * Shows one panel. Only the selected tab is a tab stop; arrows reach the
+       * others.
+       */
+      const select = (index: number) => {
+        buttons.forEach((button, i) => {
+          button.ariaSelected = String(i === index)
+          button.tabIndex = i === index ? 0 : -1
+        })
+        panels.forEach((panel, i) => (panel.hidden = i !== index))
+        this.dispatchEvent(new Event('tabchange', { bubbles: true }))
+      }
+      const name = `tabs-${group++}`
+      panels.forEach((panel, i) => {
+        panel.id = `${name}-panel-${i}`
+        panel.setAttribute('aria-labelledby', `${name}-tab-${i}`)
+        buttons[i]!.id = `${name}-tab-${i}`
+        buttons[i]!.setAttribute('aria-controls', panel.id)
+      })
+      const last = buttons.length - 1
+      buttons.forEach((button, i) => {
+        button.addEventListener('click', () => select(i))
+        button.addEventListener('keydown', (event) => {
+          const targets: Record<string, number> = {
+            ArrowLeft: i > 0 ? i - 1 : last,
+            ArrowRight: i < last ? i + 1 : 0,
+            End: last,
+            Home: 0
+          }
+          const next = targets[event.key]
+          if (next !== undefined) {
+            event.preventDefault()
+            select(next)
+            buttons[next]!.focus()
+          }
+        })
+      })
+      select(0)
+    }
+  }
+  customElements.define('tab-group', TabGroup)
+</script>

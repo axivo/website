@@ -1,0 +1,16 @@
+---
+/**
+ * @fileoverview Text beside a theme-aware image, inside a content page.
+ */
+const { image } = Astro.props
+---
+
+<div class="flex items-center gap-4 max-md:flex-col-reverse max-md:px-4 max-md:text-center md:gap-8 md:px-2.5">
+  <div class="flex-1 text-lg leading-normal md:text-[clamp(1.2rem,3vw,1.4rem)] [&_p]:!mt-0">
+    <slot />
+  </div>
+  <div class="w-48 shrink-0">
+    <img class="dark:hidden" src={image.light} alt="" />
+    <img class="hidden dark:block" src={image.dark} alt="" />
+  </div>
+</div>

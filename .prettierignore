@@ -1,0 +1,6 @@
+.astro/
+.cloudflare/
+certs/
+package-lock.json
+src/components/code-theme.js
+.r2/

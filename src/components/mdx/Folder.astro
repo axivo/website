@@ -1,0 +1,25 @@
+---
+/**
+ * @fileoverview One folder or file of a file tree.
+ */
+import Icon from '@/components/Icon.astro'
+
+const { name, defaultOpen } = Astro.props
+---
+
+<li>
+  <details class="group/folder" open={defaultOpen}>
+    <summary class="flex cursor-pointer list-none items-center gap-1 break-all">
+      <Icon name="folder" size={14} class="group-open/folder:hidden" />
+      <Icon
+        name="folder-open"
+        size={14}
+        class="hidden group-open/folder:block"
+      />
+      {name}
+    </summary>
+    <ul class="mt-1 pl-4">
+      <slot />
+    </ul>
+  </details>
+</li>

@@ -1,9 +1,0 @@
-@reference "tailwindcss";
-
-.title {
-  @apply text-4xl font-bold tracking-tight text-slate-900;
-}
-
-:global(.dark) .title {
-  @apply text-slate-100;
-}

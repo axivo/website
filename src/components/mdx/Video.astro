@@ -1,0 +1,81 @@
+---
+/**
+ * @fileoverview Video, audio, YouTube or Vimeo player, drawn by Video.js.
+ *
+ * `controls={false}` leaves out the skin, so the media shows bare. Vimeo takes
+ * an address, so a bare video number is turned into one.
+ */
+interface Props {
+  autoplay?: boolean
+  controls?: boolean
+  crossOrigin?: 'anonymous' | 'use-credentials'
+  loop?: boolean
+  muted?: boolean
+  playsInline?: boolean
+  preload?: 'auto' | 'metadata' | 'none'
+  provider?: 'vimeo' | 'youtube'
+  src: string
+  type?: 'audio' | 'video'
+}
+
+const {
+  src,
+  provider,
+  type = 'video',
+  autoplay = false,
+  controls = true,
+  crossOrigin,
+  loop = false,
+  muted = false,
+  playsInline = true,
+  preload = 'auto'
+} = Astro.props
+const media = { autoplay, crossorigin: crossOrigin, loop, muted, preload, src }
+const embed = { autoplay, loop, muted }
+const vimeo = /^\d+$/.test(src) ? `https://vimeo.com/${src}` : src
+const Player = type === 'audio' && !provider ? 'audio-player' : 'video-player'
+const Skin = controls
+  ? type === 'audio' && !provider
+    ? 'audio-neutral-skin'
+    : 'video-neutral-skin'
+  : Fragment
+---
+
+<div class="mt-8 [--media-accent-color:var(--color-primary-500)] [--media-accent-text-color:white] [--media-border-color:transparent] [--media-border-radius:0px] [--media-controls-before-start:visible]">
+  <Player>
+    <Skin class:list={[provider && 'aspect-video']}>
+      {provider === 'youtube' ? (
+        <youtube-video {...embed} src={src} playsinline={playsInline} />
+      ) : provider === 'vimeo' ? (
+        <vimeo-video {...embed} src={vimeo} playsinline={playsInline} />
+      ) : type === 'audio' ? (
+        <audio {...media} />
+      ) : (
+        <video {...media} playsinline={playsInline} />
+      )}
+    </Skin>
+  </Player>
+</div>
+
+<script>
+  /**
+   * Loads only the parts of the player the page uses.
+   */
+  const load = (tag: string, ...parts: (() => Promise<unknown>)[]) => {
+    if (document.querySelector(tag)) {
+      parts.forEach((part) => part())
+    }
+  }
+  load(
+    'video-player',
+    () => import('@videojs/html/video/player'),
+    () => import('@videojs/html/video/neutral-skin')
+  )
+  load(
+    'audio-player',
+    () => import('@videojs/html/audio/player'),
+    () => import('@videojs/html/audio/neutral-skin')
+  )
+  load('youtube-video', () => import('@videojs/html/media/youtube-video'))
+  load('vimeo-video', () => import('@videojs/html/media/vimeo-video'))
+</script>

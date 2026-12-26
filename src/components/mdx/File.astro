@@ -1,0 +1,13 @@
+---
+/**
+ * @fileoverview One file of a file tree.
+ */
+import Icon from '@/components/Icon.astro'
+
+const { name } = Astro.props
+---
+
+<li class="flex items-center gap-1 break-all">
+  <Icon name="file" size={14} />
+  {name}
+</li>

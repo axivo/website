@@ -1,0 +1,15 @@
+---
+/**
+ * @fileoverview Icon of `src/assets/icons/` by name.
+ */
+import type { SvgComponent } from 'astro/types'
+
+const icons = import.meta.glob<SvgComponent>('../assets/icons/**/*.svg', {
+  eager: true,
+  import: 'default'
+})
+const { name, size = 16, class: className } = Astro.props
+const Svg = icons[`../assets/icons/${name}.svg`]
+---
+
+<Svg class={className} width={size} height={size} />

@@ -5,11 +5,21 @@
       "options": {
         "singleQuote": false
       }
+    },
+    {
+      "files": "*.astro",
+      "options": {
+        "parser": "astro"
+      }
+    },
+    {
+      "files": [".github/renovate.json5", ".vscode/*.json"],
+      "options": {
+        "parser": "json-stringify"
+      }
     }
   ],
-  "plugins": [
-    "prettier-plugin-tailwindcss"
-  ],
+  "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
   "semi": false,
   "singleQuote": true,
   "trailingComma": "none"

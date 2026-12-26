@@ -1,0 +1,18 @@
+---
+/**
+ * @fileoverview Documentation pages of the K3s Cluster section.
+ */
+import { getCollection } from 'astro:content'
+import DocsPage from '@/components/DocsPage.astro'
+import { section } from '@/config/cluster.js'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cluster')
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\/index$/, '') },
+    props: { entry }
+  }))
+}
+---
+
+<DocsPage collection="cluster" entry={Astro.props.entry} section={section} />

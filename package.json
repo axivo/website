@@ -1,59 +1,65 @@
 {
   "name": "website",
   "version": "1.0.0",
-  "description": "Content and static-site generator",
   "private": true,
   "type": "module",
-  "scripts": {
-    "build": "next build",
-    "deploy": "node --env-file=.env.production --no-warnings scripts/deploy.js",
-    "dev": "NODE_OPTIONS='--no-webstorage' next dev",
-    "prebuild": "node --env-file=.env.production --no-warnings scripts/prebuild.js",
-    "preview": "node --env-file=.env.production --no-warnings scripts/preview.js"
+  "engines": {
+    "node": ">=24.0.0"
   },
-  "allowScripts": {
-    "core-js": true,
-    "esbuild": true,
-    "fsevents": true,
-    "sharp": true,
-    "workerd": true
+  "scripts": {
+    "build": "npm test && npm run check && cf build",
+    "check": "prettier --check src scripts test && astro check",
+    "deploy": "npm run manifests -- --write && npx cf deploy --prebuilt && npm run purge",
+    "dev": "astro dev",
+    "format": "prettier --write .",
+    "manifests": "node scripts/manifests.js",
+    "parity": "node scripts/parity.js",
+    "preview": "node scripts/preview.js",
+    "purge": "node scripts/purge.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@axivo/website": "file:./packages/website",
-    "@docsearch/react": "^4.6.0",
-    "@next/third-parties": "^16.5.3",
-    "@opennextjs/cloudflare": "^1.21.2",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@cf-wasm/og": "^0.8.0",
+    "@docsearch/css": "^5.3.0",
+    "@docsearch/js": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.0",
+    "@videojs/html": "^10.10.0",
+    "@videojs/vimeo-video": "^10.10.0",
+    "@videojs/youtube-video": "^10.10.0",
+    "astro": "^7.5.0",
     "github-slugger": "^2.0.0",
-    "next": "^16.5.3",
-    "nextra": "^4.6.1",
-    "nextra-theme-docs": "^4.6.1",
-    "plyr": "^3.8.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-icons": "^5.7.0",
+    "hast-util-to-html": "^9.0.0",
+    "mermaid": "^13.0.0",
+    "remark-gfm": "^4.0.0",
     "remark-mdx": "^3.1.0",
     "remark-parse": "^11.0.0",
-    "safe-mdx": "^1.11.0",
+    "remark-rehype": "^11.1.0",
+    "remark-smartypants": "^3.1.0",
+    "shiki": "^4.8.0",
+    "tailwindcss": "^4.3.0",
     "unified": "^11.0.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.0",
     "@aws-sdk/client-s3": "^3.1197.0",
-    "@tailwindcss/postcss": "^4.2.0",
+    "@cloudflare/vite-plugin": "^2.2.0",
+    "@mdx-js/mdx": "^3.1.0",
     "acme-client": "^5.4.0",
-    "cloudflare": "^6.5.0",
-    "dotenv": "^17.4.0",
-    "fast-glob": "^3.3.0",
-    "hast-util-to-html": "^9.0.0",
+    "cf": "^1.4.0",
+    "cloudflare": "^7.5.0",
+    "dotenv": "^18.0.0",
+    "miniflare": "^5.20261217.0",
+    "prettier": "^3.10.0",
+    "prettier-plugin-astro": "^1.1.0",
     "prettier-plugin-tailwindcss": "^0.8.0",
-    "rehype-pretty-code": "^0.14.0",
-    "remark-gfm": "^4.0.0",
-    "remark-rehype": "^11.1.0",
-    "shiki": "^4.8.2",
-    "tailwindcss": "^4.3.0",
-    "unist-util-visit": "^5.2.0",
-    "wrangler": "^4.177.0"
+    "typescript": "^6.0.0",
+    "vite": "^8.4.0"
   },
   "overrides": {
-    "zod": "4.3.6"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }

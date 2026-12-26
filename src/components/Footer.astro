@@ -1,0 +1,36 @@
+---
+/**
+ * @fileoverview Site footer with the theme switch, copyright and trademark
+ * notice.
+ */
+import ThemeSwitch from '@/components/ThemeSwitch.astro'
+
+const { bare, brand, sidebar } = Astro.props
+const year = new Date().getFullYear()
+---
+
+<div class="bg-gray-100 pb-[env(safe-area-inset-bottom)] dark:bg-neutral-900 print:bg-transparent">
+  {!sidebar && !bare && (
+    <div class="mx-auto flex max-w-(--content-width) px-4 py-2">
+      <ThemeSwitch />
+    </div>
+  )}
+  <hr class="border-gray-200 dark:border-neutral-800" />
+  <footer class="mx-auto flex max-w-(--content-width) justify-center px-6 py-12 text-gray-600 md:justify-start dark:text-gray-400">
+    <div>
+      <p class="text-sm font-bold">
+        Copyright © <span id="year">{year}</span> {brand}
+      </p>
+      <p class="mt-1 text-xs">
+        All product names, logos, and brands are property of their respective
+        owners, used for identification purposes only.
+      </p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.querySelector('#year')!.textContent = String(
+    new Date().getFullYear()
+  )
+</script>

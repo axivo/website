@@ -1,0 +1,10 @@
+---
+/**
+ * @fileoverview Content shown only when open.
+ */
+const { isOpen = false } = Astro.props
+---
+
+<div hidden={!isOpen}>
+  <slot />
+</div>

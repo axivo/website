@@ -1,0 +1,17 @@
+---
+/**
+ * @fileoverview One linked card of a grid.
+ */
+import { outside } from '@/plugins/media.js'
+
+const { href, title } = Astro.props
+---
+
+<a
+  class="block rounded-lg border border-black/10 p-4 text-sm font-semibold hover:border-black/30 dark:border-white/15 dark:hover:border-white/30"
+  href={href}
+  {...outside(href)}
+>
+  {title}
+  <slot />
+</a>
