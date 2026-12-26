@@ -1,31 +1,88 @@
 ---
 /**
  * @fileoverview Algolia DocSearch, scoped to the current section.
+ *
+ * The library is large, so it loads the first time somebody reaches for search.
+ * A plain button and the keyboard shortcuts stand in until then.
  */
 const { section } = Astro.props
 ---
 
-<div class="search max-md:hidden" data-section={section}></div>
+<div class="search max-md:hidden" data-section={section}>
+  <button class="DocSearch DocSearch-Button" type="button" aria-label="Search">
+    <span class="DocSearch-Button-Container">
+      <span class="DocSearch-Button-Placeholder">Search…</span>
+    </span>
+    <span class="DocSearch-Button-Keys">
+      <kbd class="DocSearch-Button-Key">⌘</kbd>
+      <kbd class="DocSearch-Button-Key">K</kbd>
+    </span>
+  </button>
+</div>
 
 <script>
-  import docsearch from '@docsearch/js'
+  import type { DocSearchInstance } from '@docsearch/js'
   import { algolia } from '@/config/site.js'
 
   const container = document.querySelector<HTMLElement>('.search')
   if (container) {
     const { section } = container.dataset
-    docsearch({
-      ...algolia,
-      container,
-      indices: algolia.indices.map((index) => ({
-        ...index,
-        searchParameters: {
-          ...index.searchParameters,
-          ...(section && { facetFilters: [`section:${section}`] })
+    const button = container.querySelector('button')!
+    let instance: DocSearchInstance | undefined
+    let library: Promise<typeof import('@docsearch/js')> | undefined
+    let wanted = false
+    const fetchLibrary = () => (library ??= import('@docsearch/js'))
+    const open = async () => {
+      if (wanted) {
+        return
+      }
+      wanted = true
+      try {
+        const { default: docsearch } = await fetchLibrary()
+        instance = docsearch({
+          ...algolia,
+          container,
+          indices: algolia.indices.map((index) => ({
+            ...index,
+            searchParameters: {
+              ...index.searchParameters,
+              ...(section && { facetFilters: [`section:${section}`] })
+            }
+          })),
+          onReady: () => queueMicrotask(() => instance?.open()),
+          placeholder: 'Search...',
+          translations: { button: { buttonText: 'Search…' } }
+        })
+      } catch {
+        // A failed download leaves the button and keys ready for another try.
+        library = undefined
+        wanted = false
+      }
+    }
+    const shortcut = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement
+      const typing =
+        target.isContentEditable ||
+        /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)
+      const combo =
+        event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)
+      const slash = event.key === '/' && !typing
+      // Once loaded the library answers ⌘K itself, but not the slash.
+      if (instance) {
+        if (slash && !instance.isOpen) {
+          event.preventDefault()
+          instance.open()
         }
-      })),
-      placeholder: 'Search...',
-      translations: { button: { buttonText: 'Search…' } }
-    })
+      } else if (combo || slash) {
+        event.preventDefault()
+        open()
+      }
+    }
+    addEventListener('keydown', shortcut)
+    button.addEventListener('click', open)
+    button.addEventListener('focus', () => fetchLibrary().catch(() => {}))
+    button.addEventListener('pointerenter', () =>
+      fetchLibrary().catch(() => {})
+    )
   }
 </script>
