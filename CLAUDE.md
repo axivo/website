@@ -377,6 +377,14 @@ Declared in `cloudflare.config.ts`:
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
 - Use `npm update` to stay on the latest releases
 
+### Write for Someone Reading It First
+
+- Astro and Tailwind defaults first
+- Add code only for what a visitor sees or uses
+- A comment says why, never that another site did it that way
+- One place per rule
+- A visible change is proven by `npm run parity` or a measurement, not by eye
+
 ### CSS Conventions
 
 - Utility-first for color and styling — use Tailwind utilities, inside `@apply` in the stylesheets, for any color in Tailwind's default palette
