@@ -14,6 +14,7 @@ import Folder from './Folder.astro'
 import Glyph from './Glyph.astro'
 import H2 from './H2.astro'
 import H3 from './H3.astro'
+import H4 from './H4.astro'
 import Hero from './Hero.astro'
 import Image from './Image.astro'
 import LinkCard from './LinkCard.astro'
@@ -37,6 +38,7 @@ const components = {
   FileTree: Object.assign(FileTree, { File, Folder }),
   h2: H2,
   h3: H3,
+  h4: H4,
   Icon: Glyph,
   Image,
   Steps,

@@ -3,7 +3,6 @@
  * @fileoverview Entries related to the one above, as two cards.
  */
 import Description from '@/components/Description.astro'
-import Heading from '@/components/Heading.astro'
 import Icon from '@/components/Icon.astro'
 import FeatureCard from '@/components/mdx/FeatureCard.astro'
 import { formatDate } from '@/lib/posts.js'
@@ -13,10 +12,10 @@ const { posts, title } = Astro.props
 ---
 
 <div class="mt-12 border-t border-gray-200 pt-8 dark:border-neutral-800">
-  <Heading id={slug(title)} class="!mt-2 flex items-center !border-none !pb-0">
+  <h2 id={slug(title)} class="!mt-2 flex items-center !border-none !pb-0">
     <Icon name="go/GoTelescope" size={36} class="mr-2 inline" />
     {title}
-  </Heading>
+  </h2>
   <div class="my-8 grid gap-8 md:grid-cols-2">
     {posts.map((post) => (
       <FeatureCard title={post.data.title} href={post.href}>

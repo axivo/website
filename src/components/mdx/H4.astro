@@ -1,0 +1,10 @@
+---
+/**
+ * @fileoverview Level four content heading with a permalink.
+ */
+import Heading from '@/components/Heading.astro'
+---
+
+<Heading as="h4" id={Astro.props.id}>
+  <slot />
+</Heading>

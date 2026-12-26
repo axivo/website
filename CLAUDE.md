@@ -95,6 +95,7 @@ Check these still hold before changing how entries are rendered, cached or publi
     │       ├── Glyph.astro                 Icon inside a content heading
     │       ├── H2.astro                    Level two content heading with a permalink
     │       ├── H3.astro                    Level three content heading with a permalink
+    │       ├── H4.astro                    Level four content heading with a permalink
     │       ├── Hero.astro                  Text beside a theme-aware image, inside a content page
     │       ├── Image.astro                 Theme-aware image with an optional card frame
     │       ├── LinkCard.astro              One linked card of a grid
@@ -303,7 +304,7 @@ The dynamic path relies on four pieces:
 `src/components/mdx/` — components authored from inside MDX. `index.js` is the **convergence point for both render paths**, so overriding once applies everywhere:
 
 - Content — `Bleed`, `Button`, `Callout`, `CardGrid`, `FeatureCard`, `Cards` (`Cards.Card`), `Collapse`, `FileTree` (`File`, `Folder`), `Hero`, `Icon`, `Image`, `Steps`, `Tabs` (`Tabs.Tab`), `Var`, `Video`
-- Overrides — `h2` and `h3` add permalinks
+- Overrides — `h2`, `h3` and `h4` add permalinks
 
 Icons are SVG files in `src/assets/icons/`, named as `Icon` asks for them.
 
