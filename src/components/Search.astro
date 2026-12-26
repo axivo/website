@@ -13,10 +13,7 @@ const { section } = Astro.props
     <span class="DocSearch-Button-Container">
       <span class="DocSearch-Button-Placeholder">Search…</span>
     </span>
-    <span class="DocSearch-Button-Keys">
-      <kbd class="DocSearch-Button-Key">⌘</kbd>
-      <kbd class="DocSearch-Button-Key">K</kbd>
-    </span>
+    <span class="DocSearch-Button-Keys"></span>
   </button>
 </div>
 
@@ -46,6 +43,9 @@ const { section } = Astro.props
         instance = docsearch({
           ...algolia,
           container,
+          // The library only ever draws ⌘K or Ctrl K. Left off, it draws
+          // nothing, and the stylesheet shows the slash, right everywhere.
+          keyboardShortcuts: { 'Ctrl/Cmd+K': false },
           indices: algolia.indices.map((index) => ({
             ...index,
             searchParameters: {
@@ -117,9 +117,10 @@ const { section } = Astro.props
         typed += event.key
         return
       }
-      // Once loaded the library answers ⌘K itself, but not the slash.
+      // Once loaded the library answers the slash itself, but not ⌘K, which
+      // it was told to leave alone.
       if (instance) {
-        if (slash && !instance.isOpen) {
+        if (combo && !instance.isOpen) {
           event.preventDefault()
           instance.open()
         }

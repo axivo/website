@@ -55,6 +55,20 @@
   --docsearch-icon-color: var(--color-gray-400);
 }
 
+.search .DocSearch-Button-Keys::after {
+  background: var(--docsearch-background-color);
+  border-radius: 0.25rem;
+  color: var(--docsearch-muted-color);
+  content: "/";
+  font-size: 0.75rem;
+  line-height: 1rem;
+  padding: 0.125rem 0.5rem;
+}
+
+.search .DocSearch-Search-Icon {
+  display: none;
+}
+
 .search .DocSearch-Button {
   background: color-mix(in oklab, currentcolor 6%, transparent);
   border-radius: 0.5rem;
