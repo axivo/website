@@ -5,12 +5,20 @@
 import Icon from '@/components/Icon.astro'
 ---
 
-<label class="flex items-center gap-1 text-gray-600 dark:text-gray-400">
-  <Icon name="go/GoSun" size={12} class="dark:hidden" />
-  <Icon name="go/GoMoon" size={12} class="hidden dark:block" />
+<label class="relative inline-flex items-center text-gray-600 dark:text-gray-400">
+  <Icon
+    name="sun"
+    size={12}
+    class="pointer-events-none absolute left-2 dark:hidden"
+  />
+  <Icon
+    name="moon"
+    size={12}
+    class="pointer-events-none absolute left-2 hidden dark:block"
+  />
   <select
     aria-label="Change theme"
-    class="theme-switch cursor-pointer rounded-md bg-transparent px-2 py-1 text-xs font-medium"
+    class="theme-switch h-7 cursor-pointer appearance-none rounded-md bg-transparent pr-2 pl-7 text-xs font-medium"
   >
     <option value="light">Light</option>
     <option value="dark">Dark</option>

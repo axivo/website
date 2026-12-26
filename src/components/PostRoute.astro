@@ -93,7 +93,7 @@ const schema =
 ---
 
 <Docs
-  source={entry?.source ?? ''}
+  source={kind === 'tags' ? null : (entry?.source ?? '')}
   trail={trail}
   title={`${title} – ${section.title}`}
   separator="|"
@@ -133,7 +133,7 @@ const schema =
   {kind === 'tags' && (
     <Fragment>
       <h1>{title}</h1>
-      <div class="mt-4 flex flex-wrap items-center gap-2 md:grid md:grid-cols-3 md:gap-y-4">
+      <div class="mt-4 grid grid-cols-2 items-center gap-x-2 gap-y-4 md:grid-cols-3">
         {getTags(posts).map(([name, count]) => (
           <a
             class="inline-flex max-w-full min-w-0 items-center gap-2 justify-self-start wrap-anywhere rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm !text-gray-600 !no-underline dark:border-white/15 dark:bg-white/10 dark:!text-gray-400"

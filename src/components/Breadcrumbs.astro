@@ -41,7 +41,10 @@ const item =
         </li>
       ))}
     </ol>
-    <details class="relative shrink-0" data-menu>
+    <details
+      class:list={['relative shrink-0', source === null && 'invisible']}
+      data-menu
+    >
       <summary class="cursor-pointer list-none">
         Explore
         <ChevronDown class="ml-1.5 inline size-3 transition-transform in-open:rotate-180" />
