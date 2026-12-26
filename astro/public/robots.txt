@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://axivo.com/sitemap.xml

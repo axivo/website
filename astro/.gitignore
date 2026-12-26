@@ -5,3 +5,6 @@
 certs/
 dist/
 .r2/
+
+# The repository root ignores every .txt file
+!public/robots.txt
