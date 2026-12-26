@@ -81,7 +81,7 @@ const entry =
           <details class="relative" data-menu>
             <summary class:list={[link, 'cursor-pointer list-none']}>
               {item.title}
-              <ChevronDown class="inline size-3 transition-transform in-open:rotate-180" />
+              <ChevronDown class="ml-1.5 inline size-3 transition-transform in-open:rotate-180" />
             </summary>
             <div class={panel}>
               {item.items.map((child) => (
@@ -113,9 +113,9 @@ const entry =
       <Icon name="github" size={24} />
     </a>
     <details class="group md:hidden" data-menu data-drawer>
-      <summary class="cursor-pointer list-none text-xl" aria-label="Menu">
-        <span class="group-open:hidden">☰</span>
-        <span class="hidden group-open:inline">✕</span>
+      <summary class="cursor-pointer list-none" aria-label="Menu">
+        <Icon name="menu" size={24} class="group-open:hidden" />
+        <Icon name="close" size={24} class="hidden group-open:block" />
       </summary>
       <div class="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-(--page-bg)">
         <div class="min-h-0 grow overflow-y-auto p-4">

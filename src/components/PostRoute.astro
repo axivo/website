@@ -31,6 +31,9 @@ let description = front.frontmatter.description
 let listed = posts
 let headings = []
 let trail = [root]
+if (kind === 'front') {
+  trail = [root, { title: 'Home' }]
+}
 if (kind === 'date') {
   title = formatDate(date)
   description = collection.describe(title)

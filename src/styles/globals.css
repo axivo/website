@@ -180,11 +180,11 @@ body {
     color: var(--shiki-light);
   }
   table {
-    @apply mt-5 block overflow-x-auto;
+    @apply mt-5 block overflow-x-auto text-sm;
   }
   td,
   th {
-    @apply border border-gray-300 px-4 py-2 dark:border-neutral-700;
+    @apply border-b border-gray-200 py-2 pr-4 pl-0 dark:border-gray-700;
   }
 }
 
