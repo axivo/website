@@ -316,7 +316,8 @@ body {
 }
 
 .steps {
-  @apply mb-12 ml-4 border-l border-gray-200 pl-6 dark:border-neutral-800;
+  /* One pixel left of `ml-4`, which puts the line through the circles' middle. */
+  @apply mb-12 ml-[15px] border-l border-gray-200 pl-[25px] dark:border-neutral-800;
   counter-reset: step;
   h3 {
     @apply relative;
