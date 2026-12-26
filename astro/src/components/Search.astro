@@ -30,13 +30,15 @@ const { section } = Astro.props
     const button = container.querySelector('button')!
     let instance: DocSearchInstance | undefined
     let library: Promise<typeof import('@docsearch/js')> | undefined
+    let started = false
     let wanted = false
     const fetchLibrary = () => (library ??= import('@docsearch/js'))
-    const open = async () => {
-      if (wanted) {
+    const load = async (show: boolean) => {
+      wanted ||= show
+      if (started) {
         return
       }
-      wanted = true
+      started = true
       try {
         const { default: docsearch } = await fetchLibrary()
         instance = docsearch({
@@ -49,16 +51,17 @@ const { section } = Astro.props
               ...(section && { facetFilters: [`section:${section}`] })
             }
           })),
-          onReady: () => queueMicrotask(() => instance?.open()),
+          onReady: () => queueMicrotask(() => wanted && instance?.open()),
           placeholder: 'Search...',
           translations: { button: { buttonText: 'Search…' } }
         })
       } catch {
         // A failed download leaves the button and keys ready for another try.
         library = undefined
-        wanted = false
+        started = false
       }
     }
+    const open = () => load(true)
     const shortcut = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement
       const typing =
@@ -80,6 +83,9 @@ const { section } = Astro.props
     }
     addEventListener('keydown', shortcut)
     button.addEventListener('click', open)
+    // The phone menu asks early, so the tap on search opens it at once and the
+    // keyboard comes up.
+    container.addEventListener('prepare', () => load(false))
     button.addEventListener('focus', () => fetchLibrary().catch(() => {}))
     button.addEventListener('pointerenter', () =>
       fetchLibrary().catch(() => {})

@@ -180,6 +180,9 @@ const entry =
 </header>
 
 <script>
+  document.querySelector('[data-drawer]')?.addEventListener('toggle', () => {
+    document.querySelector('.search')?.dispatchEvent(new Event('prepare'))
+  })
   document.querySelector('[data-search]')?.addEventListener('click', () => {
     document.querySelector('[data-drawer]')?.removeAttribute('open')
     document.querySelector<HTMLElement>('.DocSearch-Button')?.click()
