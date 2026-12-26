@@ -8,7 +8,6 @@ import {
   rmSync,
   writeFileSync
 } from 'node:fs'
-import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
@@ -30,27 +29,17 @@ function redact(text, secrets) {
 }
 
 /**
- * Finds the repository's log folder from this file, wherever the site sits.
- *
- * @returns {string} Log folder
- */
-function getFolder() {
-  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], {
-    cwd: import.meta.dirname,
-    encoding: 'utf8'
-  })
-  return join(root.trim(), 'logs')
-}
-
-/**
- * Starts a new log in the repository's log folder, removing those of earlier
+ * Starts a new log in the project's log folder, removing those of earlier
  * runs of this site. The terminal keeps showing everything.
  *
  * @param {object} [variables] - Variables the preview loaded
  * @param {string} [folder] - Log folder
  * @returns {string} Log file path
  */
-function startLog(variables = {}, folder = getFolder()) {
+function startLog(
+  variables = {},
+  folder = join(import.meta.dirname, '..', 'logs')
+) {
   const secrets = Object.entries(variables)
     .filter(([name, value]) => value && !settings.includes(name))
     .map(([, value]) => value)

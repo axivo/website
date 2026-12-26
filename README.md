@@ -4,18 +4,26 @@ Website powered by [Astro](https://astro.build), deployed to Cloudflare Workers.
 
 ## Local Development
 
-For local development and testing, use the following commands:
+Install [Node.js](https://nodejs.org) 24, the version in `.node-version` (22.23.4 or later also works), then use the following commands:
 
 ```shell
 # Install the dependencies
 npm install
+
+# Develop with live reload
+npm run dev
 
 # Build and preview on the Cloudflare Workers runtime
 npm run preview
 
 # Run the tests
 npm test
+
+# Compare the preview with the live site
+npm run parity -- https://axivo.com https://preview.axivo.com:8788
 ```
+
+With `ZONE_DNS_TOKEN` and `ZONE_ID` set, the preview issues a certificate and serves `https://preview.axivo.com:8788`. Without them, it serves plain HTTP on the computer's network address.
 
 ### Credentials
 
@@ -34,6 +42,15 @@ ZONE_ID=<your-zone-id>
 > [!NOTE]
 >
 > Cloudflare builds need only the `R2_*`, `ZONE_CACHE_TOKEN` and `ZONE_ID` variables, set in the build settings, the keys and token as secrets. Without `CONTENT_SOURCE=remote`, the preview reads what its local bucket already holds, and a fresh clone has no entries.
+
+## Deployment
+
+A merge to `main` starts a Cloudflare build, which tests and builds the site, writes the entry manifests, deploys the Worker and purges the zone cache. New blog and reflection entries show up on the next deploy.
+
+### Rollback
+
+1. In the Cloudflare dashboard, open the `website` Worker, then `Deployments`, and roll back to the previous version
+2. Purge the cache of `axivo.com` from the zone's `Caching` settings, as pages are cached for a year
 
 ## Dependency Management
 
