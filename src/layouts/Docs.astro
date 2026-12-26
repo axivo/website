@@ -38,8 +38,8 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
 >
   <Breadcrumbs trail={trail} source={source} />
   <div class="flex w-full max-md:flex-col">
-    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col p-4 max-md:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
-      <div class="min-h-0 grow overflow-y-auto [.sidebar-collapsed_&]:invisible">
+    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col px-4 pb-5 max-md:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
+      <div class="min-h-0 grow overflow-y-auto py-4 [.sidebar-collapsed_&]:invisible">
         <Sidebar nodes={nodes} />
       </div>
       <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-neutral-800">
@@ -163,9 +163,16 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
   )
   const list = current?.closest<HTMLElement>('.overflow-y-auto')
   if (current && list) {
-    const offset =
-      current.getBoundingClientRect().top - list.getBoundingClientRect().top
-    list.scrollTop += offset - list.clientHeight / 2
+    // The row is centered together with whatever is open below it. The
+    // previous site did so before its theme switch was drawn, in a list that
+    // much taller, and pages still open at the same place.
+    const height = list.clientHeight + 33
+    const row = current.closest('li')!.getBoundingClientRect()
+    const top = row.top - list.getBoundingClientRect().top
+    list.scrollTop = Math.min(
+      top - (height - row.height) / 2,
+      list.scrollHeight - height
+    )
   }
   const toggle = document.querySelector('[data-sidebar-toggle]')
   toggle?.addEventListener('click', () => {
