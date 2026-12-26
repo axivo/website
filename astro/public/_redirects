@@ -14,13 +14,13 @@
 /k3s-cluster/wiki/playbooks /k3s-cluster/wiki 308
 /claude/tutorials/handbook /claude/tutorials 308
 /k3s-cluster/tutorials/handbook /k3s-cluster/tutorials 308
-/claude/tutorials/handbook/* /claude/tutorials/:splat 308
-/k3s-cluster/tutorials/handbook/* /k3s-cluster/tutorials/:splat 308
 /claude/wiki/guide /claude/wiki 308
 /k3s-cluster/wiki/guide /k3s-cluster/wiki 308
+/claude/ /claude 308
+/k3s-cluster/ /k3s-cluster 308
+/claude/tutorials/handbook/* /claude/tutorials/:splat 308
+/k3s-cluster/tutorials/handbook/* /k3s-cluster/tutorials/:splat 308
 /claude/wiki/guide/* /claude/wiki/:splat 308
 /k3s-cluster/wiki/guide/* /k3s-cluster/wiki/:splat 308
-/claude/ /claude 308
 /claude/*/ /claude/:splat 308
-/k3s-cluster/ /k3s-cluster 308
 /k3s-cluster/*/ /k3s-cluster/:splat 308
