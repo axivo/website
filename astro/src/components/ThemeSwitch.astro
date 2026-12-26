@@ -2,16 +2,21 @@
 /**
  * @fileoverview Light, dark or system theme selector.
  */
+import Icon from '@/components/Icon.astro'
 ---
 
-<select
-  aria-label="Change theme"
-  class="theme-switch cursor-pointer rounded-md bg-transparent px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400"
->
-  <option value="light">Light</option>
-  <option value="dark">Dark</option>
-  <option value="system">System</option>
-</select>
+<label class="flex items-center gap-1 text-gray-600 dark:text-gray-400">
+  <Icon name="go/GoSun" class="dark:hidden" />
+  <Icon name="go/GoMoon" class="hidden dark:block" />
+  <select
+    aria-label="Change theme"
+    class="theme-switch cursor-pointer rounded-md bg-transparent px-2 py-1 text-xs font-medium"
+  >
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+    <option value="system">System</option>
+  </select>
+</label>
 
 <script>
   const switches = document.querySelectorAll<HTMLSelectElement>('.theme-switch')

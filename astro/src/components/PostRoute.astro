@@ -13,6 +13,7 @@ import { pageSize, profiles } from '@/config/posts.js'
 import Docs from '@/layouts/Docs.astro'
 import {
   formatDate,
+  getCrumbs,
   getNodes,
   getPosts,
   getRelated,
@@ -35,19 +36,14 @@ if (kind === 'date') {
   title = formatDate(date)
   description = collection.describe(title)
   listed = posts.filter((item) => `${item.id}/`.startsWith(`${date}/`))
-  trail = [
-    root,
-    ...date.split('/').map((_, index, parts) => ({
-      href: `${collection.path}/${parts.slice(0, index + 1).join('/')}`,
-      title: formatDate(parts.slice(0, index + 1).join('/'))
-    }))
-  ]
+  trail = [root, ...getCrumbs(date, collection.path)]
 } else if (kind === 'entry') {
   entry = await render(post)
   title = post.data.title
   description = post.data.description ?? `${title} — ${section.title}`
   headings = entry.headings
-  trail = [root, { title }]
+  const day = post.id.split('/').slice(0, 3).join('/')
+  trail = [root, ...getCrumbs(day, collection.path), { title }]
 } else if (kind === 'tag') {
   title = tag
   description = collection.describe(tag)

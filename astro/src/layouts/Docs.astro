@@ -4,6 +4,7 @@
  */
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import Diagrams from '@/components/Diagrams.astro'
+import Icon from '@/components/Icon.astro'
 import Sidebar from '@/components/Sidebar.astro'
 import ThemeSwitch from '@/components/ThemeSwitch.astro'
 import Base from '@/layouts/Base.astro'
@@ -36,12 +37,30 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
       <summary class="cursor-pointer text-sm font-medium">Pages</summary>
       <Sidebar nodes={nodes} />
     </details>
-    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col p-4 max-md:hidden">
-      <div class="min-h-0 grow overflow-y-auto">
+    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col p-4 max-md:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
+      <div class="min-h-0 grow overflow-y-auto [.sidebar-collapsed_&]:invisible">
         <Sidebar nodes={nodes} />
       </div>
-      <div class="border-t border-gray-200 pt-3 dark:border-neutral-800">
-        <ThemeSwitch />
+      <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-neutral-800">
+        <div class="[.sidebar-collapsed_&]:hidden">
+          <ThemeSwitch />
+        </div>
+        <button
+          class="cursor-pointer rounded-md p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800"
+          type="button"
+          aria-label="Toggle sidebar"
+          aria-expanded="true"
+          data-sidebar-toggle
+        >
+          <Icon
+            name="go/GoSidebarExpand"
+            class="[.sidebar-collapsed_&]:hidden"
+          />
+          <Icon
+            name="go/GoSidebarCollapse"
+            class="hidden [.sidebar-collapsed_&]:block"
+          />
+        </button>
       </div>
     </aside>
     <article class="markdown min-w-0 grow px-6 py-6 md:px-12">
@@ -73,3 +92,12 @@ const toc = headings.filter((item) => item.depth === 2 || item.depth === 3)
     </nav>
   </div>
 </Base>
+
+<script>
+  const toggle = document.querySelector('[data-sidebar-toggle]')
+  toggle?.addEventListener('click', () => {
+    const closed =
+      document.documentElement.classList.toggle('sidebar-collapsed')
+    toggle.setAttribute('aria-expanded', String(!closed))
+  })
+</script>

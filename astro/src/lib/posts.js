@@ -47,6 +47,20 @@ function formatDate(date) {
 }
 
 /**
+ * Links the year, month and day of a date, as the path bar shows them.
+ *
+ * @param {string} date - YYYY, YYYY/MM or YYYY/MM/DD
+ * @param {string} base - URL of the collection
+ * @returns {object[]} Crumbs with title and href
+ */
+function getCrumbs(date, base) {
+  return date.split('/').map((part, index, parts) => ({
+    href: `${base}/${parts.slice(0, index + 1).join('/')}`,
+    title: [part, months[Number(part) - 1], String(Number(part))][index]
+  }))
+}
+
+/**
  * Counts the entries of each tag, in alphabetical order.
  *
  * @param {object[]} posts - Entries
@@ -135,7 +149,7 @@ function getNodes(posts, collection) {
     }
     level.push({ href: post.href, title: post.data.title })
   }
-  return root.reverse()
+  return [{ href: collection.path, title: 'Home' }, ...root.reverse()]
 }
 
 /**
@@ -168,4 +182,13 @@ async function getPaths(collection) {
   return paths
 }
 
-export { formatDate, getNodes, getPaths, getPosts, getRelated, getTags, months }
+export {
+  formatDate,
+  getCrumbs,
+  getNodes,
+  getPaths,
+  getPosts,
+  getRelated,
+  getTags,
+  months
+}
