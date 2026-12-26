@@ -5,6 +5,7 @@
 import PostRoute from '@/components/PostRoute.astro'
 import { collections } from '@/config/posts.js'
 import * as front from '@/content/pages/reflections.mdx'
+import source from '@/content/pages/reflections.mdx?raw'
 
 import { loadPage } from '@/lib/entries.js'
 
@@ -19,4 +20,9 @@ if (page.kind === 'moved') {
 }
 ---
 
-<PostRoute collection={collections.reflections} front={front} page={page} />
+<PostRoute
+  collection={collections.reflections}
+  front={front}
+  source={source}
+  page={page}
+/>

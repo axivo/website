@@ -97,9 +97,12 @@ const { trail, source } = Astro.props
     // Entries keep their title apart from the text, so it goes back on top.
     const text = template?.content.textContent ?? ''
     const title = document.querySelector('h1')?.textContent?.trim()
-    navigator.clipboard.writeText(
-      title && !/^# /m.test(text) ? `# ${title}\n\n${text}` : text
-    )
+    // Date indexes have no file of their own, and copy nothing, as before.
+    if (text) {
+      navigator.clipboard.writeText(
+        title && !/^(# |---\n)|\n# /.test(text) ? `# ${title}\n\n${text}` : text
+      )
+    }
     menu?.removeAttribute('open')
   })
   document.querySelector('[data-claude]')?.addEventListener('click', () => {

@@ -21,7 +21,7 @@ import {
 } from '@/lib/posts.js'
 import { entrySchema } from '@/lib/schema.js'
 
-const { collection, front, page } = Astro.props
+const { collection, front, page, source } = Astro.props
 const { section } = collection
 const { kind, date, entry, post, posts, tag } = page
 const root = { href: collection.path, title: front.frontmatter.seoTitle }
@@ -98,7 +98,9 @@ const schema =
 ---
 
 <Docs
-  source={kind === 'tags' ? null : (entry?.source ?? '')}
+  source={
+    kind === 'tags' ? null : kind === 'front' ? source : (entry?.source ?? '')
+  }
   trail={trail}
   title={`${title} – ${section.title}`}
   separator="|"

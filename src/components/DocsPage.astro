@@ -9,6 +9,12 @@ import { buildTree, findTrail } from '@/lib/tree.js'
 
 const { collection, entry, section } = Astro.props
 const { Content, headings } = await render(entry)
+// The file as written, frontmatter included, is what Copy Page hands over.
+const files = import.meta.glob('/src/content/**/*.mdx', {
+  import: 'default',
+  query: '?raw'
+})
+const source = await files[`/${entry.filePath}`]()
 const tab = entry.id.split('/')[0]
 const entries = await getCollection(collection)
 const nodes = buildTree(
@@ -22,7 +28,7 @@ const trail = [home, ...(findTrail(nodes, url) ?? [])]
 ---
 
 <Docs
-  source={entry.body}
+  source={source}
   trail={trail}
   updated={import.meta.env.TIMESTAMPS?.[entry.filePath]}
   title={`${entry.data.seoTitle ?? entry.data.title} – ${section.title}`}
