@@ -171,7 +171,7 @@ pre {
 }
 
 .markdown {
-  @apply wrap-break-word text-slate-700 dark:text-slate-300;
+  @apply wrap-break-word text-slate-700 dark:text-slate-200;
   h1,
   h2,
   h3 {

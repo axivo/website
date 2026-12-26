@@ -93,7 +93,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       {toc.map((item) => (
         <a
           class:list={[
-            'block py-1 subpixel-antialiased text-gray-500 hover:text-current aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
+            'block py-1 subpixel-antialiased text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
             ['font-semibold', 'pl-3', 'pl-6'][item.depth - 2]
           ]}
           href={`#${item.slug}`}
@@ -103,14 +103,14 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
         </a>
       ))}
       <a
-        class="mt-4 block border-t border-gray-200 pt-4 text-xs text-gray-500 hover:text-current dark:border-neutral-800"
+        class="mt-4 block border-t border-gray-200 pt-4 text-xs text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 dark:border-neutral-800"
         href="https://github.com/axivo/website/discussions"
       >
         Question? Give us feedback{' '}
         <Icon name="link-arrow" size="1em" class="inline align-baseline" />
       </a>
       <button
-        class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-500 hover:text-current"
+        class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300"
         type="button"
         data-top
       >
@@ -133,19 +133,19 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
   })
   // The active heading is the last one that passed under the sticky bars, so a
   // jump to any position still finds it.
+  let last: (typeof headings)[number] | undefined
   const spy = () => {
-    const active =
-      headings.findLast(
-        ({ heading }) => heading.getBoundingClientRect().top <= 120
-      ) ?? headings[0]
+    const active = headings.findLast(
+      ({ heading }) => heading.getBoundingClientRect().top <= 120
+    )
     // The way back up shows once the third heading of the list is reached.
     top?.classList.toggle('invisible', !active || headings.indexOf(active) < 2)
-    if (!active || active.link.hasAttribute('aria-current')) {
+    links.forEach((link) =>
+      link.toggleAttribute('aria-current', link === active?.link)
+    )
+    if (!active || active === last) {
       return
     }
-    links.forEach((link) =>
-      link.toggleAttribute('aria-current', link === active.link)
-    )
     const nav = active.link.closest('nav')!
     const { offsetTop, offsetHeight } = active.link
     if (
@@ -154,6 +154,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
     ) {
       nav.scrollTo({ top: offsetTop - nav.clientHeight / 2 })
     }
+    last = active
   }
   addEventListener('scroll', spy, { passive: true })
   spy()
