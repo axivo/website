@@ -37,6 +37,7 @@ async function mirror(source, target) {
   let count = 0
   for (const prefix of prefixes) {
     const keys = await getKeys(source, prefix)
+    const kept = new Set(keys)
     for (let index = 0; index < keys.length; index += batch) {
       await Promise.all(
         keys.slice(index, index + batch).map(async (key) => {
@@ -48,7 +49,7 @@ async function mirror(source, target) {
       )
     }
     for (const key of await getKeys(target, prefix)) {
-      if (!keys.includes(key)) {
+      if (!kept.has(key)) {
         await target.delete(key)
       }
     }

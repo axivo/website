@@ -1,10 +1,9 @@
 /**
  * @fileoverview Writes the metadata manifests to the real bucket.
  *
- * Saves a local copy under `.r2/dry-run` unless run with `--write`. Deploy step for
- * cutover, not before: the live site reads these files. Needs
- * `R2_ACCESS_KEY_ID`, `R2_ENDPOINT` and `R2_SECRET_ACCESS_KEY` with write
- * access.
+ * Saves a local copy under `.r2/dry-run` unless run with `--write`, as every
+ * deploy does. Needs `R2_ACCESS_KEY_ID`, `R2_ENDPOINT` and
+ * `R2_SECRET_ACCESS_KEY` with write access.
  */
 
 import { PutObjectCommand } from '@aws-sdk/client-s3'

@@ -2,7 +2,6 @@
  * @fileoverview Variables of the Claude section.
  */
 const meta = {
-  brand: { name: 'AXIVO' },
   profile: {
     architect: {
       avatar: 'https://github.com/fmunteanu.png',

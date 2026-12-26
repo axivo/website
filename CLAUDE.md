@@ -47,7 +47,7 @@ Check these still hold before changing how entries are rendered, cached or publi
 │   ├── manifests.js                        Writes the metadata manifests to the real bucket
 │   ├── parity.js                           Compares two deployments of the site, address by address
 │   ├── preview.js                          Preview script for local LAN-accessible HTTPS server
-│   ├── purge.js                            Purges the zone cache after a deploy, so year long pages of the previous build are not served
+│   ├── purge.js                            Purges the site's pages after a deploy, so year long pages of the previous build are not served
 │   └── seed.js                             Loads a folder of entries into the local R2 bucket, run by hand
 └── src/
     ├── assets/fonts/                       Fonts of the site and the social card
@@ -174,7 +174,7 @@ Check these still hold before changing how entries are rendered, cached or publi
 - `npm run deploy` — three steps, each stopping the next when it fails
   - `manifests.js --write` writes the metadata manifests to the live bucket
   - `cf deploy --prebuilt` ships the built Worker
-  - `purge.js` purges the zone cache; a failed purge is reported and does not fail the deploy
+  - `purge.js` purges the site's host from the zone cache; a failed purge fails the build, after the deploy happened
 - `npm run manifests` — dry run, saved under `.r2/dry-run/`. `--write` writes them
 - `npm run parity -- <reference> <candidate>` — compares status, redirect and cache header of every sitemap address; `--shapes` compares icons, `--styles` computed styles (needs `playwright-core`)
   - `<site> --save <file>` keeps a snapshot, `<site> --against <file>` compares with it, to guard icons and styles in later releases

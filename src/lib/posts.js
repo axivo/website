@@ -1,7 +1,6 @@
 /**
  * @fileoverview Dated entries: order, dates, tags, related picks and routes.
  */
-import { getPosts } from '@/lib/entries.js'
 
 const months = [
   'January',
@@ -82,7 +81,7 @@ function seeded(seed) {
 
 /**
  * Picks entries that share tags, favoring the larger overlaps. The pick
- * changes with the day of the build.
+ * changes with the day of the render.
  *
  * @param {object} current - Entry being shown
  * @param {object[]} posts - All entries
@@ -198,9 +197,7 @@ export {
   getCrumbs,
   getNodes,
   getPage,
-  getPosts,
   getRelated,
   getTags,
-  months,
   toFrontmatter
 }

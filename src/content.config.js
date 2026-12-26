@@ -14,7 +14,8 @@ import { z } from 'astro/zod'
 function docs(folder) {
   return defineCollection({
     loader: glob({ base: `./src/content/${folder}`, pattern: '**/*.mdx' }),
-    schema: z.object({
+    // A mistyped key fails the build instead of being dropped.
+    schema: z.strictObject({
       description: z.string().optional(),
       seoTitle: z.string().optional(),
       title: z.string()

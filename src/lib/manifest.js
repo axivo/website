@@ -77,7 +77,10 @@ async function readRecords(bucket, prefix) {
   do {
     const list = await bucket.list({ cursor, prefix })
     for (let start = 0; start < list.objects.length; start += batch) {
-      const items = list.objects.slice(start, start + batch)
+      // A stray file has no date, and would break the sort of every list.
+      const items = list.objects
+        .slice(start, start + batch)
+        .filter(({ key }) => key.endsWith('.mdx'))
       records.push(
         ...(await Promise.all(items.map((item) => readRecord(bucket, item))))
       )

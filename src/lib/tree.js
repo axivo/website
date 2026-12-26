@@ -7,6 +7,7 @@
  *
  * @param {object[]} entries - Collection entries of one tab
  * @param {string} base - URL of the section
+ * @param {object} [options] - `labels` of folders, and names `order` puts first
  * @returns {object[]} Nodes with title, href or children
  */
 function buildTree(entries, base, { labels = {}, order: first = {} } = {}) {

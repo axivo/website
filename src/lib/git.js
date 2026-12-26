@@ -24,8 +24,9 @@ function git(args, cwd) {
 
 /**
  * Puts back the dates pages had before the migration, for pages still holding
- * the text they were migrated with, so an unchanged page does not look new. Matching the content, not the history, lets
- * the dates survive moving the site and squashing its commits.
+ * the text they were migrated with, so an unchanged page does not look new.
+ * Matching the content, not the history, lets the dates survive moving the site
+ * and squashing its commits.
  *
  * @param {object} dates - File path to ISO date, changed in place
  * @param {string} cwd - Site folder
@@ -44,10 +45,10 @@ function restore(dates, cwd) {
 
 /**
  * Maps each tracked content and page file to its last commit date, or to its
- * date from before the migration while unchanged. Cloudflare
- * builds from a shallow clone, where every file would carry the newest date, so
- * the history is fetched first. A folder without history, such as a plain copy,
- * gives an empty map and a warning.
+ * date from before the migration while unchanged. Cloudflare builds from a
+ * shallow clone, where every file would carry the newest date, so the history is
+ * fetched first. A folder without history, such as a plain copy, gives an empty
+ * map and a warning.
  *
  * @param {string} [cwd] - Site folder
  * @returns {object} File path to ISO date

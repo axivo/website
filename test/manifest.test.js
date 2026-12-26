@@ -8,7 +8,8 @@ import { writeManifests } from '../src/lib/manifest.js'
 test('entries are written oldest first and empty lists are skipped', async () => {
   const entries = {
     'src/content/blog/b.mdx': { date: '2001', tags: '["x"]' },
-    'src/content/blog/a.mdx': { date: '2000', description: 'a%20b' }
+    'src/content/blog/a.mdx': { date: '2000', description: 'a%20b' },
+    'src/content/blog/.DS_Store': {}
   }
   const bucket = {
     head: async (key) => ({ customMetadata: entries[key] }),

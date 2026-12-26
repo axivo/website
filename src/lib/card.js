@@ -38,7 +38,7 @@ function element(type, style, children) {
  * @returns {object[]} Tokens with their type and text
  */
 function parseMarkdown(input) {
-  const pattern = /(`[^`]+`)|(\*\*[^*]+\*\*)|(_[^_]+_)/g
+  const pattern = /(`[^`]+`)|(\*\*[^*]+\*\*)|((?<!\w)_[^_]+_(?!\w))/g
   const tokens = []
   const split = (text, type) => {
     for (const word of text.split(/\s+/).filter(Boolean)) {

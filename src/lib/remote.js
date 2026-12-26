@@ -1,8 +1,9 @@
 /**
  * @fileoverview Read access to the real R2 bucket through its S3 API.
  *
- * Offers the calls the loader and the manifests make, shaped like the R2 binding.
- * It has no way to write.
+ * Offers the calls the manifests and the mirror make, shaped like the R2 binding,
+ * which cannot write. The S3 client it also hands out can: `scripts/manifests.js`
+ * writes the manifests with it.
  */
 
 import {

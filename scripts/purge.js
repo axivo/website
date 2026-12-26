@@ -1,11 +1,14 @@
 /**
- * @fileoverview Purges the zone cache after a deploy, so year long pages of
- * the previous build are not served. Runs only for a build of main.
+ * @fileoverview Purges the site's pages from the zone cache after a deploy, so
+ * year long pages of the previous build are not served. Runs only for a build of
+ * main.
  */
+import { domain } from '../src/config/global.js'
 
 /**
- * Purges the whole zone: purge by prefix needs an Enterprise plan. A failure
- * is reported and does not fail a deploy that already happened.
+ * Purges the site's host alone, so the media of the CDN host stays cached. A
+ * failure fails the build: the deploy happened, but old pages would be served
+ * for up to a year.
  *
  * @returns {Promise<void>}
  */
@@ -19,20 +22,22 @@ async function purge() {
     const response = await fetch(
       `https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache`,
       {
-        body: JSON.stringify({ purge_everything: true }),
+        body: JSON.stringify({ hosts: [domain.name] }),
         headers: {
           authorization: `Bearer ${ZONE_CACHE_TOKEN}`,
           'content-type': 'application/json'
         },
-        method: 'POST'
+        method: 'POST',
+        signal: AbortSignal.timeout(30000)
       }
     )
     if (!response.ok) {
       throw new Error(`${response.status} ${response.statusText}`)
     }
-    console.info('Zone cache purged')
+    console.info(`Cache of ${domain.name} purged`)
   } catch (error) {
-    console.warn(`Zone cache purge failed: ${error.message}`)
+    console.error(`Zone cache purge failed: ${error.message}`)
+    process.exitCode = 1
   }
 }
 

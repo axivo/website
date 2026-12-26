@@ -13,12 +13,7 @@ import { join } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
 // Loaded variables that are settings. Every other value is hidden.
-const settings = [
-  'CONTENT_SOURCE',
-  'NEXTJS_ENV',
-  'WRANGLER_LOG',
-  'WRANGLER_LOG_PATH'
-]
+const settings = ['CONTENT_SOURCE']
 
 /**
  * Replaces each secret value.
@@ -61,12 +56,12 @@ function startLog(variables = {}, folder = getFolder()) {
     .map(([, value]) => value)
   mkdirSync(folder, { recursive: true })
   for (const entry of readdirSync(folder)) {
-    if (/^preview-astro-.*\.log$/.test(entry)) {
+    if (/^preview-.*\.log$/.test(entry)) {
       rmSync(join(folder, entry))
     }
   }
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
-  const file = join(folder, `preview-astro-${stamp}.log`)
+  const file = join(folder, `preview-${stamp}.log`)
   writeFileSync(file, '')
   for (const stream of [process.stdout, process.stderr]) {
     const write = stream.write.bind(stream)
