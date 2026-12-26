@@ -1,13 +1,19 @@
 /**
- * @fileoverview Dates stay right in a shallow clone, as Cloudflare makes one.
+ * @fileoverview Page dates stay right in a shallow clone, as Cloudflare makes
+ * one, and across the migration.
  */
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  renameSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import snapshot from '../src/config/timestamps.json' with { type: 'json' }
 import { getTimestamps } from '../src/lib/git.js'
 
 test('a shallow clone is completed before dates are read', () => {
@@ -36,13 +42,43 @@ test('a shallow clone is completed before dates are read', () => {
     )
   }
   execFileSync('git', ['clone', '-q', '--depth=1', `file://${origin}`, clone])
-  const dates = getTimestamps(clone)
+  const dates = getTimestamps(clone, '')
   assert.match(dates['src/content/old.mdx'], /^2000-01-01/)
   assert.match(dates['src/content/new.mdx'], /^2001-01-01/)
   rmSync(root, { recursive: true })
 })
 
-test('an unchanged page keeps its date from before the migration', () => {
-  const [path, { date }] = Object.entries(snapshot)[0]
-  assert.equal(getTimestamps()[path], date)
+test('a move in a skipped commit keeps the date from before it', () => {
+  const root = mkdtempSync(join(tmpdir(), 'git-'))
+  mkdirSync(join(root, 'src/content'), { recursive: true })
+  const run = (args, date) =>
+    execFileSync('git', args, {
+      cwd: root,
+      encoding: 'utf8',
+      env: { ...process.env, GIT_AUTHOR_DATE: date }
+    }).trim()
+  const commit = (date) => {
+    run(['add', '.'])
+    run(
+      [
+        ...['-c', 'user.name=t', '-c', 'user.email=t@t'],
+        ...['commit', '-q', '--no-gpg-sign', '-m', date]
+      ],
+      date
+    )
+    return run(['rev-parse', 'HEAD'])
+  }
+  run(['init', '-q'])
+  writeFileSync(join(root, 'before.mdx'), 'a page that moves\n')
+  const first = commit('2000-01-01T00:00:00Z')
+  renameSync(join(root, 'before.mdx'), join(root, 'src/content/moved.mdx'))
+  writeFileSync(
+    join(root, 'src/content/added.mdx'),
+    'a page made by the move\n'
+  )
+  const second = commit('2001-01-01T00:00:00Z')
+  const dates = getTimestamps(root, `${first}..${second}`)
+  assert.match(dates['src/content/moved.mdx'], /^2000-01-01/)
+  assert.match(dates['src/content/added.mdx'], /^2001-01-01/)
+  rmSync(root, { recursive: true })
 })

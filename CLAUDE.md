@@ -114,8 +114,7 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   ├── menu.js                         Navbar entries shared by every section
     │   ├── pages.js                        Landing pages that are not content entries
     │   ├── posts.js                        The dated collections and the sections that hold them
-    │   ├── site.js                         Site identity shared by the layout and its components
-    │   └── timestamps.json                 Page dates kept from before the migration
+    │   └── site.js                         Site identity shared by the layout and its components
     ├── layouts/
     │   ├── Base.astro                      HTML shell shared by every section
     │   └── Docs.astro                      Documentation page: sidebar, content and table of contents
@@ -378,7 +377,6 @@ Declared in `cloudflare.config.ts`:
   - A function is explained in the comment above it, never inside its body
   - A stylesheet has a short comment above each custom class, saying what it does
   - A configuration file has its header, and a note where a setting looks arbitrary
-- `src/config/timestamps.json` is a frozen snapshot of the page dates from before the migration, never edited by hand
 - No empty lines inside functions
 - `astro check` reports no error: types come from JSDoc in `.js` files and from `src/types.d.ts`, never `any`
 - TypeScript stays on 6 until `@astrojs/check` accepts 7
