@@ -78,6 +78,33 @@ pre {
   @apply subpixel-antialiased;
 }
 
+/* Selected text, and the ring around what the keyboard is on. */
+::selection {
+  background: hsl(var(--primary-hue) 100% var(--primary-lightness) / 0.3);
+}
+
+:is(a, button, summary):focus-visible:not(
+    .cta,
+    .DocSearch-Button,
+    header nav a:has(> img, > svg)
+  ) {
+  box-shadow:
+    0 0 0 1px hsl(var(--primary-hue) 100% 77%),
+    0 0 0 3px hsl(var(--primary-hue) 100% 86%);
+  outline: none;
+}
+
+.dark
+  :is(a, button, summary):focus-visible:not(
+    .cta,
+    .DocSearch-Button,
+    header nav a:has(> img, > svg)
+  ) {
+  box-shadow:
+    0 0 0 1px hsl(var(--primary-hue) 100% 49%),
+    0 0 0 3px hsl(var(--primary-hue) 100% 42%);
+}
+
 /* The hero and the card grids keep the font's own shapes. */
 .plain-features {
   font-feature-settings: initial;
@@ -166,7 +193,7 @@ pre {
     @apply mt-10 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
   }
   h3 {
-    @apply mt-8 text-2xl font-semibold;
+    @apply mt-8 text-2xl font-semibold tracking-tight;
   }
   h4 {
     @apply mt-8 text-xl font-semibold text-slate-900 dark:text-slate-100;
@@ -175,7 +202,7 @@ pre {
     @apply mt-5 leading-7;
   }
   :not(.image-card, .pager) > a:not([aria-label], .cta) {
-    @apply text-primary-500 underline underline-offset-2;
+    @apply text-primary-500 underline [text-underline-position:from-font];
   }
   ul {
     @apply my-2 ml-8 list-disc;
@@ -203,7 +230,7 @@ pre {
     }
   }
   :not(pre) > code {
-    @apply rounded-[0.375em] border border-black/5 bg-black/5 px-[0.25em] py-[0.12em] font-mono text-[0.9em] leading-[1.333] wrap-anywhere dark:border-white/10 dark:bg-white/10;
+    @apply rounded-[0.375em] border border-black/4 bg-black/3 px-[0.25em] py-[0.12em] font-mono text-[0.9em] leading-[1.333] wrap-anywhere dark:border-white/10 dark:bg-white/10;
   }
   pre {
     @apply mt-5 overflow-x-auto rounded-xl p-4 text-sm ring-1 ring-black/5 ring-inset dark:ring-white/10;
@@ -219,6 +246,8 @@ pre {
   }
   table {
     @apply mt-[1.25em] block overflow-x-auto text-sm;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
   }
   td,
   th {

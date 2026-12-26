@@ -38,8 +38,8 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
 >
   <Breadcrumbs trail={trail} source={source} />
   <div class="flex w-full max-md:flex-col">
-    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col px-4 pb-5 max-md:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
-      <div class="min-h-0 grow overflow-y-auto py-4 [.sidebar-collapsed_&]:invisible">
+    <aside class="sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col px-4 pb-5 max-md:hidden print:hidden [.sidebar-collapsed_&]:w-14 [.sidebar-collapsed_&]:px-2">
+      <div class="min-h-0 grow [scrollbar-gutter:stable] overflow-y-auto py-4 [scrollbar-width:thin] [.sidebar-collapsed_&]:invisible">
         <Sidebar nodes={nodes} />
       </div>
       <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-neutral-800">
@@ -84,7 +84,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       <Pager nodes={nodes} />
     </article>
     <nav
-      class="sticky top-[97px] h-[calc(100dvh-97px)] w-64 shrink-0 overflow-y-auto px-4 pt-6 pb-4 text-sm max-xl:hidden"
+      class="sticky top-[97px] h-[calc(100dvh-97px)] w-64 shrink-0 [scrollbar-gutter:stable] overflow-y-auto px-4 pt-6 pb-4 text-sm [scrollbar-width:thin] max-xl:hidden print:hidden"
       aria-label="Table of contents"
     >
       {toc.length > 0 && (
