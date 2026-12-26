@@ -377,7 +377,7 @@ Declared in `cloudflare.config.ts`:
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
 - Use `npm update` to stay on the latest releases
 
-### Write for Someone Reading It First
+### Write for a Peer Reading It First
 
 - Astro and Tailwind defaults first
 - Add code only for what a visitor sees or uses
