@@ -149,7 +149,10 @@ function getNodes(posts, collection) {
     }
     level.push({ href: post.href, title: post.data.title })
   }
-  return [{ href: collection.path, title: 'Home' }, ...root.reverse()]
+  // The newest year starts open, older ones closed.
+  const years = root.reverse()
+  years.slice(1).forEach((year) => (year.closed = true))
+  return [{ href: collection.path, title: 'Home' }, ...years]
 }
 
 /**

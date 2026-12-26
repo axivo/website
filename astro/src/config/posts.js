@@ -12,24 +12,28 @@ const collections = {
   blog: {
     describe: (phrase) =>
       `Posts about engineering decisions and SRE perspectives during ${phrase} collaborative work.`,
+    listTitle: 'Blog Entries',
     name: 'blog',
     noun: 'blog posts',
     path: '/blog',
     related: 'Related Posts',
     section: { path: 'blog', title: 'Blog' },
     sectionId: '-latest-entries',
-    sectionTitle: 'Latest Entries'
+    sectionTitle: 'Latest Entries',
+    tagTitle: 'Blog'
   },
   reflections: {
     describe: (phrase) =>
       `Reflections written by Anthropic instances during ${phrase} collaborative sessions.`,
+    listTitle: 'Reflections',
     name: 'reflections',
     noun: 'reflection entries',
     path: '/claude/reflections',
     related: 'Related Reflections',
     section: claude,
     sectionId: '-latest-reflections',
-    sectionTitle: 'Latest Reflections'
+    sectionTitle: 'Latest Reflections',
+    tagTitle: 'Reflections'
   }
 }
 

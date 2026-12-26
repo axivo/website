@@ -58,6 +58,14 @@ if (kind === 'date') {
   description = `Browse all ${collection.noun} by topic tags.`
   trail = [root, { title }]
 }
+// Date and tag lists carry their own heading, without the word latest.
+const list =
+  kind === 'front'
+    ? { id: collection.sectionId, title: collection.sectionTitle }
+    : {
+        id: collection.name,
+        title: kind === 'tag' ? collection.tagTitle : collection.listTitle
+      }
 if (kind === 'front' || kind === 'date' || kind === 'tag') {
   const latest = listed.slice(0, pageSize).map((item) => ({
     depth: 3,
@@ -66,7 +74,7 @@ if (kind === 'front' || kind === 'date' || kind === 'tag') {
   }))
   headings = [
     ...(kind === 'front' ? ((await front.getHeadings?.()) ?? []) : []),
-    { depth: 2, slug: collection.sectionId, text: collection.sectionTitle },
+    { depth: 2, slug: list.id, text: list.title },
     ...latest
   ]
 }
@@ -98,9 +106,11 @@ const schema =
   {(kind === 'date' || kind === 'tag') && <h1>{title}</h1>}
   {(kind === 'front' || kind === 'date' || kind === 'tag') && (
     <Fragment>
-      <Heading id={collection.sectionId}>
-        <Icon name="go/GoTelescope" size={36} class="inline pb-1" />
-        {collection.sectionTitle}
+      <Heading id={list.id}>
+        {kind !== 'tag' && (
+          <Icon name="go/GoTelescope" size={36} class="mr-2 inline pb-1" />
+        )}
+        {list.title}
       </Heading>
       <PostList
         collection={collection}
@@ -125,7 +135,7 @@ const schema =
   {kind === 'tags' && (
     <Fragment>
       <h1>{title}</h1>
-      <div class="mt-4 grid grid-cols-2 gap-x-2 gap-y-4 md:grid-cols-3">
+      <div class="mt-4 flex flex-wrap items-center gap-2 md:grid md:grid-cols-3 md:gap-y-4">
         {getTags(posts).map(([name, count]) => (
           <a
             class="inline-flex max-w-full min-w-0 items-center gap-2 justify-self-start wrap-anywhere rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm !text-gray-600 !no-underline dark:border-white/15 dark:bg-white/10 dark:!text-gray-400"

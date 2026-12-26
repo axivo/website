@@ -22,8 +22,7 @@ const author = collection.name === 'blog' ? profile.homepage : data.source
   </a>
   <span class="mr-1">•</span>
   <span>
-    {Number(hours) % 12 || 12}:{minutes}
-    {Number(hours) < 12 ? 'AM' : 'PM'}
+    {Number(hours) % 12 || 12}:{minutes} {Number(hours) < 12 ? 'AM' : 'PM'}
   </span>
   <span class="mx-1">—</span>
   <a
