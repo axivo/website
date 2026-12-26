@@ -17,7 +17,8 @@ import {
   getCrumbs,
   getNodes,
   getRelated,
-  getTags
+  getTags,
+  toFrontmatter
 } from '@/lib/posts.js'
 import { entrySchema } from '@/lib/schema.js'
 
@@ -99,7 +100,11 @@ const schema =
 
 <Docs
   source={
-    kind === 'tags' ? null : kind === 'front' ? source : (entry?.source ?? '')
+    kind === 'tags'
+      ? null
+      : kind === 'front'
+        ? source
+        : entry && toFrontmatter(post.data) + entry.source
   }
   trail={trail}
   title={`${title} – ${section.title}`}

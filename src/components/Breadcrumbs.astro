@@ -8,6 +8,11 @@ import Icon from '@/components/Icon.astro'
 import { entry, panel } from '@/components/menu.js'
 
 const { trail, source } = Astro.props
+// The imports under the header are paths of this repository, no use to a reader.
+const text = source?.replace(
+  /^(---\n[\s\S]*?\n---\n\n?)(?:import .*\n)+\n?/,
+  '$1'
+)
 ---
 
 <div class="sticky top-16 z-20 w-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800">
@@ -88,20 +93,16 @@ const { trail, source } = Astro.props
     </details>
   </div>
 </div>
-<template id="page-source">{source}</template>
+<template id="page-source">{text}</template>
 
 <script>
   const template = document.querySelector<HTMLTemplateElement>('#page-source')
   const menu = document.querySelector('[data-copy]')?.closest('details')
   document.querySelector('[data-copy]')?.addEventListener('click', () => {
-    // Entries keep their title apart from the text, so it goes back on top.
-    const text = template?.content.textContent ?? ''
-    const title = document.querySelector('h1')?.textContent?.trim()
     // Date indexes have no file of their own, so they copy nothing.
+    const text = template?.content.textContent
     if (text) {
-      navigator.clipboard.writeText(
-        title && !/^(# |---\n)|\n# /.test(text) ? `# ${title}\n\n${text}` : text
-      )
+      navigator.clipboard.writeText(text)
     }
     menu?.removeAttribute('open')
   })

@@ -109,6 +109,20 @@ function getRelated(current, posts, count = 2) {
 }
 
 /**
+ * Writes the header an entry has in its own repository, so a copied entry
+ * reads like any other page. Bucket entries keep it apart from their text.
+ *
+ * @param {object} data - Entry fields
+ * @returns {string} Frontmatter block
+ */
+function toFrontmatter(data) {
+  const lines = ['title', 'author', 'date', 'description', 'tags']
+    .filter((key) => data[key]?.length)
+    .map((key) => `${key}: ${JSON.stringify(data[key])}`)
+  return `---\n${lines.join('\n')}\n---\n\n`
+}
+
+/**
  * Builds the sidebar: years, months and days, newest year first.
  *
  * @param {object[]} posts - Entries, newest first
@@ -187,5 +201,6 @@ export {
   getPosts,
   getRelated,
   getTags,
-  months
+  months,
+  toFrontmatter
 }
