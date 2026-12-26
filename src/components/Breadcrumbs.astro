@@ -16,8 +16,9 @@ const { trail, source } = Astro.props
       <li class="shrink-0">
         <Icon name="go/GoHome" size={18} />
       </li>
+      {/* Short of room, the pages above give up their names before this one. */}
       {trail.map((crumb, index) => (
-        <li class="flex min-w-0 items-center gap-1 last:shrink-[0.2]">
+        <li class="flex min-w-0 items-center gap-1 not-first:min-w-4.5 not-last:shrink-[9999]">
           {index > 0 && <ArrowRight class="size-3.5 shrink-0" />}
           {crumb.href && index < trail.length - 1 ? (
             <a
