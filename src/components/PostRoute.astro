@@ -12,7 +12,7 @@ import PostList from '@/components/PostList.astro'
 import RelatedPosts from '@/components/RelatedPosts.astro'
 import { pageSize, profiles } from '@/config/posts.js'
 import Docs from '@/layouts/Docs.astro'
-import { stripModules } from '@/lib/markdown.js'
+import { stripModules } from '@/lib/content/markdown.js'
 import {
   formatDate,
   getCrumbs,
@@ -20,7 +20,7 @@ import {
   getRelated,
   getTags,
   toFrontmatter
-} from '@/lib/posts.js'
+} from '@/lib/content/posts.js'
 import { entrySchema } from '@/lib/schema.js'
 
 import type { MDXInstance } from 'astro'

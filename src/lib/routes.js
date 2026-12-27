@@ -7,7 +7,7 @@ import { section as claude } from '@/config/claude.js'
 import { section as cluster } from '@/config/cluster.js'
 import { landings } from '@/config/pages.js'
 import { collections } from '@/config/posts.js'
-import { getPosts } from '@/lib/entries.js'
+import { getPosts } from '@/lib/content/entries.js'
 import * as blog from '@/content/pages/blog.mdx'
 import * as reflections from '@/content/pages/reflections.mdx'
 

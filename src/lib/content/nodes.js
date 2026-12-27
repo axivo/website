@@ -2,7 +2,7 @@
  * @fileoverview Finds and replaces the parts of an entry's syntax tree.
  */
 import GithubSlugger from 'github-slugger'
-import { hint } from '../plugins/hint.js'
+import { hint } from '../../plugins/hint.js'
 
 /**
  * Lists the code of a tree, with the parent that holds each node.

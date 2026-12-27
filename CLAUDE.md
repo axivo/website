@@ -127,14 +127,15 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   │   ├── manifest.js                 The entry lists `/metadata` answers from
     │   │   ├── mirror.js                   Copies the entries and manifests of one bucket into another
     │   │   └── remote.js                   Read access to the real R2 bucket through its S3 API
+    │   ├── content/                        Dated entries: reading, parsing and ordering them
+    │   │   ├── entries.js                  Dated entries as the Worker reads them: the list from its manifest in R2, and one body at a time
+    │   │   ├── jsx.js                      Reads the components written in an R2 entry
+    │   │   ├── markdown.js                 Turns the Markdown of an R2 entry into a syntax tree, with the plugins the site's own pages compile with
+    │   │   ├── nodes.js                    Finds and replaces the parts of an entry's syntax tree
+    │   │   └── posts.js                    Dated entries: order, dates, tags, related picks and routes
     │   ├── cache.js                        Page caches of the Worker: this location's cache, then KV, then a render
     │   ├── card.js                         Layout of the social card drawn by the /og route
-    │   ├── entries.js                      Dated entries as the Worker reads them: the list from its manifest in R2, and one body at a time
-    │   ├── jsx.js                          Reads the components written in an R2 entry
-    │   ├── markdown.js                     Turns the Markdown of an R2 entry into a syntax tree, with the plugins the site's own pages compile with
-    │   ├── nodes.js                        Finds and replaces the parts of an entry's syntax tree
     │   ├── policy.js                       Headers of server answers: cache by status, and no indexing away from the production host
-    │   ├── posts.js                        Dated entries: order, dates, tags, related picks and routes
     │   ├── routes.js                       Every page the site lists for crawlers, with its title, description and last change
     │   ├── schema.js                       Schema.org data for the home page and dated entries
     │   ├── sitemap.js                      Sitemap documents
@@ -244,7 +245,7 @@ Four layers, each with a distinct purpose. Listed in order of how a request enco
   - Only found pages without a query are stored: unknown or made up addresses would otherwise fill it
   - A failing KV costs a render, never an error
   - KV was chosen over R2 after measurement showed 2-4x faster reads for our workload
-- In-isolate memoization — `getPosts` in `src/lib/entries.js`
+- In-isolate memoization — `getPosts` in `src/lib/content/entries.js`
   - Reads each manifest once per isolate, keyed by R2 object key
   - Concurrent renders share one R2 call
   - Rejected promises are evicted so a transient failure doesn't poison the isolate
@@ -266,7 +267,7 @@ The Worker is the authoritative source for cache policy of its answers, and `pub
 - `/metadata` — only the `output=tags` response is cached, for a day, and only when the manifest exists. Lists and single entries are read fresh
 - HEAD as GET — HEAD shares the cache entry of GET and drops the body, so monitoring and health checks see consistent latency
 - Unknown URLs answer a real 404 with the not-found page
-  - Moved URLs redirect by rule: `public/_redirects`, and old `year/month/slug` entry addresses in `getPage` of `src/lib/posts.js`
+  - Moved URLs redirect by rule: `public/_redirects`, and old `year/month/slug` entry addresses in `getPage` of `src/lib/content/posts.js`
   - Folders without an index page redirect to their section page
 - A redirect below `/claude` or `/k3s-cluster` needs its own rule in `public/_headers`, or it is kept a year like a page; `test/headers.test.js` checks this
 - Any host other than `axivo.com` answers `x-robots-tag: noindex`
@@ -290,9 +291,9 @@ Dynamic pages are one page file per collection (`src/pages/blog/[...path].astro`
 
 The dynamic path relies on four pieces:
 
-- `toHast` in `src/lib/markdown.js` — `remark-parse` → `remark-mdx` → `remarkMarkAndUnravel` → `remark-gfm` → site plugins → `remark-rehype`
+- `toHast` in `src/lib/content/markdown.js` — `remark-parse` → `remark-mdx` → `remarkMarkAndUnravel` → `remark-gfm` → site plugins → `remark-rehype`
   - `remarkMarkAndUnravel` is deep-imported from `@mdx-js/mdx` and unwraps JSX-only paragraphs so dynamic HTML matches bundled HTML
-- `src/lib/nodes.js` — gives headings the addresses Astro gives them, and puts the stored highlighting in place; a count that differs from the code found leaves the code plain
+- `src/lib/content/nodes.js` — gives headings the addresses Astro gives them, and puts the stored highlighting in place; a count that differs from the code found leaves the code plain
 - `src/components/EntryNode.astro` — walks the tree, writes plain HTML as is and renders components from the map
   - A component the site lacks shows its content and logs a warning
 - `src/lib/build/highlight.js` — Shiki at manifest time, under Node
@@ -441,7 +442,7 @@ Active workarounds that compensate for upstream behavior. Each entry documents t
 ### `remarkMarkAndUnravel` deep import
 
 - Symptom — `@mdx-js/mdx` does not export the plugin
-- Workaround — `src/lib/markdown.js` imports it from `node_modules/@mdx-js/mdx/lib/plugin/`
+- Workaround — `src/lib/content/markdown.js` imports it from `node_modules/@mdx-js/mdx/lib/plugin/`
 - Removal condition — the package exports it. Check the import after every `@mdx-js/mdx` update
 
 ### `css-what` and `domutils` overrides

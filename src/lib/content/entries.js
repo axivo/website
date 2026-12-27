@@ -4,9 +4,9 @@
  */
 import { env } from 'cloudflare:workers'
 import { metadata } from '@/config/site.js'
-import { toBody, toHast } from '@/lib/markdown.js'
-import { setCode, setHeadings } from '@/lib/nodes.js'
-import { getPage } from '@/lib/posts.js'
+import { toBody, toHast } from '@/lib/content/markdown.js'
+import { setCode, setHeadings } from '@/lib/content/nodes.js'
+import { getPage } from '@/lib/content/posts.js'
 
 const lists = new Map()
 
