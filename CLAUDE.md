@@ -133,12 +133,13 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   │   ├── markdown.js                 Turns the Markdown of an R2 entry into a syntax tree, with the plugins the site's own pages compile with
     │   │   ├── nodes.js                    Finds and replaces the parts of an entry's syntax tree
     │   │   └── posts.js                    Dated entries: order, dates, tags, related picks and routes
-    │   ├── cache.js                        Page caches of the Worker: this location's cache, then KV, then a render
-    │   ├── card.js                         Layout of the social card drawn by the /og route
-    │   ├── policy.js                       Headers of server answers: cache by status, and no indexing away from the production host
-    │   ├── routes.js                       Every page the site lists for crawlers, with its title, description and last change
-    │   ├── schema.js                       Schema.org data for the home page and dated entries
-    │   ├── sitemap.js                      Sitemap documents
+    │   ├── worker/                         Code that answers requests: caches, headers and site documents
+    │   │   ├── cache.js                    Page caches of the Worker: this location's cache, then KV, then a render
+    │   │   ├── card.js                     Layout of the social card drawn by the /og route
+    │   │   ├── policy.js                   Headers of server answers: cache by status, and no indexing away from the production host
+    │   │   ├── routes.js                   Every page the site lists for crawlers, with its title, description and last change
+    │   │   ├── schema.js                   Schema.org data for the home page and dated entries
+    │   │   └── sitemap.js                  Sitemap documents
     │   ├── text.js                         Plain text for tags and lists that don't draw markdown
     │   └── tree.js                         Builds the sidebar tree of a section from its entries
     ├── pages/
@@ -237,7 +238,7 @@ Four layers, each with a distinct purpose. Listed in order of how a request enco
   - Cache Rule expression matches `axivo.com`; its `/_next`, `/__internal` and `?_rsc=` exclusions belong to the previous site and match nothing now
   - Edge TTL set to "Use cache-control header if present" — the rule trusts the Worker's emitted cache-control as the policy, rather than overriding it from the dashboard
   - On hit, the Worker is not invoked and the CDN responds directly — the dominant path for warm sitemap traffic
-- `caches.default` — managed by `src/lib/cache.js`
+- `caches.default` — managed by `src/lib/worker/cache.js`
   - Per-PoP cache inside the Worker, used when the zone CDN didn't already have an answer
   - Cache keys include `BUILD_ID` so deploys invalidate naturally
 - KV — the `PAGE_CACHE` binding, same module
@@ -259,7 +260,7 @@ Content sizes and cost economics come from Cloudflare's zero-egress R2 pricing: 
 The Worker is the authoritative source for cache policy of its answers, and `public/_headers` for static files. The zone CDN trusts whatever `cache-control` header it receives.
 
 - Pages — server answers without a policy of their own get `public, s-maxage=31536000, stale-while-revalidate=2592000`, static pages get the same from `_headers`, and `/_astro/*` files are immutable
-- Status table in `src/lib/policy.js`
+- Status table in `src/lib/worker/policy.js`
   - 60s for 404/410, 24h for 301/307/308, no-store for 302, 15s for 500 and 504, 30s for 502 and 503
   - An answer that says `no-store|no-cache|private` keeps saying so
 - No `Vary` rewrite — the previous site needed one for its RSC variants; Astro answers one variant per address, so there is nothing to normalize

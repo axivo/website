@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyPolicy } from '../src/lib/policy.js'
+import { applyPolicy } from '../src/lib/worker/policy.js'
 
 test('the production host is indexed and keeps its headers', () => {
   const response = new Response('ok', {

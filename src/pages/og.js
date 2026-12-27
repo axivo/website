@@ -2,7 +2,7 @@
  * @fileoverview Social card image of a page, from its title and description.
  *
  * The same URL always draws the same image, since both are in the query.
- * Keep `s-maxage` first in the cache header: `src/lib/cache.js` takes the first
+ * Keep `s-maxage` first in the cache header: `src/lib/worker/cache.js` takes the first
  * age it finds there.
  */
 import { ImageResponse } from '@cf-wasm/og/workerd'
@@ -11,7 +11,7 @@ import bold from '@/assets/fonts/Inter-Bold.ttf?url'
 import italic from '@/assets/fonts/Inter-Italic.ttf?url'
 import regular from '@/assets/fonts/Inter-Regular.ttf?url'
 import mono from '@/assets/fonts/JetBrainsMono-Regular.ttf?url'
-import { getCard } from '@/lib/card.js'
+import { getCard } from '@/lib/worker/card.js'
 
 export const prerender = false
 
