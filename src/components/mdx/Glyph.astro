@@ -4,7 +4,7 @@
  */
 import Icon from '@/components/Icon.astro'
 
-const { name, size } = Astro.props
+const { name, size = 36 } = Astro.props
 ---
 
 <Icon name={name} size={size} class="inline pb-1" />

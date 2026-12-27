@@ -10,10 +10,7 @@ const { items } = Astro.props
 ---
 
 <tab-group class="mt-4 block">
-  <div
-    class="flex gap-2 border-b border-gray-200 pb-px dark:border-neutral-800"
-    role="tablist"
-  >
+  <div class="flex gap-2 border-b border-line pb-px" role="tablist">
     {items.map((item) => (
       <button
         class="aria-selected:border-primary-500 aria-selected:text-primary-500 -mb-0.5 cursor-pointer border-b-2 border-transparent p-2 text-base/5 font-medium not-aria-selected:text-gray-600 dark:not-aria-selected:text-gray-200"

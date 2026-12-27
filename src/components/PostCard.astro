@@ -9,7 +9,7 @@ const { collection, post } = Astro.props
 const { description, tags, title } = post.data
 const id = post.id.split('/').pop()
 const pill =
-  'rounded-full border border-black/10 bg-black/5 px-3 py-1 text-xs !text-gray-600 !no-underline transition-colors hover:border-black/20 hover:bg-black/10 dark:border-white/15 dark:bg-white/10 dark:!text-gray-400 dark:hover:border-white/25 dark:hover:bg-white/15'
+  'rounded-full border border-black/10 bg-black/5 px-3 py-1 text-xs !text-muted !no-underline transition-colors hover:border-black/20 hover:bg-black/10 dark:border-white/15 dark:bg-white/10 dark:hover:border-white/25 dark:hover:bg-white/15'
 ---
 
 <div class="py-4" data-card data-id={id} data-title={title}>
@@ -24,7 +24,7 @@ const pill =
       {title}
     </a>
     <a
-      class="hover:!text-primary-500 ml-1 !text-gray-600 !no-underline opacity-0 transition-opacity group-hover:opacity-100 after:px-1 after:content-['#'] focus-visible:opacity-100 dark:!text-gray-400"
+      class="hover:!text-primary-500 dark:hover:!text-muted ml-1 !text-muted !no-underline opacity-0 transition-opacity group-hover:opacity-100 after:px-1 after:content-['#'] focus-visible:opacity-100"
       href={`#${id}`}
       aria-label="Permalink for this section"
     ></a>

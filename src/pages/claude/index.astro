@@ -68,22 +68,22 @@ const cards = [
       target="_blank"
       rel="noopener noreferrer"
     >
-      Meet Claude{' '}
-      <Icon name="link-arrow" size="1em" class="inline align-baseline" />
+      Meet Claude
+      <Icon name="link-arrow" size="1em" class="ml-1.5 inline align-baseline" />
     </a>
   </LandingHero>
   <Heading
     id="-key-features"
-    class="mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden text-slate-900 dark:text-slate-100"
+    class="mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden text-heading"
   >
     <Icon name="go/GoStar" size={48} class="inline pb-1" />
     Key Features
   </Heading>
   <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
     {cards.map((card) => (
-      <div class="lift flex items-center gap-8 rounded-2xl bg-white px-7 py-6 text-black max-md:flex-col dark:bg-neutral-800 dark:text-white">
+      <div class="lift flex items-center gap-8 rounded-2xl bg-surface px-7 py-6 text-black max-md:flex-col dark:text-white">
         <div class="flex flex-1 flex-col gap-2">
-          <h3 class="text-slate-900 dark:text-slate-100 text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
+          <h3 class="text-heading text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
             {card.title}
           </h3>
           <p class="opacity-80">{card.text}</p>

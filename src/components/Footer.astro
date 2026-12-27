@@ -9,14 +9,14 @@ const { bare, brand, sidebar } = Astro.props
 const year = new Date().getFullYear()
 ---
 
-<div class="bg-gray-100 pb-[env(safe-area-inset-bottom)] dark:bg-neutral-900 print:bg-transparent">
+<div class="bg-panel pb-[env(safe-area-inset-bottom)] dark:bg-panel print:bg-transparent">
   {!sidebar && !bare && (
     <div class="mx-auto flex max-w-(--content-width) px-4 py-2">
       <ThemeSwitch />
     </div>
   )}
-  <hr class="border-gray-200 dark:border-neutral-800" />
-  <footer class="mx-auto flex max-w-(--content-width) justify-center px-6 py-12 text-gray-600 md:justify-start dark:text-gray-400">
+  <hr class="border-line" />
+  <footer class="mx-auto flex max-w-(--content-width) justify-center px-6 py-12 text-muted md:justify-start">
     <div>
       <p class="text-sm font-bold">
         Copyright © <span id="year">{year}</span> {brand}

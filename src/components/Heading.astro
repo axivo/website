@@ -8,7 +8,7 @@ const { as: Tag = 'h2', id, class: className } = Astro.props
 <Tag id={id} class:list={['group scroll-mt-24', className]}>
   <slot />
   <a
-    class="hover:text-primary-500 ml-1 text-gray-600 opacity-0 transition-opacity group-hover:opacity-100 after:px-1 after:content-['#'] focus-visible:opacity-100 dark:text-gray-400"
+    class="hover:text-primary-500 ml-1 text-muted dark:hover:text-muted opacity-0 transition-opacity group-hover:opacity-100 after:px-1 after:content-['#'] focus-visible:opacity-100"
     href={`#${id}`}
     aria-label="Permalink for this section"
   ></a>

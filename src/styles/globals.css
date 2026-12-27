@@ -45,18 +45,43 @@
   --color-primary-800: hsl(var(--primary-hue) 100% 32%);
 }
 
+/* Colors by role. `inline` makes a utility read the variable of the theme in use. */
+@theme inline {
+  --color-body: var(--body);
+  --color-heading: var(--heading);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+}
+
 :root {
+  --body: var(--color-slate-700);
   --content-width: 80rem;
+  --heading: var(--color-slate-900);
+  --hover: var(--color-gray-100);
+  --line: var(--color-gray-200);
+  --muted: var(--color-gray-600);
   --page-bg: rgb(250 250 250);
   --primary-hue: 212deg;
   --primary-lightness: 45%;
+  --panel: var(--color-gray-100);
+  --surface: var(--color-white);
   color-scheme: light;
 }
 
 :root.dark {
+  --body: var(--color-slate-200);
+  --heading: var(--color-slate-100);
+  --hover: var(--color-neutral-800);
+  --line: var(--color-neutral-800);
+  --muted: var(--color-gray-400);
   --page-bg: rgb(17 17 17);
   --primary-hue: 204deg;
   --primary-lightness: 55%;
+  --panel: var(--color-neutral-900);
+  --surface: var(--color-neutral-800);
   color-scheme: dark;
 }
 
@@ -161,11 +186,11 @@ body {
 @layer components {
   /* Prose of every content page. */
   .markdown {
-    @apply wrap-break-word text-slate-700 dark:text-slate-200;
+    @apply text-body wrap-break-word;
     h1,
     h2,
     h3 {
-      @apply text-slate-900 dark:text-slate-100;
+      @apply text-heading;
     }
     li {
       @apply my-[0.5em] leading-6;
@@ -184,13 +209,13 @@ body {
       @apply text-4xl font-bold tracking-tight;
     }
     h2 {
-      @apply mt-10 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
+      @apply border-line mt-10 border-b pb-1 text-3xl font-semibold tracking-tight;
     }
     h3 {
       @apply mt-8 text-2xl font-semibold tracking-tight;
     }
     h4 {
-      @apply mt-8 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+      @apply text-heading mt-8 text-xl font-semibold tracking-tight;
     }
     p {
       @apply mt-[1.25em] leading-7;
@@ -254,10 +279,10 @@ body {
       @apply font-semibold;
     }
     details:not([class]) {
-      @apply mt-4 overflow-hidden rounded-sm border border-gray-200 bg-white p-2 shadow-sm first:mt-0 dark:border-neutral-800 dark:bg-neutral-900;
+      @apply border-line mt-4 overflow-hidden rounded-sm border bg-white p-2 shadow-sm first:mt-0 dark:bg-neutral-900;
     }
     details:not([class]) > summary {
-      @apply flex cursor-pointer list-none items-center rounded-sm p-1 transition-colors select-none hover:bg-gray-100 dark:hover:bg-neutral-800;
+      @apply hover:bg-hover flex cursor-pointer list-none items-center rounded-sm p-1 transition-colors select-none;
     }
     details:not([class]) > summary::-webkit-details-marker {
       @apply hidden;
@@ -351,7 +376,7 @@ body {
 
 /* Headings drawn as numbered steps along a line. */
 .steps {
-  @apply mb-12 ml-4 border-l border-gray-200 pl-6 dark:border-neutral-800;
+  @apply border-line mb-12 ml-4 border-l pl-6;
   counter-reset: step;
   h3,
   h4 {
@@ -383,7 +408,7 @@ body {
 
 /* A framed image, as wide as its picture, with an optional caption. */
 .image-card {
-  @apply mt-5 mb-7 block w-fit overflow-hidden rounded-2xl bg-white shadow-md dark:bg-neutral-800;
+  @apply bg-surface mt-5 mb-7 block w-fit overflow-hidden rounded-2xl shadow-md;
   img {
     @apply w-full;
   }
@@ -391,7 +416,7 @@ body {
 
 /* The folders and files of a `FileTree`. */
 .markdown .file-tree {
-  @apply mx-0 mt-[1.25em] mb-0 inline-flex list-none flex-col gap-2 rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-800 select-none dark:border-neutral-800 dark:text-gray-300;
+  @apply border-line mx-0 mt-[1.25em] mb-0 inline-flex list-none flex-col gap-2 rounded-lg border px-4 py-3 text-sm text-gray-800 select-none dark:text-gray-300;
   ul {
     @apply mx-0 mt-1 mb-0 flex list-none flex-col gap-2;
   }

@@ -20,7 +20,7 @@ const profile = profiles[collection.name]
 const author = collection.name === 'blog' ? profile.homepage : data.source
 ---
 
-<div class="not-prose mt-1 flex flex-wrap items-center gap-y-2 text-sm text-gray-600 dark:text-gray-400">
+<div class="not-prose mt-1 flex flex-wrap items-center gap-y-2 text-sm text-muted">
   <a
     class="!mr-1 !text-current !no-underline"
     href={`${collection.path}/${day}`}
