@@ -15,7 +15,7 @@ interface Props {
 
 const { collection, posts, limit } = Astro.props
 const shown = limit ? posts.slice(0, limit) : posts
-const summary = '!mt-1 text-sm !leading-5 text-muted'
+const summary = 'mt-1 text-sm leading-5 text-muted'
 ---
 
 <post-list class="mb-16 block" data-size={pageSize}>
@@ -30,7 +30,7 @@ const summary = '!mt-1 text-sm !leading-5 text-muted'
   {!limit && posts.length > pageSize && (
     <div class="mt-4 flex items-center justify-between">
       <button
-        class="cta !mt-0 cursor-pointer !px-4 !py-1.5 !text-sm"
+        class="cta mt-0 cursor-pointer px-4 py-1.5 text-sm"
         type="button"
         data-step="-1"
       >
@@ -38,7 +38,7 @@ const summary = '!mt-1 text-sm !leading-5 text-muted'
       </button>
       <span class="text-sm" data-page />
       <button
-        class="cta !mt-0 cursor-pointer !px-4 !py-1.5 !text-sm"
+        class="cta mt-0 cursor-pointer px-4 py-1.5 text-sm"
         type="button"
         data-step="1"
       >

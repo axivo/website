@@ -404,6 +404,7 @@ Declared in `cloudflare.config.ts`:
 - A color with a role takes its role name: `body`, `heading`, `muted`, `line`, `panel`, `surface`, `hover` (`text-muted`, `border-line`, `bg-surface`). Each is declared once for both themes in `src/styles/globals.css`, so it takes no `dark:` partner
 - A color without a role uses Tailwind's default palette
 - A class string of 8 utilities or more, or one repeated across files, becomes a named `@apply` class in `src/styles/`
+- No `!` on utilities: custom classes live in `@layer components`, so a utility already wins over them
 - Theme colors `primary-100`, `primary-500` and `primary-800` and the fonts are declared in `@theme` of `src/styles/globals.css`
 - Raw `var(...)` only when a utility cannot express it — `color-mix()`, gradient stops, third-party variables (`--docsearch-*`, `--media-*`, `--alert-color`)
 - Dark mode uses the `.dark` class through `@custom-variant dark`

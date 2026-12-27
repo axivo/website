@@ -21,10 +21,7 @@ const author = collection.name === 'blog' ? profile.homepage : data.source
 ---
 
 <div class="not-prose mt-1 flex flex-wrap items-center gap-y-2 text-sm text-muted">
-  <a
-    class="!mr-1 !text-current !no-underline"
-    href={`${collection.path}/${day}`}
-  >
+  <a class="mr-1 text-current no-underline" href={`${collection.path}/${day}`}>
     {formatDate(day)}
   </a>
   <span class="mr-1">•</span>
@@ -33,13 +30,13 @@ const author = collection.name === 'blog' ? profile.homepage : data.source
   </span>
   <span class="mx-1">—</span>
   <a
-    class="inline-flex items-center !text-current !no-underline after:!content-none"
+    class="inline-flex items-center text-current no-underline after:content-none"
     href={author}
     target="_blank"
     rel="noopener noreferrer"
   >
     <img
-      class="!m-0 !mr-1.5 rounded-full"
+      class="m-0 mr-1.5 rounded-full"
       src={profile.avatar}
       alt={data.author}
       width="16"

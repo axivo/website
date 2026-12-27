@@ -14,12 +14,12 @@ const id = slug(title)
   style={style}
 >
   <h3
-    class="!m-0 !border-none !text-[1.125rem] leading-tight font-semibold !tracking-[-1px]"
+    class="m-0 border-none text-[1.125rem] leading-tight font-semibold tracking-[-1px]"
     id={id}
   >
     {title}
   </h3>
-  <div class="text-xs leading-5 opacity-80 [&_p]:!m-0 [&_p]:!leading-5">
+  <div class="text-xs leading-5 opacity-80 [&_p]:m-0 [&_p]:leading-5">
     <slot />
   </div>
   {image && (
