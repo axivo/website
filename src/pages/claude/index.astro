@@ -63,7 +63,7 @@ const cards = [
       Get Started <span>→</span>
     </a>
     <a
-      class="text-primary-500 mt-[1.25em] ml-4 inline-block underline decoration-from-font [text-underline-position:from-font] hover:no-underline md:ml-8"
+      class="cta-link"
       href="https://claude.com/product/overview"
       target="_blank"
       rel="noopener noreferrer"
@@ -72,20 +72,15 @@ const cards = [
       <Icon name="link-arrow" size="1em" class="ml-1.5 inline align-baseline" />
     </a>
   </LandingHero>
-  <Heading
-    id="-key-features"
-    class="mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden text-heading"
-  >
+  <Heading id="-key-features" class="landing-title">
     <Icon name="go/GoStar" size={48} class="inline pb-1" />
     Key Features
   </Heading>
-  <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+  <div class="plain-features landing-grid">
     {cards.map((card) => (
-      <div class="lift flex items-center gap-8 rounded-2xl bg-surface px-7 py-6 text-black max-md:flex-col dark:text-white">
+      <div class="landing-card lift flex items-center gap-8 max-md:flex-col">
         <div class="flex flex-1 flex-col gap-2">
-          <h3 class="text-heading text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]">
-            {card.title}
-          </h3>
+          <h3 class="landing-card-title">{card.title}</h3>
           <p class="opacity-80">{card.text}</p>
         </div>
         <div class="-mr-2 w-32 shrink-0">

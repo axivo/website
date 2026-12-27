@@ -184,6 +184,28 @@ body {
     }
   }
 
+  /* Banner, section titles and cards of the landing pages. */
+  .landing-hero-title {
+    @apply inline-flex bg-[linear-gradient(146deg,#000,#757a7d)] bg-clip-text text-5xl leading-tight font-bold tracking-[-2px] text-transparent md:text-[clamp(2.5rem,8vw,4rem)] dark:bg-[linear-gradient(146deg,#fff,#757a7d)];
+  }
+  .landing-hero-text {
+    @apply flex flex-wrap items-center justify-center text-lg leading-normal md:justify-start md:text-[clamp(1.2rem,3vw,1.4rem)] [&>p]:w-full;
+  }
+  .cta-link {
+    @apply text-primary-500 mt-[1.25em] ml-4 inline-block underline decoration-from-font [text-underline-position:from-font] hover:no-underline md:ml-8;
+  }
+  .landing-title {
+    @apply text-heading mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden;
+  }
+  .landing-grid {
+    @apply my-8 grid grid-cols-1 gap-8 md:grid-cols-2;
+  }
+  .landing-card {
+    @apply bg-surface rounded-2xl px-7 py-6 text-black dark:text-white;
+  }
+  .landing-card-title {
+    @apply text-heading text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px];
+  }
   /* Prose of every content page. */
   .markdown {
     @apply text-body wrap-break-word;
