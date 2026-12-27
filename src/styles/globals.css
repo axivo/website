@@ -282,6 +282,10 @@ body {
         @apply block text-xs;
       }
     }
+    /* Code sits as close to the sentence that introduces it as a list does. */
+    p + pre {
+      @apply mt-2;
+    }
     pre.wrap {
       @apply wrap-break-word whitespace-pre-wrap;
     }
