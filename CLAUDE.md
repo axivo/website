@@ -213,6 +213,18 @@ A typical request traces this path:
 - Without them, it serves plain HTTP on the LAN IP
 - The bucket is simulated locally. `CONTENT_SOURCE=remote` first copies the real entries into it, reading only; without it the bucket keeps what is there
 
+### Looking at the Site
+
+Screenshots come from WebKit, driven by `playwright-core` in `.claude/playwright/`. The folder is ignored by git and never part of the site's install. Safari and the running preview stay the collaborator's.
+
+Run in `.claude/playwright/`, with `PLAYWRIGHT_BROWSERS_PATH=$PWD/browsers`. `<assets>` is `.cloudflare/output/v1/workers/default/assets` of a build made by `npx astro build`, in a copy of the repository while the preview runs.
+
+- Setup: `npm install playwright-core && npx playwright-core install webkit`
+- Screenshots: `node shot.mjs <assets> name=/path`, saved to `shots/` in both themes at 1280×800
+- Hover: `node hover.mjs <before assets> <after assets>` compares two builds
+
+A screenshot is still, so a hover or an open menu needs its own check. Share a picture with a peer as its full local path, and attach it in Slack only when the collaborator wants to see it there. Blog and reflections pages need the Worker and the bucket, so a static build does not show them.
+
 ### Deploy
 
 Workers Builds, project `website`: build `npm run build` (tests, format and type check, then `cf build`), deploy `npm run deploy`, branch previews `npx cf previews deploy`. The `axivo.com` domain is set in the dashboard, not in `cloudflare.config.ts`.
