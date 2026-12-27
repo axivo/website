@@ -19,34 +19,6 @@
   "packageRules": [
     {
       "enabled": false,
-      "matchManagers": [
-        "npm"
-      ],
-      "matchUpdateTypes": [
-        "patch"
-      ]
-    },
-    {
-      "enabled": true,
-      "matchManagers": [
-        "npm"
-      ],
-      "matchPackageNames": [
-        "@astrojs/**",
-        "astro"
-      ],
-      "matchUpdateTypes": [
-        "patch"
-      ]
-    },
-    {
-      "matchDepNames": [
-        "node"
-      ],
-      "rangeStrategy": "replace"
-    },
-    {
-      "enabled": false,
       "matchDepNames": [
         "node"
       ],
@@ -54,11 +26,17 @@
         "minor",
         "patch"
       ]
+    },
+    {
+      "allowedVersions": "<7",
+      "matchDepNames": [
+        "typescript"
+      ]
     }
   ],
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
-  "rangeStrategy": "bump",
+  "rangeStrategy": "replace",
   "semanticCommits": "enabled",
   "separateMajorMinor": false,
   "separateMinorPatch": false
