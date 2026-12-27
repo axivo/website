@@ -119,21 +119,22 @@ Check these still hold before changing how entries are rendered, cached or publi
     │   ├── Base.astro                      HTML shell shared by every section
     │   └── Docs.astro                      Documentation page: sidebar, content and table of contents
     ├── lib/
-    │   ├── bucket.js                       Access to the simulated R2 bucket from Node
+    │   ├── build/                          Code Node runs: the build, the scripts and the preview
+    │   │   ├── bucket.js                   Access to the simulated R2 bucket from Node
+    │   │   ├── git.js                      Last commit date of each content file, read at build time
+    │   │   ├── highlight.js                Highlights the code of an entry when its list is written, so the Worker never loads Shiki
+    │   │   ├── local.js                    Local access over HTTPS on the LAN
+    │   │   ├── manifest.js                 The entry lists `/metadata` answers from
+    │   │   ├── mirror.js                   Copies the entries and manifests of one bucket into another
+    │   │   └── remote.js                   Read access to the real R2 bucket through its S3 API
     │   ├── cache.js                        Page caches of the Worker: this location's cache, then KV, then a render
     │   ├── card.js                         Layout of the social card drawn by the /og route
     │   ├── entries.js                      Dated entries as the Worker reads them: the list from its manifest in R2, and one body at a time
-    │   ├── git.js                          Last commit date of each content file, read at build time
-    │   ├── highlight.js                    Highlights the code of an entry when its list is written, so the Worker never loads Shiki
     │   ├── jsx.js                          Reads the components written in an R2 entry
-    │   ├── local.js                        Local access over HTTPS on the LAN
-    │   ├── manifest.js                     The entry lists `/metadata` answers from
     │   ├── markdown.js                     Turns the Markdown of an R2 entry into a syntax tree, with the plugins the site's own pages compile with
-    │   ├── mirror.js                       Copies the entries and manifests of one bucket into another
     │   ├── nodes.js                        Finds and replaces the parts of an entry's syntax tree
     │   ├── policy.js                       Headers of server answers: cache by status, and no indexing away from the production host
     │   ├── posts.js                        Dated entries: order, dates, tags, related picks and routes
-    │   ├── remote.js                       Read access to the real R2 bucket through its S3 API
     │   ├── routes.js                       Every page the site lists for crawlers, with its title, description and last change
     │   ├── schema.js                       Schema.org data for the home page and dated entries
     │   ├── sitemap.js                      Sitemap documents
@@ -294,7 +295,7 @@ The dynamic path relies on four pieces:
 - `src/lib/nodes.js` — gives headings the addresses Astro gives them, and puts the stored highlighting in place; a count that differs from the code found leaves the code plain
 - `src/components/EntryNode.astro` — walks the tree, writes plain HTML as is and renders components from the map
   - A component the site lacks shows its content and logs a warning
-- `src/lib/highlight.js` — Shiki at manifest time, under Node
+- `src/lib/build/highlight.js` — Shiki at manifest time, under Node
 
 ### Components
 

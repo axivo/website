@@ -12,7 +12,7 @@ import {
   ListObjectsV2Command,
   S3Client
 } from '@aws-sdk/client-s3'
-import worker from '../../cloudflare.config.ts'
+import worker from '../../../cloudflare.config.ts'
 
 const variables = ['R2_ACCESS_KEY_ID', 'R2_ENDPOINT', 'R2_SECRET_ACCESS_KEY']
 

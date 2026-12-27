@@ -4,7 +4,7 @@
  * Each record holds an entry's custom metadata. Highlighted code is stored here, so the Worker does not highlight.
  */
 
-import { metadata } from '../config/site.js'
+import { metadata } from '../../config/site.js'
 import { highlight } from './highlight.js'
 
 const batch = 20

@@ -7,7 +7,7 @@
 
 import { existsSync, readFileSync } from 'node:fs'
 import { networkInterfaces } from 'node:os'
-import { cloudflare, domain } from '../config/global.js'
+import { cloudflare, domain } from '../../config/global.js'
 
 /**
  * Detects the primary LAN IPv4 address by walking network interfaces and

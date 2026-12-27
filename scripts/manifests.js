@@ -9,8 +9,8 @@
 import { PutObjectCommand } from '@aws-sdk/client-s3'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import { writeManifests } from '../src/lib/manifest.js'
-import { withRemoteBucket } from '../src/lib/remote.js'
+import { writeManifests } from '../src/lib/build/manifest.js'
+import { withRemoteBucket } from '../src/lib/build/remote.js'
 
 const folder = './.r2/dry-run'
 const write = process.argv.includes('--write')

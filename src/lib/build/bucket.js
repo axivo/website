@@ -6,7 +6,7 @@
  */
 
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare'
-import worker from '../../cloudflare.config.ts'
+import worker from '../../../cloudflare.config.ts'
 
 let queue = Promise.resolve()
 

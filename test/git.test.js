@@ -14,7 +14,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { getTimestamps } from '../src/lib/git.js'
+import { getTimestamps } from '../src/lib/build/git.js'
 
 test('a shallow clone is completed before dates are read', () => {
   const root = mkdtempSync(join(tmpdir(), 'git-'))

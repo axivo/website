@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { writeManifests } from '../src/lib/manifest.js'
+import { writeManifests } from '../src/lib/build/manifest.js'
 
 test('entries are written oldest first and empty lists are skipped', async () => {
   const entries = {

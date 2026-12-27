@@ -4,10 +4,10 @@
  */
 import { rehypeShiki } from '@astrojs/markdown-remark'
 import { toHtml } from 'hast-util-to-html'
-import { darkTheme, lightTheme } from '../components/code-theme.js'
-import { rehypeInlineCode } from '../plugins/code.js'
-import { toBody, toHast } from './markdown.js'
-import { findCode } from './nodes.js'
+import { darkTheme, lightTheme } from '../../components/code-theme.js'
+import { rehypeInlineCode } from '../../plugins/code.js'
+import { toBody, toHast } from '../markdown.js'
+import { findCode } from '../nodes.js'
 
 const config = {
   defaultColor: false,
