@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { mirror } from '../src/lib/build/mirror.js'
+import { mirror } from '../../../src/lib/build/mirror.js'
 
 /**
  * Builds the read side of a bucket. It has no way to write.

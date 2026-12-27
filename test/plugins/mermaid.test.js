@@ -7,8 +7,8 @@ import remarkMdx from 'remark-mdx'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
-import { remarkMermaid } from '../src/plugins/mermaid.js'
-import { remarkQuotes } from '../src/plugins/quotes.js'
+import { remarkMermaid } from '../../src/plugins/mermaid.js'
+import { remarkQuotes } from '../../src/plugins/quotes.js'
 
 const source = 'flowchart LR\n  A["One"] --> B\n  B ->> C'
 

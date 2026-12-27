@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { startLog } from '../scripts/log.js'
+import { startLog } from '../../scripts/log.js'
 
 test('output reaches the log without colors or secrets', () => {
   const folder = mkdtempSync(join(tmpdir(), 'log-'))

@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { toPlain } from '../src/lib/text.js'
+import { toPlain } from '../../src/lib/text.js'
 
 test('marks are removed and identifiers kept', () => {
   assert.equal(

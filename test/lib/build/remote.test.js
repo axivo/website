@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { test } from 'node:test'
-import { withRemoteBucket } from '../src/lib/build/remote.js'
+import { withRemoteBucket } from '../../../src/lib/build/remote.js'
 
 const listing = `<?xml version="1.0"?><ListBucketResult>
 <IsTruncated>false</IsTruncated>

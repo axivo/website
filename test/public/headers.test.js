@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
 const read = (name) =>
-  readFileSync(new URL(`../public/${name}`, import.meta.url), 'utf8')
+  readFileSync(new URL(`../../public/${name}`, import.meta.url), 'utf8')
 
 test('a redirect below a section has its own cache time', () => {
   const headers = read('_headers')

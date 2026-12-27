@@ -37,7 +37,7 @@ Check these still hold before changing how entries are rendered, cached or publi
 ├── astro.config.mjs                        Astro configuration, Markdown plugins, BUILD_ID, local HTTPS
 ├── cloudflare.config.ts                    Worker name, entry point and bindings (R2, KV, assets)
 ├── package.json                            npm scripts (build, check, deploy, manifests, preview, purge, test)
-├── test/                                   Tests run by `npm test`
+├── test/                                   Tests run by `npm test`, in folders that mirror the source
 ├── tsconfig.json                           TypeScript settings and the `@/` alias
 ├── public/
 │   ├── _headers                            Cache rules of static files
@@ -270,7 +270,7 @@ The Worker is the authoritative source for cache policy of its answers, and `pub
 - Unknown URLs answer a real 404 with the not-found page
   - Moved URLs redirect by rule: `public/_redirects`, and old `year/month/slug` entry addresses in `getPage` of `src/lib/content/posts.js`
   - Folders without an index page redirect to their section page
-- A redirect below `/claude` or `/k3s-cluster` needs its own rule in `public/_headers`, or it is kept a year like a page; `test/headers.test.js` checks this
+- A redirect below `/claude` or `/k3s-cluster` needs its own rule in `public/_headers`, or it is kept a year like a page; `test/public/headers.test.js` checks this
 - Any host other than `axivo.com` answers `x-robots-tag: noindex`
 
 ### Rendering

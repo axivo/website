@@ -3,8 +3,8 @@
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { toHast } from '../src/lib/content/markdown.js'
-import { getComponent, toProps } from '../src/lib/content/jsx.js'
+import { toHast } from '../../../src/lib/content/markdown.js'
+import { getComponent, toProps } from '../../../src/lib/content/jsx.js'
 
 test('members are found, inherited names are not', () => {
   const Tab = () => {}

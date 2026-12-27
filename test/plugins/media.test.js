@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { rehypeLinks } from '../src/plugins/media.js'
+import { rehypeLinks } from '../../src/plugins/media.js'
 
 /**
  * Runs the plugin over one link.

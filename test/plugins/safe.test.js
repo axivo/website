@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { test } from 'node:test'
 import { compile } from '@mdx-js/mdx'
-import { remarkSafe } from '../src/plugins/safe.js'
+import { remarkSafe } from '../../src/plugins/safe.js'
 
 const allowed = [
   'plain {/* a note */}',

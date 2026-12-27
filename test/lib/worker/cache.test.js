@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { serve } from '../src/lib/worker/cache.js'
+import { serve } from '../../../src/lib/worker/cache.js'
 
 /**
  * Builds caches in memory around a render that counts its calls.
