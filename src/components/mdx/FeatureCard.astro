@@ -9,10 +9,7 @@ const { title, href, image, style, styleContainer } = Astro.props
 const id = slug(title)
 ---
 
-<div
-  class="relative flex flex-col gap-2 lift overflow-hidden rounded-2xl bg-surface px-7 py-6 text-black dark:text-white"
-  style={style}
->
+<div class="feature-card lift" style={style}>
   <h3
     class="m-0 border-none text-[1.125rem] leading-tight font-semibold tracking-[-1px]"
     id={id}
