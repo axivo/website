@@ -229,6 +229,10 @@ body {
   .sidebar-link {
     @apply aria-[current]:bg-primary-100 aria-[current]:text-primary-800 dark:aria-[current]:bg-primary-500/10 dark:aria-[current]:text-primary-500 hover:bg-hover block rounded-sm px-2 py-1.5 text-gray-600 hover:text-gray-900 aria-[current]:font-semibold dark:text-neutral-400 dark:hover:text-gray-50;
   }
+  /* Tag links. Colour and underline stay on the element, over prose links. */
+  .pill {
+    @apply rounded-full border border-black/10 bg-black/5 px-3 py-1 dark:border-white/15 dark:bg-white/10;
+  }
   /* Prose of every content page. */
   .markdown {
     @apply text-body wrap-break-word;
