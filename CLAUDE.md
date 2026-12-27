@@ -215,11 +215,11 @@ A typical request traces this path:
 
 ### Looking at the Site
 
-Screenshots come from WebKit, driven by `playwright-core` in `.claude/playwright/`. The folder is ignored by git and never part of the site's install. Safari and the running preview stay the collaborator's.
+Screenshots come from WebKit, driven by `playwright-core` in `.claude/playwright/`. The folder is ignored by git and never part of the site's install, so a new clone has neither the folder nor its scripts, `shot.mjs` and `hover.mjs`. Safari and the running preview stay the collaborator's.
 
 Run in `.claude/playwright/`, with `PLAYWRIGHT_BROWSERS_PATH=$PWD/browsers`. `<assets>` is `.cloudflare/output/v1/workers/default/assets` of a build made by `npx astro build`, in a copy of the repository while the preview runs.
 
-- Setup: `npm install playwright-core && npx playwright-core install webkit`
+- Setup: `npm init -y && npm install playwright-core && npx playwright-core install webkit`, where `npm init` keeps npm from installing into the site above
 - Screenshots: `node shot.mjs <assets> name=/path`, saved to `shots/` in both themes at 1280×800
 - Hover: `node hover.mjs <before assets> <after assets>` compares two builds
 
