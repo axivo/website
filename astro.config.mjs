@@ -20,14 +20,14 @@ import mdx from '@astrojs/mdx'
 import { defineConfig } from 'astro/config'
 import { darkTheme, lightTheme } from './src/components/code-theme.js'
 import { domain } from './src/config/global.js'
-import { getTimestamps } from './src/lib/git.js'
+import { getTimestamps } from './src/lib/build/git.js'
 import { rehypeInlineCode } from './src/plugins/code.js'
 import { remarkAlerts } from './src/plugins/alerts.js'
 import { remarkMermaid } from './src/plugins/mermaid.js'
 import { remarkQuotes } from './src/plugins/quotes.js'
 import { rehypeLinks, remarkMedia } from './src/plugins/media.js'
 import { remarkSafe } from './src/plugins/safe.js'
-import { getLocalAccess } from './src/lib/local.js'
+import { getLocalAccess } from './src/lib/build/local.js'
 
 const local = getLocalAccess()
 

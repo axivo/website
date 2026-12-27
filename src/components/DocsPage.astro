@@ -5,7 +5,7 @@
 import { getCollection, render } from 'astro:content'
 import { components } from '@/components/mdx/index.js'
 import Docs from '@/layouts/Docs.astro'
-import { stripModules } from '@/lib/markdown.js'
+import { stripModules } from '@/lib/content/markdown.js'
 import { buildTree, findTrail } from '@/lib/tree.js'
 
 import type { CollectionEntry } from 'astro:content'

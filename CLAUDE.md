@@ -32,143 +32,30 @@ Check these still hold before changing how entries are rendered, cached or publi
 
 ### Directory Tree
 
+Each source file says what it does in its `@fileoverview`.
+
 ```
 .
-├── astro.config.mjs                        Astro configuration, Markdown plugins, BUILD_ID, local HTTPS
-├── cloudflare.config.ts                    Worker name, entry point and bindings (R2, KV, assets)
-├── package.json                            npm scripts (build, check, deploy, manifests, preview, purge, test)
-├── test/                                   Tests run by `npm test`
-├── tsconfig.json                           TypeScript settings and the `@/` alias
-├── public/
-│   ├── _headers                            Cache rules of static files
-│   └── _redirects                          Moved addresses
-├── scripts/
-│   ├── log.js                              Copies what the preview prints into a log file
-│   ├── manifests.js                        Writes the metadata manifests to the real bucket
-│   ├── parity.js                           Compares two deployments of the site, address by address
-│   ├── preview.js                          Preview script for local LAN-accessible HTTPS server
-│   ├── purge.js                            Purges the site's pages after a deploy, so year long pages of the previous build are not served
-│   └── seed.js                             Loads a folder of entries into the local R2 bucket, run by hand
+├── astro.config.mjs        Astro configuration, Markdown plugins, BUILD_ID, local HTTPS
+├── cloudflare.config.ts    Worker name, entry point and bindings (R2, KV, assets)
+├── public/                 Static files, their cache rules (_headers) and moved addresses (_redirects)
+├── scripts/                Deploy and preview steps; `seed.js` loads a folder of entries into the local bucket by hand
+├── test/                   Tests run by `npm test`, in folders that mirror the source
 └── src/
-    ├── assets/fonts/                       Fonts of the site and the social card
-    ├── assets/icons/                       Every icon, one SVG file each; `Icon.astro` finds them by name
-    ├── content.config.js                   Collections of the pages built ahead of time
-    ├── env.d.ts                            Declarations for imports that ship no types
-    ├── types.d.ts                          Shapes of the data passed between pages, components and libraries
-    ├── content/                            MDX content: claude/, k3s-cluster/, pages/ (collection front pages)
-    ├── middleware.js                       Applies the site's header policy to server answers
-    ├── worker.js                           Worker entry: the Astro handler behind the page caches
-    ├── components/
-    │   ├── Breadcrumbs.astro               Bar below the navbar with the page path and the Explore menu
-    │   ├── CodeTools.astro                 Copy and word wrap buttons on code blocks
-    │   ├── Description.astro               An entry description with its Markdown drawn
-    │   ├── Diagrams.astro                  Draws the Mermaid blocks of a page
-    │   ├── DocsPage.astro                  A content entry rendered with its section's sidebar and path
-    │   ├── DrawerTree.astro                Expandable tree of the phone menu: a section's tabs inside a section, the whole site elsewhere
-    │   ├── EntryNode.astro                 Renders one node of an R2 entry with the components the site's own pages use
-    │   ├── Footer.astro                    Site footer with the theme switch, copyright and trademark notice
-    │   ├── Heading.astro                   Section heading with a permalink
-    │   ├── Icon.astro                      Inline SVG icon by name
-    │   ├── LandingCard.astro               Feature card for landing pages
-    │   ├── LandingHero.astro               Landing page banner
-    │   ├── Meta.astro                      Date, time and author line of an entry
-    │   ├── Navbar.astro                    Sticky top bar with the logo, the menus and the project link
-    │   ├── Pager.astro                     Links to the pages before and after this one, in sidebar order
-    │   ├── PostCard.astro                  One entry in a list
-    │   ├── PostList.astro                  Entry cards with a count and, past one page, paging
-    │   ├── PostRoute.astro                 Every page of a dated collection: front, date index, entry, tag index and tag
-    │   ├── RelatedPosts.astro              Cards of related entries below an entry
-    │   ├── Search.astro                    Algolia DocSearch, scoped to the current section
-    │   ├── Sidebar.astro                   Section sidebar
-    │   ├── ThemeSwitch.astro               Light, dark or system theme selector
-    │   ├── code-theme.js                   Code colors of both themes
-    │   ├── menu.js                         Looks of the drop down menus
-    │   └── mdx/
-    │       ├── Bleed.astro                 Block wider than the text around it
-    │       ├── Button.astro                Button on its own line
-    │       ├── Callout.astro               Quote and alert boxes with an optional attribution
-    │       ├── CardGrid.astro              Two column grid of feature cards inside a page
-    │       ├── Cards.astro                 Grid of linked cards
-    │       ├── Collapse.astro              Content shown only when open
-    │       ├── FeatureCard.astro           Linked card inside a content page
-    │       ├── File.astro                  One file of a file tree
-    │       ├── FileTree.astro              File tree frame
-    │       ├── Folder.astro                One folder or file of a file tree
-    │       ├── Glyph.astro                 Icon inside a content heading
-    │       ├── H2.astro                    Level two content heading with a permalink
-    │       ├── H3.astro                    Level three content heading with a permalink
-    │       ├── H4.astro                    Level four content heading with a permalink
-    │       ├── Hero.astro                  Text beside a theme-aware image, inside a content page
-    │       ├── Image.astro                 Theme-aware image with an optional card frame
-    │       ├── LinkCard.astro              One linked card of a grid
-    │       ├── Steps.astro                 Headings shown as numbered or bulleted steps
-    │       ├── Tab.astro                   One panel of a tab group
-    │       ├── Tabs.astro                  Tab group
-    │       ├── Var.astro                   Inline variable shown as code, link or both
-    │       ├── Video.astro                 Video, audio, YouTube or Vimeo player
-    │       └── index.js                    Components available to every MDX page
-    ├── config/
-    │   ├── claude.js                       Variables of the Claude section
-    │   ├── cluster.js                      Variables of the K3s Cluster section
-    │   ├── global.js                       Global configuration variables
-    │   ├── menu.js                         Navbar entries shared by every section
-    │   ├── pages.js                        Landing pages that are not content entries
-    │   ├── posts.js                        The dated collections and the sections that hold them
-    │   └── site.js                         Site identity shared by the layout and its components
-    ├── layouts/
-    │   ├── Base.astro                      HTML shell shared by every section
-    │   └── Docs.astro                      Documentation page: sidebar, content and table of contents
+    ├── assets/             Fonts, and every icon as one SVG file each
+    ├── components/         Frame of the site; `mdx/` holds the components MDX pages use
+    ├── config/             Sections, collections, menus and site identity
+    ├── content/            MDX content: claude/, k3s-cluster/, pages/ (collection front pages)
+    ├── layouts/            HTML shell and documentation page
     ├── lib/
-    │   ├── bucket.js                       Access to the simulated R2 bucket from Node
-    │   ├── cache.js                        Page caches of the Worker: this location's cache, then KV, then a render
-    │   ├── card.js                         Layout of the social card drawn by the /og route
-    │   ├── entries.js                      Dated entries as the Worker reads them: the list from its manifest in R2, and one body at a time
-    │   ├── git.js                          Last commit date of each content file, read at build time
-    │   ├── highlight.js                    Highlights the code of an entry when its list is written, so the Worker never loads Shiki
-    │   ├── jsx.js                          Reads the components written in an R2 entry
-    │   ├── local.js                        Local access over HTTPS on the LAN
-    │   ├── manifest.js                     The entry lists `/metadata` answers from
-    │   ├── markdown.js                     Turns the Markdown of an R2 entry into a syntax tree, with the plugins the site's own pages compile with
-    │   ├── mirror.js                       Copies the entries and manifests of one bucket into another
-    │   ├── nodes.js                        Finds and replaces the parts of an entry's syntax tree
-    │   ├── policy.js                       Headers of server answers: cache by status, and no indexing away from the production host
-    │   ├── posts.js                        Dated entries: order, dates, tags, related picks and routes
-    │   ├── remote.js                       Read access to the real R2 bucket through its S3 API
-    │   ├── routes.js                       Every page the site lists for crawlers, with its title, description and last change
-    │   ├── schema.js                       Schema.org data for the home page and dated entries
-    │   ├── sitemap.js                      Sitemap documents
-    │   ├── text.js                         Plain text for tags and lists that don't draw markdown
-    │   └── tree.js                         Builds the sidebar tree of a section from its entries
-    ├── pages/
-    │   ├── 404.astro                       Page of an unknown address
-    │   ├── index.astro                     Home page
-    │   ├── llms.txt.js                     The llms.txt index for AI readers
-    │   ├── metadata.js                     R2 metadata API endpoint
-    │   ├── og.js                           Social card image of a page, from its title and description
-    │   ├── sitemap.xml.js                  Sitemap of the whole site
-    │   ├── blog/
-    │   │   └── [...path].astro             Pages of the blog, rendered when asked for
-    │   ├── claude/
-    │   │   ├── [...slug].astro             Documentation pages of the Claude section
-    │   │   ├── index.astro                 Landing page of the Claude section
-    │   │   ├── sitemap.xml.js              Sitemap of the Claude section
-    │   │   └── reflections/
-    │   │       └── [...path].astro         Pages of the reflections, rendered when asked for
-    │   └── k3s-cluster/
-    │       ├── [...slug].astro             Documentation pages of the K3s Cluster section
-    │       └── index.astro                 Landing page of the K3s Cluster section
-    ├── plugins/
-    │   ├── alerts.js                       Remark plugin for GitHub style alerts in blockquotes
-    │   ├── code.js                         Inline code that carries a language hint
-    │   ├── hint.js                         The language hint that ends inline code
-    │   ├── media.js                        Serves the media of R2 entries from the CDN, and opens links that leave the site in a new tab
-    │   ├── mermaid.js                      Remark plugin that hands Mermaid blocks to the browser
-    │   ├── own.js                          Tells the content of this repository from R2 entries
-    │   ├── quotes.js                       Curly quotes for the pages of this repository
-    │   └── safe.js                         Keeps code out of entries that come from R2
-    └── styles/
-        ├── globals.css                     Tailwind entry, theme, fonts and page styles
-        └── search.css                      DocSearch colors and frame, following the site theme
+    │   ├── build/          Code Node runs: the build, the scripts and the preview
+    │   ├── content/        Dated entries: reading, parsing and ordering them
+    │   └── worker/         Code that answers requests: caches, headers and site documents
+    ├── pages/              Routes
+    ├── plugins/            Markdown and HTML plugins of both render paths
+    ├── styles/             Tailwind entry, theme and page styles
+    ├── middleware.js       Applies the header policy to server answers
+    └── worker.js           Worker entry: the Astro handler behind the page caches
 ```
 
 ### Scripts
@@ -177,9 +64,8 @@ Check these still hold before changing how entries are rendered, cached or publi
   - `manifests.js --write` writes the metadata manifests to the live bucket
   - `cf deploy --prebuilt` ships the built Worker
   - `purge.js` purges the site's host from the zone cache; a failed purge fails the build, after the deploy happened
+- `npm run format` — Prettier on the whole repository, run it before committing files outside `src/`, `scripts/` and `test/`
 - `npm run manifests` — dry run, saved under `.r2/dry-run/`. `--write` writes them
-- `npm run parity -- <reference> <candidate>` — compares status, redirect and cache header of every sitemap address; `--shapes` compares icons, `--styles` computed styles (needs `playwright-core` and a Chromium, its path in `CHROMIUM_PATH` when not the default one)
-  - `<site> --save <file>` keeps a snapshot, `<site> --against <file>` compares with it, to guard icons and styles in later releases
 - `npm run preview` — see Preview below
 - `npm test` — tests
 - `npm run check` — Prettier formatting of `src/`, `scripts/` and `test/`, then `astro check`, the types of every `.astro` and TypeScript file
@@ -234,7 +120,7 @@ Four layers, each with a distinct purpose. Listed in order of how a request enco
   - Cache Rule expression matches `axivo.com`; its `/_next`, `/__internal` and `?_rsc=` exclusions belong to the previous site and match nothing now
   - Edge TTL set to "Use cache-control header if present" — the rule trusts the Worker's emitted cache-control as the policy, rather than overriding it from the dashboard
   - On hit, the Worker is not invoked and the CDN responds directly — the dominant path for warm sitemap traffic
-- `caches.default` — managed by `src/lib/cache.js`
+- `caches.default` — managed by `src/lib/worker/cache.js`
   - Per-PoP cache inside the Worker, used when the zone CDN didn't already have an answer
   - Cache keys include `BUILD_ID` so deploys invalidate naturally
 - KV — the `PAGE_CACHE` binding, same module
@@ -242,7 +128,7 @@ Four layers, each with a distinct purpose. Listed in order of how a request enco
   - Only found pages without a query are stored: unknown or made up addresses would otherwise fill it
   - A failing KV costs a render, never an error
   - KV was chosen over R2 after measurement showed 2-4x faster reads for our workload
-- In-isolate memoization — `getPosts` in `src/lib/entries.js`
+- In-isolate memoization — `getPosts` in `src/lib/content/entries.js`
   - Reads each manifest once per isolate, keyed by R2 object key
   - Concurrent renders share one R2 call
   - Rejected promises are evicted so a transient failure doesn't poison the isolate
@@ -256,7 +142,7 @@ Content sizes and cost economics come from Cloudflare's zero-egress R2 pricing: 
 The Worker is the authoritative source for cache policy of its answers, and `public/_headers` for static files. The zone CDN trusts whatever `cache-control` header it receives.
 
 - Pages — server answers without a policy of their own get `public, s-maxage=31536000, stale-while-revalidate=2592000`, static pages get the same from `_headers`, and `/_astro/*` files are immutable
-- Status table in `src/lib/policy.js`
+- Status table in `src/lib/worker/policy.js`
   - 60s for 404/410, 24h for 301/307/308, no-store for 302, 15s for 500 and 504, 30s for 502 and 503
   - An answer that says `no-store|no-cache|private` keeps saying so
 - No `Vary` rewrite — the previous site needed one for its RSC variants; Astro answers one variant per address, so there is nothing to normalize
@@ -264,9 +150,9 @@ The Worker is the authoritative source for cache policy of its answers, and `pub
 - `/metadata` — only the `output=tags` response is cached, for a day, and only when the manifest exists. Lists and single entries are read fresh
 - HEAD as GET — HEAD shares the cache entry of GET and drops the body, so monitoring and health checks see consistent latency
 - Unknown URLs answer a real 404 with the not-found page
-  - Moved URLs redirect by rule: `public/_redirects`, and old `year/month/slug` entry addresses in `getPage` of `src/lib/posts.js`
+  - Moved URLs redirect by rule: `public/_redirects`, and old `year/month/slug` entry addresses in `getPage` of `src/lib/content/posts.js`
   - Folders without an index page redirect to their section page
-- A redirect below `/claude` or `/k3s-cluster` needs its own rule in `public/_headers`, or it is kept a year like a page; `test/headers.test.js` checks this
+- A redirect below `/claude` or `/k3s-cluster` needs its own rule in `public/_headers`, or it is kept a year like a page; `test/public/headers.test.js` checks this
 - Any host other than `axivo.com` answers `x-robots-tag: noindex`
 
 ### Rendering
@@ -284,32 +170,23 @@ Dynamic pages are one page file per collection (`src/pages/blog/[...path].astro`
 
 - Routes handled — front page, year, month and day indexes, entries, tag index and tag pages, all on demand
 - The page file calls `loadPage` and answers a missing or moved address before anything is sent; `PostRoute.astro` draws the rest
-- A new collection needs a descriptor in `src/config/posts.js` and a page file
+- A new collection needs a descriptor in `src/config/collections.js` and a page file
 
 The dynamic path relies on four pieces:
 
-- `toHast` in `src/lib/markdown.js` — `remark-parse` → `remark-mdx` → `remarkMarkAndUnravel` → `remark-gfm` → site plugins → `remark-rehype`
+- `toHast` in `src/lib/content/markdown.js` — `remark-parse` → `remark-mdx` → `remarkMarkAndUnravel` → `remark-gfm` → site plugins → `remark-rehype`
   - `remarkMarkAndUnravel` is deep-imported from `@mdx-js/mdx` and unwraps JSX-only paragraphs so dynamic HTML matches bundled HTML
-- `src/lib/nodes.js` — gives headings the addresses Astro gives them, and puts the stored highlighting in place; a count that differs from the code found leaves the code plain
+- `src/lib/content/nodes.js` — gives headings the addresses Astro gives them, and puts the stored highlighting in place; a count that differs from the code found leaves the code plain
 - `src/components/EntryNode.astro` — walks the tree, writes plain HTML as is and renders components from the map
   - A component the site lacks shows its content and logs a warning
-- `src/lib/highlight.js` — Shiki at manifest time, under Node
+- `src/lib/build/highlight.js` — Shiki at manifest time, under Node
 
 ### Components
 
-`src/components/` — structural and navigational pieces that frame the site, not used from inside MDX:
+`src/components/` frames the site and is not used from inside MDX. `src/components/mdx/` is authored from inside MDX, and its `index.js` is the **convergence point for both render paths**, so overriding once applies everywhere. The `h2`, `h3` and `h4` overrides add permalinks.
 
-- `PostRoute.astro` — every page of a dated collection, and the latest entries in the TOC of front pages (`sectionId` in `src/config/posts.js` must match the heading slug, leading dash included)
-- `Navbar`, `Sidebar`, `DrawerTree` (phone menu), `Breadcrumbs`, `Pager`, `Footer`, `ThemeSwitch`, `Search`
-- `PostList`, `PostCard`, `Meta` — entry listings
-- `CodeTools`, `Diagrams` — copy and wrap buttons, Mermaid drawn in the browser
-
-`src/components/mdx/` — components authored from inside MDX. `index.js` is the **convergence point for both render paths**, so overriding once applies everywhere:
-
-- Content — `Bleed`, `Button`, `Callout`, `CardGrid`, `FeatureCard`, `Cards` (`Cards.Card`), `Collapse`, `FileTree` (`File`, `Folder`), `Hero`, `Icon`, `Image`, `Steps`, `Tabs` (`Tabs.Tab`), `Var`, `Video`
-- Overrides — `h2`, `h3` and `h4` add permalinks
-
-Icons are SVG files in `src/assets/icons/`, named as `Icon` asks for them.
+- `PostRoute.astro` draws every page of a dated collection, and the latest entries in the TOC of front pages: `sectionId` in `src/config/collections.js` must match the heading slug, leading dash included
+- Icons are SVG files in `src/assets/icons/`, named as `Icon` asks for them
 
 ### Request Flow
 
@@ -328,27 +205,13 @@ A typical request traces this path:
 
 ### Preview
 
-The `npm run preview` command runs `scripts/preview.js`, which produces a local dev server reachable at `https://preview.axivo.com:8788` with a browser-trusted Let's Encrypt certificate. Two paths depending on whether Cloudflare credentials are present:
+`npm run preview` runs `scripts/preview.js`, a local server at `https://preview.axivo.com:8788`, bound to the Mac's LAN IP, where the `preview.axivo.com` A record points.
 
-1. Credentials present (`ZONE_DNS_TOKEN` and `ZONE_ID` set in `.dev.vars`)
-   1. Cert lifecycle — checks `./certs/` for a cached cert
-      - Reuses if validity is more than 30 days out and the issuer matches the configured `cloudflare.zone.acme.environment` (`staging` or `production`)
-      - Otherwise issues a fresh cert via ACME using the [`acme-client`](https://www.npmjs.com/package/acme-client) library against Let's Encrypt directly
-   2. DNS-01 challenge — uses the Cloudflare API to write the challenge TXT record at `_acme-challenge.preview.axivo.com`
-      - Waits 10 seconds for Cloudflare's authoritative NS to publish (matching certbot's default `propagation_seconds`)
-      - Tells Let's Encrypt the challenge is ready, and deletes the TXT record after validation
-   3. Account keys — namespaced per environment (`certs/account.staging.key`, `certs/account.production.key`) so flipping `cloudflare.zone.acme.environment` between staging and production never crosses accounts
-   4. Server — builds the site, then serves it with Vite's preview server and the Cloudflare plugin, bound to the Mac's LAN IP, without CORS headers
-      - The `preview.axivo.com` A record points at the LAN IP, so Safari resolves the hostname → connects to the LAN IP → SNI matches the cert → green padlock
-2. Credentials missing — logs a notice and runs the preview server in plain HTTP on the LAN IP
-   - Useful for fresh clones that haven't set up the Cloudflare token yet
-
-The bucket is simulated locally. With `CONTENT_SOURCE=remote` the preview first copies the real entries into it, reading only; without it, the bucket keeps what is already there, and `node scripts/seed.js <folder>` adds entries by hand. Either way the preview writes the manifests into the simulated bucket before building.
-
-Secrets required in `.dev.vars` for the HTTPS path:
-
-- `ZONE_DNS_TOKEN` — Cloudflare API token scoped to `Zone:DNS:Edit` on the website's zone, used to manage the ACME challenge TXT record. Independent from the deploy-time `ZONE_CACHE_TOKEN` so dev and prod credentials rotate separately.
-- `ZONE_ID` — Cloudflare zone identifier for `axivo.com`, passed to every DNS API call.
+- With `ZONE_DNS_TOKEN` and `ZONE_ID` in `.dev.vars`, it gets a Let's Encrypt certificate by DNS-01, cached in `./certs/` and reused while valid for over 30 days
+  - `cloudflare.zone.acme.environment` picks `staging` or `production`, each with its own account key
+  - `ZONE_DNS_TOKEN` is scoped to `Zone:DNS:Edit`, separate from the deploy-time `ZONE_CACHE_TOKEN`
+- Without them, it serves plain HTTP on the LAN IP
+- The bucket is simulated locally. `CONTENT_SOURCE=remote` first copies the real entries into it, reading only; without it the bucket keeps what is there
 
 ### Deploy
 
@@ -385,6 +248,7 @@ Declared in `cloudflare.config.ts`:
 - No hardcoded section names — use the collection descriptors and section variables
 - No hardcoded domain or protocol — use `domain` from `src/config/global.js`
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
+- `engines.node` follows `.node-version`: when Node moves to a new major, set it to `>=<major>.0.0` by hand in the same PR, along with the versions named in `README.md` and `CONTRIBUTING.md`. Renovate only writes `.node-version`
 - Use `npm update` to stay on the latest releases
 - Versions in `package.json` keep the patch at zero (`^4.8.0`), so a patch release never edits the file. `npm install` writes the full version, so set the patch back after it
 
@@ -394,12 +258,16 @@ Declared in `cloudflare.config.ts`:
 - Add code only for what a visitor sees or uses
 - A comment says why, never that another site did it that way
 - One place per rule
-- A visible change is proven by `npm run parity` or a measurement, not by eye
+- A visible change is proven by a measurement, not by eye
 - Peers decide the best implementation, clean and simple
 
 ### CSS Conventions
 
-- Utility-first for color and styling — use Tailwind utilities, inside `@apply` in the stylesheets, for any color in Tailwind's default palette
+- Utility-first for color and styling — use Tailwind utilities in markup
+- A color with a role takes its role name: `body`, `heading`, `muted`, `line`, `panel`, `surface`, `hover` (`text-muted`, `border-line`, `bg-surface`). Each is declared once for both themes in `src/styles/globals.css`, so it takes no `dark:` partner
+- A color without a role uses Tailwind's default palette
+- A class string of 8 utilities or more, or one repeated across files, becomes a named `@apply` class in `src/styles/`
+- No `!` on utilities: custom classes live in `@layer components`, so a utility already wins over them
 - Theme colors `primary-100`, `primary-500` and `primary-800` and the fonts are declared in `@theme` of `src/styles/globals.css`
 - Raw `var(...)` only when a utility cannot express it — `color-mix()`, gradient stops, third-party variables (`--docsearch-*`, `--media-*`, `--alert-color`)
 - Dark mode uses the `.dark` class through `@custom-variant dark`
@@ -435,7 +303,7 @@ Active workarounds that compensate for upstream behavior. Each entry documents t
 ### `remarkMarkAndUnravel` deep import
 
 - Symptom — `@mdx-js/mdx` does not export the plugin
-- Workaround — `src/lib/markdown.js` imports it from `node_modules/@mdx-js/mdx/lib/plugin/`
+- Workaround — `src/lib/content/markdown.js` imports it from `node_modules/@mdx-js/mdx/lib/plugin/`
 - Removal condition — the package exports it. Check the import after every `@mdx-js/mdx` update
 
 ### `css-what` and `domutils` overrides

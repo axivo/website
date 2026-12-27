@@ -11,11 +11,11 @@ const dark = image?.dark
 const external = href.startsWith('http')
 ---
 
-<div class="relative flex flex-col gap-2 lift overflow-hidden rounded-2xl bg-white px-7 py-6 text-black dark:bg-neutral-800 dark:text-white">
+<div class="landing-card lift relative flex flex-col gap-2 overflow-hidden">
   <Heading
     as="h3"
     id={id}
-    class="relative z-10 w-fit text-slate-900 dark:text-slate-100 [&>a]:hidden text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px]"
+    class="landing-card-title relative z-10 w-fit [&>a]:hidden"
   >
     {title}
   </Heading>

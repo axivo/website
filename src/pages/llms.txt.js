@@ -4,7 +4,7 @@
 import { meta } from '@/config/claude.js'
 import { home } from '@/config/pages.js'
 import { brand } from '@/config/site.js'
-import { getRoutes } from '@/lib/routes.js'
+import { getRoutes } from '@/lib/worker/routes.js'
 import { toPlain } from '@/lib/text.js'
 
 const sections = [

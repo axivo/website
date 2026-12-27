@@ -11,7 +11,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { metadata } from '../src/config/site.js'
-import { withBucket } from '../src/lib/bucket.js'
+import { withBucket } from '../src/lib/build/bucket.js'
 
 const prefixes = {
   blog: 'src/content/blog/',

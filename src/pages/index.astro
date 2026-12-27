@@ -14,7 +14,7 @@ import Icon from '@/components/Icon.astro'
 import Base from '@/layouts/Base.astro'
 import { home } from '@/config/pages.js'
 import { brand } from '@/config/site.js'
-import { siteSchema } from '@/lib/schema.js'
+import { siteSchema } from '@/lib/worker/schema.js'
 
 const { description } = home
 const code = `function AXIVO() {
@@ -57,15 +57,12 @@ const highlight: ShikiTransformer = {
     </p>
   </LandingHero>
 
-  <Heading
-    id="-latest-projects"
-    class="mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden text-slate-900 dark:text-slate-100"
-  >
+  <Heading id="-latest-projects" class="landing-title">
     <Icon name="telescope" size={48} class="inline pb-1" />
     Latest Projects
   </Heading>
 
-  <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+  <div class="plain-features landing-grid">
     <LandingCard
       id="claude-collaboration-platform"
       title="Claude Collaboration Platform"

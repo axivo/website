@@ -83,14 +83,11 @@ const cards = [
       Get Started <span>→</span>
     </a>
   </LandingHero>
-  <Heading
-    id="-key-technologies"
-    class="mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden text-slate-900 dark:text-slate-100"
-  >
+  <Heading id="-key-technologies" class="landing-title">
     <Icon name="go/GoStack" size={48} class="inline pb-1" />
     Key Technologies
   </Heading>
-  <div class="plain-features my-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+  <div class="plain-features landing-grid">
     {cards.map(({ text, ...card }) => (
       <LandingCard {...card}>{text}</LandingCard>
     ))}

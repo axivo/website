@@ -1,8 +1,8 @@
 /**
  * @fileoverview Sitemap of the Claude section.
  */
-import { getRoutes } from '@/lib/routes.js'
-import { sitemap } from '@/lib/sitemap.js'
+import { getRoutes } from '@/lib/worker/routes.js'
+import { sitemap } from '@/lib/worker/sitemap.js'
 
 export const prerender = false
 

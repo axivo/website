@@ -32,11 +32,11 @@ const current = links
   .filter((item) => `${pathname}/`.startsWith(`${item.href}/`))
   .sort((a, b) => b.href.length - a.href.length)[0]
 const link =
-  'text-sm whitespace-nowrap text-gray-600 transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-white aria-[current]:transition-none dark:text-gray-400 dark:hover:text-gray-200'
+  'text-sm whitespace-nowrap text-muted transition-colors hover:text-black aria-[current]:font-medium aria-[current]:text-black dark:aria-[current]:text-white aria-[current]:transition-none dark:hover:text-gray-200'
 ---
 
 <header class="sticky top-0 z-30 w-full print:hidden">
-  <div class="absolute -z-1 size-full border-b border-gray-200 bg-(--page-bg)/70 backdrop-blur-md dark:border-neutral-800"></div>
+  <div class="absolute -z-1 size-full border-b border-line bg-(--page-bg)/70 backdrop-blur-md"></div>
   <nav class="mx-auto flex h-16 max-w-(--content-width) items-center justify-end gap-4 px-6">
     <div class="me-auto flex items-center gap-4">
       <a
@@ -138,7 +138,7 @@ const link =
             section={section?.navigation ? section : undefined}
           />
         </div>
-        <div class="border-t border-gray-200 p-4 dark:border-neutral-800">
+        <div class="border-t border-line p-4">
           <ThemeSwitch />
         </div>
       </div>

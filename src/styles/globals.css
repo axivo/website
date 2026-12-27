@@ -45,18 +45,43 @@
   --color-primary-800: hsl(var(--primary-hue) 100% 32%);
 }
 
+/* Colors by role. `inline` makes a utility read the variable of the theme in use. */
+@theme inline {
+  --color-body: var(--body);
+  --color-heading: var(--heading);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+}
+
 :root {
+  --body: var(--color-slate-700);
   --content-width: 80rem;
+  --heading: var(--color-slate-900);
+  --hover: var(--color-gray-100);
+  --line: var(--color-gray-200);
+  --muted: var(--color-gray-600);
   --page-bg: rgb(250 250 250);
   --primary-hue: 212deg;
   --primary-lightness: 45%;
+  --panel: var(--color-gray-100);
+  --surface: var(--color-white);
   color-scheme: light;
 }
 
 :root.dark {
+  --body: var(--color-slate-200);
+  --heading: var(--color-slate-100);
+  --hover: var(--color-neutral-800);
+  --line: var(--color-neutral-800);
+  --muted: var(--color-gray-400);
   --page-bg: rgb(17 17 17);
   --primary-hue: 204deg;
   --primary-lightness: 55%;
+  --panel: var(--color-neutral-900);
+  --surface: var(--color-neutral-800);
   color-scheme: dark;
 }
 
@@ -124,48 +149,73 @@ body {
     0 0 0 1px rgb(255 255 255 / 0.05);
 }
 
-/* The pill shaped button of the landing pages. */
-.cta {
-  @apply mt-[1.25em] inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] transition-all duration-300 ease-in-out select-none [text-shadow:0_1px_1px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] max-md:px-4 max-md:py-2 max-md:text-lg;
-  span {
-    @apply inline-block transition-all duration-300 ease-in-out;
-  }
-  &:hover {
-    @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-600)_67%,transparent)] brightness-[1.05];
-  }
-  &:hover span,
-  &:focus-visible span {
-    @apply translate-x-[3px];
-  }
-  &:active {
-    @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] brightness-95;
-  }
-  &:active span {
-    @apply translate-x-[5px];
-  }
-  &:focus-visible {
-    @apply outline-primary-500 outline-2 outline-offset-2;
-  }
-}
-.dark .cta {
-  @apply from-blue-100 to-blue-100 text-black shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)] [text-shadow:none];
-  &:hover {
-    @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-100)_50%,transparent)];
-  }
-  &:active {
-    @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)];
-  }
-}
-
 /* In a layer, so a utility class on an element wins over these. */
 @layer components {
+  /* The pill shaped button of the landing pages. */
+  .cta {
+    @apply mt-[1.25em] inline-block rounded-full bg-linear-to-b from-blue-600 to-blue-700 px-6 py-3 text-white shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] transition-all duration-300 ease-in-out select-none [text-shadow:0_1px_1px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] max-md:px-4 max-md:py-2 max-md:text-lg;
+    span {
+      @apply inline-block transition-all duration-300 ease-in-out;
+    }
+    &:hover {
+      @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-600)_67%,transparent)] brightness-[1.05];
+    }
+    &:hover span,
+    &:focus-visible span {
+      @apply translate-x-[3px];
+    }
+    &:active {
+      @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-900)_22%,transparent)] brightness-95;
+    }
+    &:active span {
+      @apply translate-x-[5px];
+    }
+    &:focus-visible {
+      @apply outline-primary-500 outline-2 outline-offset-2;
+    }
+  }
+  .dark .cta {
+    @apply from-blue-100 to-blue-100 text-black shadow-[0_1px_2px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)] [text-shadow:none];
+    &:hover {
+      @apply shadow-[0_5px_30px_-10px_color-mix(in_oklab,var(--color-blue-100)_50%,transparent)];
+    }
+    &:active {
+      @apply shadow-[0_1px_3px_color-mix(in_oklab,var(--color-blue-100)_20%,transparent)];
+    }
+  }
+
+  /* Banner, section titles and cards of the landing pages. */
+  .landing-hero {
+    @apply mx-auto flex max-w-[70rem] flex-col-reverse items-center gap-4 px-4 text-center md:flex-row md:gap-8 md:px-2.5 md:text-left;
+  }
+  .landing-hero-title {
+    @apply inline-flex bg-[linear-gradient(146deg,#000,#757a7d)] bg-clip-text text-5xl leading-tight font-bold tracking-[-2px] text-transparent md:text-[clamp(2.5rem,8vw,4rem)] dark:bg-[linear-gradient(146deg,#fff,#757a7d)];
+  }
+  .landing-hero-text {
+    @apply flex flex-wrap items-center justify-center text-lg leading-normal md:justify-start md:text-[clamp(1.2rem,3vw,1.4rem)] [&>p]:w-full;
+  }
+  .cta-link {
+    @apply text-primary-500 mt-[1.25em] ml-4 inline-block underline decoration-from-font [text-underline-position:from-font] hover:no-underline md:ml-8;
+  }
+  .landing-title {
+    @apply text-heading mt-10 text-[min(2.5rem,max(8vw,2rem))] leading-snug font-semibold tracking-[-0.1rem] max-md:min-h-13 [&>a]:hidden;
+  }
+  .landing-grid {
+    @apply my-8 grid grid-cols-1 gap-8 md:grid-cols-2;
+  }
+  .landing-card {
+    @apply bg-surface rounded-2xl px-7 py-6 text-black dark:text-white;
+  }
+  .landing-card-title {
+    @apply text-heading text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px];
+  }
   /* Prose of every content page. */
   .markdown {
-    @apply wrap-break-word text-slate-700 dark:text-slate-200;
+    @apply text-body wrap-break-word;
     h1,
     h2,
     h3 {
-      @apply text-slate-900 dark:text-slate-100;
+      @apply text-heading;
     }
     li {
       @apply my-[0.5em] leading-6;
@@ -184,13 +234,13 @@ body {
       @apply text-4xl font-bold tracking-tight;
     }
     h2 {
-      @apply mt-10 border-b border-gray-200 pb-1 text-3xl font-semibold tracking-tight dark:border-neutral-800;
+      @apply border-line mt-10 border-b pb-1 text-3xl font-semibold tracking-tight;
     }
     h3 {
       @apply mt-8 text-2xl font-semibold tracking-tight;
     }
     h4 {
-      @apply mt-8 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+      @apply text-heading mt-8 text-xl font-semibold tracking-tight;
     }
     p {
       @apply mt-[1.25em] leading-7;
@@ -232,6 +282,12 @@ body {
         @apply block text-xs;
       }
     }
+    /* Code sits as close to the sentence that introduces it as a list does.
+       The copy buttons script wraps each block in a div. */
+    p + pre,
+    p + div > pre {
+      @apply mt-2;
+    }
     pre.wrap {
       @apply wrap-break-word whitespace-pre-wrap;
     }
@@ -254,10 +310,10 @@ body {
       @apply font-semibold;
     }
     details:not([class]) {
-      @apply mt-4 overflow-hidden rounded-sm border border-gray-200 bg-white p-2 shadow-sm first:mt-0 dark:border-neutral-800 dark:bg-neutral-900;
+      @apply border-line mt-4 overflow-hidden rounded-sm border bg-white p-2 shadow-sm first:mt-0 dark:bg-neutral-900;
     }
     details:not([class]) > summary {
-      @apply flex cursor-pointer list-none items-center rounded-sm p-1 transition-colors select-none hover:bg-gray-100 dark:hover:bg-neutral-800;
+      @apply hover:bg-hover flex cursor-pointer list-none items-center rounded-sm p-1 transition-colors select-none;
     }
     details:not([class]) > summary::-webkit-details-marker {
       @apply hidden;
@@ -351,7 +407,7 @@ body {
 
 /* Headings drawn as numbered steps along a line. */
 .steps {
-  @apply mb-12 ml-4 border-l border-gray-200 pl-6 dark:border-neutral-800;
+  @apply border-line mb-12 ml-4 border-l pl-6;
   counter-reset: step;
   h3,
   h4 {
@@ -383,7 +439,7 @@ body {
 
 /* A framed image, as wide as its picture, with an optional caption. */
 .image-card {
-  @apply mt-5 mb-7 block w-fit overflow-hidden rounded-2xl bg-white shadow-md dark:bg-neutral-800;
+  @apply bg-surface mt-5 mb-7 block w-fit overflow-hidden rounded-2xl shadow-md;
   img {
     @apply w-full;
   }
@@ -391,7 +447,7 @@ body {
 
 /* The folders and files of a `FileTree`. */
 .markdown .file-tree {
-  @apply mx-0 mt-[1.25em] mb-0 inline-flex list-none flex-col gap-2 rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-800 select-none dark:border-neutral-800 dark:text-gray-300;
+  @apply border-line mx-0 mt-[1.25em] mb-0 inline-flex list-none flex-col gap-2 rounded-lg border px-4 py-3 text-sm text-gray-800 select-none dark:text-gray-300;
   ul {
     @apply mx-0 mt-1 mb-0 flex list-none flex-col gap-2;
   }

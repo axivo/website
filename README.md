@@ -2,13 +2,13 @@
 
 [![License: BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg?style=flat&logo=opensourceinitiative&logoColor=white)](https://github.com/axivo/website/blob/main/LICENSE)
 [![Astro](https://img.shields.io/badge/Astro->=7.5.0-BC52EE?style=flat&logo=astro&logoColor=white)](https://astro.build)
-[![Node.js](https://img.shields.io/badge/Node.js->=24.0.0-339933?style=flat&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js->=26.0.0-339933?style=flat&logo=node.js&logoColor=white)](https://nodejs.org/)
 
 Website powered by [Astro](https://astro.build), deployed to Cloudflare Workers.
 
 ## Local Development
 
-Install [Node.js](https://nodejs.org) 24 or later, then use the following commands:
+Install [Node.js](https://nodejs.org) 26 or later, then use the following commands:
 
 ```shell
 # Install the dependencies
@@ -22,9 +22,6 @@ npm run preview
 
 # Run the tests
 npm test
-
-# Compare the preview with the live site
-npm run parity -- https://axivo.com https://preview.axivo.com:8788
 ```
 
 With `ZONE_DNS_TOKEN` and `ZONE_ID` set, the preview issues a certificate and serves `https://preview.axivo.com:8788`. Without them, it serves plain HTTP on the computer's network address.

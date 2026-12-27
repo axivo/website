@@ -3,7 +3,7 @@
  * Static files are answered before this runs.
  */
 import { handle } from '@astrojs/cloudflare/handler'
-import { serve } from './lib/cache.js'
+import { serve } from './lib/worker/cache.js'
 
 /**
  * Answers a request.

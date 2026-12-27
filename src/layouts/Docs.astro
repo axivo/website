@@ -57,12 +57,12 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       <div class="min-h-0 grow [scrollbar-gutter:stable] overflow-y-auto py-4 [scrollbar-width:thin] [.sidebar-collapsed_&]:invisible">
         <Sidebar nodes={nodes} />
       </div>
-      <div class="flex items-center justify-between gap-2 border-t border-gray-200 pt-4 dark:border-neutral-800 [.sidebar-collapsed_&]:justify-center">
+      <div class="flex items-center justify-between gap-2 border-t border-line pt-4 [.sidebar-collapsed_&]:justify-center">
         <div class="grow [.sidebar-collapsed_&]:hidden">
           <ThemeSwitch />
         </div>
         <button
-          class="cursor-pointer rounded-md p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-neutral-800"
+          class="cursor-pointer rounded-md p-2 text-muted hover:bg-hover"
           type="button"
           aria-label="Toggle sidebar"
           aria-expanded="true"
@@ -82,7 +82,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       <Diagrams />
       <CodeTools />
       {updated && (
-        <p class="mt-12 mb-8 text-end text-xs leading-4 text-gray-600 dark:text-gray-400">
+        <p class="mt-12 mb-8 text-end text-xs leading-4 text-muted">
           Last updated on{' '}
           <time datetime={updated}>
             {new Date(updated).toLocaleDateString('en-US', {
@@ -109,7 +109,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
         {toc.map((item) => (
           <a
             class:list={[
-              'block py-1 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
+              'block py-1 text-muted hover:text-gray-900 dark:hover:text-gray-300 aria-[current]:text-primary-800 dark:aria-[current]:text-primary-500',
               ['font-semibold', 'pl-3', 'pl-6'][item.depth - 2]
             ]}
             href={`#${item.slug}`}
@@ -119,21 +119,16 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
           </a>
         ))}
       </div>
-      <div
-        class:list={[
-          'mx-4 py-4',
-          toc.length > 0 && 'border-t border-gray-200 dark:border-neutral-800'
-        ]}
-      >
+      <div class:list={['mx-4 py-4', toc.length > 0 && 'border-t border-line']}>
         <a
-          class="block text-xs text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
+          class="block text-xs text-muted hover:text-gray-800 dark:hover:text-gray-200"
           href="https://github.com/axivo/website/discussions"
         >
           Question? Give us feedback{' '}
           <Icon name="link-arrow" size="1em" class="inline align-baseline" />
         </a>
         <button
-          class="invisible mt-2 cursor-pointer text-xs font-medium text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
+          class="invisible mt-2 cursor-pointer text-xs font-medium text-muted hover:text-gray-800 dark:hover:text-gray-200"
           type="button"
           data-top
         >

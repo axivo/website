@@ -10,9 +10,9 @@ import { components } from '@/components/mdx/index.js'
 import Meta from '@/components/Meta.astro'
 import PostList from '@/components/PostList.astro'
 import RelatedPosts from '@/components/RelatedPosts.astro'
-import { pageSize, profiles } from '@/config/posts.js'
+import { pageSize, profiles } from '@/config/collections.js'
 import Docs from '@/layouts/Docs.astro'
-import { stripModules } from '@/lib/markdown.js'
+import { stripModules } from '@/lib/content/markdown.js'
 import {
   formatDate,
   getCrumbs,
@@ -20,8 +20,8 @@ import {
   getRelated,
   getTags,
   toFrontmatter
-} from '@/lib/posts.js'
-import { entrySchema } from '@/lib/schema.js'
+} from '@/lib/content/posts.js'
+import { entrySchema } from '@/lib/worker/schema.js'
 
 import type { MDXInstance } from 'astro'
 import type { Collection, EntryTree, Page, TocHeading, TreeNode } from '@/types'
@@ -168,7 +168,7 @@ const schema =
       <div class="mt-4 mb-16 grid grid-cols-2 items-center gap-x-2 gap-y-4 md:grid-cols-3">
         {getTags(posts).map(([name, count]) => (
           <a
-            class="inline-flex max-w-full min-w-0 items-center gap-2 justify-self-start wrap-anywhere rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm !text-gray-600 !no-underline dark:border-white/15 dark:bg-white/10 dark:!text-gray-400"
+            class="inline-flex max-w-full min-w-0 items-center gap-2 justify-self-start wrap-anywhere rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm text-muted no-underline dark:border-white/15 dark:bg-white/10"
             href={`${collection.path}/tags/${name}`}
           >
             <span>{name}</span>
