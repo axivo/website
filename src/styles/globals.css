@@ -282,8 +282,10 @@ body {
         @apply block text-xs;
       }
     }
-    /* Code sits as close to the sentence that introduces it as a list does. */
-    p + pre {
+    /* Code sits as close to the sentence that introduces it as a list does.
+       The copy buttons script wraps each block in a div. */
+    p + pre,
+    p + div > pre {
       @apply mt-2;
     }
     pre.wrap {
