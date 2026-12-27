@@ -38,6 +38,22 @@
       "matchUpdateTypes": [
         "patch"
       ]
+    },
+    {
+      "matchDepNames": [
+        "node"
+      ],
+      "rangeStrategy": "replace"
+    },
+    {
+      "enabled": false,
+      "matchDepNames": [
+        "node"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
     }
   ],
   "prConcurrentLimit": 0,
