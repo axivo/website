@@ -248,6 +248,7 @@ Declared in `cloudflare.config.ts`:
 - No hardcoded section names — use the collection descriptors and section variables
 - No hardcoded domain or protocol — use `domain` from `src/config/global.js`
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
+- `engines.node` follows `.node-version`: when Node moves to a new major, set it to `>=<major>.0.0` by hand in the same PR, along with the versions named in `README.md` and `CONTRIBUTING.md`. Renovate only writes `.node-version`
 - Use `npm update` to stay on the latest releases
 - Versions in `package.json` keep the patch at zero (`^4.8.0`), so a patch release never edits the file. `npm install` writes the full version, so set the patch back after it
 
