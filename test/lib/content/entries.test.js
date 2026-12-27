@@ -1,12 +1,12 @@
 /**
  * @fileoverview The Worker reads the list of a collection once, and one body
- * at a time. The bucket is in memory, and two import names that only the build
- * knows are resolved here.
+ * at a time. The bucket is in memory, and names only the build knows are
+ * stubbed.
  */
 import assert from 'node:assert/strict'
-import { registerHooks } from 'node:module'
 import { test } from 'node:test'
 import { metadata } from '../../../src/config/site.js'
+import { setStubs } from '../../stubs.js'
 
 const store = new Map()
 const reads = []
@@ -28,18 +28,8 @@ globalThis.testEnv = {
   }
 }
 
-registerHooks({
-  resolve: (specifier, context, next) => {
-    if (specifier === 'cloudflare:workers') {
-      const url = 'data:text/javascript,export const env = globalThis.testEnv'
-      return { shortCircuit: true, url }
-    }
-    if (specifier.startsWith('@/')) {
-      const url = new URL(`../../../src/${specifier.slice(2)}`, import.meta.url)
-      return next(url.href, context)
-    }
-    return next(specifier, context)
-  }
+setStubs({
+  'cloudflare:workers': 'export const env = globalThis.testEnv'
 })
 
 const { getPosts, loadPage } =

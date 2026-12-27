@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
+  formatDate,
   getCrumbs,
   getNodes,
   getPage,
@@ -99,4 +100,10 @@ test('the frontmatter leaves out what an entry lacks', () => {
     toFrontmatter({ author: '', tags: ['sre'], title: 'A "title"' }),
     '---\ntitle: "A \\"title\\""\ntags: ["sre"]\n---\n\n'
   )
+})
+
+test('a date reads the way page titles do', () => {
+  assert.equal(formatDate('2026'), '2026')
+  assert.equal(formatDate('2026/02'), 'February 2026')
+  assert.equal(formatDate('2026/02/03'), 'February 3, 2026')
 })
