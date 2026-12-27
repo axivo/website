@@ -22,9 +22,6 @@ npm run preview
 
 # Run the tests
 npm test
-
-# Compare the preview with the live site
-npm run parity -- https://axivo.com https://preview.axivo.com:8788
 ```
 
 With `ZONE_DNS_TOKEN` and `ZONE_ID` set, the preview issues a certificate and serves `https://preview.axivo.com:8788`. Without them, it serves plain HTTP on the computer's network address.
