@@ -110,10 +110,10 @@ Check these still hold before changing how entries are rendered, cached or publi
     ├── config/
     │   ├── claude.js                       Variables of the Claude section
     │   ├── cluster.js                      Variables of the K3s Cluster section
+    │   ├── collections.js                  The dated collections and the sections that hold them
     │   ├── global.js                       Global configuration variables
     │   ├── menu.js                         Navbar entries shared by every section
     │   ├── pages.js                        Landing pages that are not content entries
-    │   ├── posts.js                        The dated collections and the sections that hold them
     │   └── site.js                         Site identity shared by the layout and its components
     ├── layouts/
     │   ├── Base.astro                      HTML shell shared by every section
@@ -288,7 +288,7 @@ Dynamic pages are one page file per collection (`src/pages/blog/[...path].astro`
 
 - Routes handled — front page, year, month and day indexes, entries, tag index and tag pages, all on demand
 - The page file calls `loadPage` and answers a missing or moved address before anything is sent; `PostRoute.astro` draws the rest
-- A new collection needs a descriptor in `src/config/posts.js` and a page file
+- A new collection needs a descriptor in `src/config/collections.js` and a page file
 
 The dynamic path relies on four pieces:
 
@@ -303,7 +303,7 @@ The dynamic path relies on four pieces:
 
 `src/components/` — structural and navigational pieces that frame the site, not used from inside MDX:
 
-- `PostRoute.astro` — every page of a dated collection, and the latest entries in the TOC of front pages (`sectionId` in `src/config/posts.js` must match the heading slug, leading dash included)
+- `PostRoute.astro` — every page of a dated collection, and the latest entries in the TOC of front pages (`sectionId` in `src/config/collections.js` must match the heading slug, leading dash included)
 - `Navbar`, `Sidebar`, `DrawerTree` (phone menu), `Breadcrumbs`, `Pager`, `Footer`, `ThemeSwitch`, `Search`
 - `PostList`, `PostCard`, `Meta` — entry listings
 - `CodeTools`, `Diagrams` — copy and wrap buttons, Mermaid drawn in the browser

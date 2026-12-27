@@ -43,7 +43,7 @@ export interface Section {
   title: string
 }
 
-/** A dated collection of `src/config/posts.js`. */
+/** A dated collection of `src/config/collections.js`. */
 export interface Collection {
   describe: (phrase: string) => string
   listTitle: string
