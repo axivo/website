@@ -209,6 +209,16 @@ body {
   .landing-card-title {
     @apply text-heading text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px];
   }
+  /* The theme switch and its menu. */
+  .theme-trigger {
+    @apply text-muted flex h-7 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-xs font-medium transition-colors hover:bg-gray-200 hover:text-gray-900 in-open:bg-gray-200 in-open:text-gray-900 dark:hover:bg-white/5 dark:hover:text-gray-50 dark:in-open:bg-white/10 dark:in-open:text-gray-50;
+  }
+  .theme-menu {
+    @apply absolute bottom-[calc(100%+0.625rem)] left-0 z-30 min-w-full rounded-md border border-black/5 bg-(--page-bg)/90 py-1 text-sm shadow-lg ring-blue-300 backdrop-blur-md md:ring-2 dark:border-white/20;
+  }
+  .theme-option {
+    @apply hover:bg-primary-100 hover:text-primary-800 aria-pressed:bg-primary-100 aria-pressed:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 dark:aria-pressed:bg-primary-500/10 dark:aria-pressed:text-primary-500 flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-1.5 whitespace-nowrap text-gray-800 dark:text-gray-100;
+  }
   /* Prose of every content page. */
   .markdown {
     @apply text-body wrap-break-word;
