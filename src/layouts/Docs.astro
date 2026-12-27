@@ -182,6 +182,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
     last = active
   }
   addEventListener('scroll', spy, { passive: true })
+  addEventListener('pagechange', spy)
   addEventListener('tabchange', spy)
   spy()
   // A long sidebar starts at the current page.

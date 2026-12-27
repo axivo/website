@@ -86,7 +86,9 @@ const list =
         title: kind === 'tag' ? collection.tagTitle : collection.listTitle
       }
 if (kind === 'front' || kind === 'date' || kind === 'tag') {
-  const latest = listed.slice(0, pageSize).map((item) => ({
+  // A paged list links every entry, and the list shows those of its page.
+  const outlined = kind === 'front' ? listed.slice(0, pageSize) : listed
+  const latest = outlined.map((item) => ({
     depth: 3,
     slug: item.id.split('/').pop()!,
     text: item.data.title
