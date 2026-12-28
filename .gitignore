@@ -10,7 +10,6 @@
 *.log
 *.txt
 .logs/
-!**/llms.txt/
 !public/robots.txt
 
 # MacOS
@@ -24,7 +23,6 @@ Icon
 .astro/
 .cloudflare/
 .r2/
-dist/
 
 # Node.js
 .certs/
