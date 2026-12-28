@@ -2,7 +2,7 @@
  * @fileoverview The dated collections and the sections that hold them.
  */
 import { section as blog } from './blog.js'
-import { meta, repository, section as claude } from './claude.js'
+import { meta, reflections } from './claude.js'
 
 /** @type {Record<'blog' | 'reflections', import('@/types').Collection>} */
 const collections = {
@@ -29,10 +29,7 @@ const collections = {
     path: '/claude/reflections',
     prefix: 'src/content/claude/reflections/',
     related: 'Related Reflections',
-    section: {
-      ...claude,
-      repository: `https://${repository.reflections.home}`
-    },
+    section: reflections,
     sectionId: '-latest-reflections',
     sectionTitle: 'Latest Reflections',
     tagTitle: 'Reflections'

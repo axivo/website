@@ -90,4 +90,10 @@ const section = {
   title: meta.source.title
 }
 
-export { meta, repository, section }
+/** The section of the reflections pages, which link to their own repository. */
+const reflections = {
+  ...section,
+  repository: `https://${repository.reflections.home}`
+}
+
+export { meta, reflections, repository, section }

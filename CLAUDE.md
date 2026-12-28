@@ -62,7 +62,7 @@ Each source file says what it does in its `@fileoverview`.
 
 Where a variable lives, all in `src/config/` unless noted:
 
-- `blog.js`, `claude.js`, `cluster.js` — one file per section, each exporting `meta`, `repository` and `section`
+- `blog.js`, `claude.js`, `cluster.js` — one file per section, each exporting `meta`, `repository` and `section`; `claude.js` also exports the `reflections` section
 - `collections.js` — the dated collections, their page size and author profiles
 - `global.js` — `domain`, `cloudflare` preview settings and `mode`
 - `menu.js` — navbar entries and the site's own `repository`
