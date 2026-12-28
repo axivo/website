@@ -323,7 +323,3 @@ Active workarounds that compensate for upstream behavior. Each entry documents t
 - Symptom — `npm audit` flags the versions that `svgo` (through Astro) and `html-to-react` (through `@cf-wasm/og`) ask for
 - Workaround — `overrides` in `package.json` moves both to their patched majors
 - Removal condition — the parents ask for the patched versions. After an `npm update`, remove the overrides and run `npm audit`; check `/og` still draws
-
-### Root `.gitignore` ignores `*.txt`
-
-- Workaround — `public/robots.txt` has its own exception

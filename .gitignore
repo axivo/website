@@ -8,9 +8,7 @@
 
 # Logs
 *.log
-*.txt
 .logs/
-!public/robots.txt
 
 # MacOS
 **/.DS_Store
