@@ -8,7 +8,7 @@
  *
  * Certificate management uses ACME via the official `acme-client` library
  * with a DNS-01 challenge handled through the Cloudflare API. Issued PEMs
- * are cached under `./certs/` and reused on subsequent runs until the
+ * are cached under `./.certs/` and reused on subsequent runs until the
  * remaining validity drops below the renewal threshold.
  *
  * `astro preview` with the Cloudflare adapter ignores certificate settings,
@@ -25,7 +25,7 @@ import { build } from 'astro'
 import Cloudflare from 'cloudflare'
 import { config } from 'dotenv'
 import { preview as vitePreview } from 'vite'
-import { cloudflare, domain } from '../src/config/global.js'
+import { cloudflare, domain, mode } from '../src/config/global.js'
 import { withBucket } from '../src/lib/build/bucket.js'
 import { getLanAddress } from '../src/lib/build/local.js'
 import { writeManifests } from '../src/lib/build/manifest.js'
@@ -33,13 +33,13 @@ import { mirror } from '../src/lib/build/mirror.js'
 import { withRemoteBucket } from '../src/lib/build/remote.js'
 import { startLog } from './log.js'
 
-const certDir = './certs'
+const certDir = './.certs'
 const renewalThresholdMs = 30 * 24 * 60 * 60 * 1000
 
 /**
  * Reads the cached ACME account key for the active environment when
  * present, otherwise generates a fresh ECDSA P-256 key, persists it
- * under `./certs/`, and returns the PEM. Account keys are namespaced
+ * under `./.certs/`, and returns the PEM. Account keys are namespaced
  * per environment so staging and production accounts stay separate.
  *
  * @param {string} environment - ACME environment ('staging' or 'production').
@@ -129,7 +129,6 @@ async function getCertificate(host) {
     },
     challengePriority: ['dns-01'],
     csr,
-    email: `floren@${domain.name}`,
     skipChallengeVerification: true,
     termsOfServiceAgreed: true
   })
@@ -175,7 +174,7 @@ function getCertificateMs(certPath) {
 async function preview() {
   const { parsed } = config({ path: '.dev.vars', quiet: true })
   startLog(parsed)
-  const host = `${cloudflare.zone.subdomain}.${domain.name}`
+  const host = domain.name
   let https
   if (process.env.ZONE_DNS_TOKEN && process.env.ZONE_ID) {
     const { certPath, keyPath } = await getCertificate(host)
@@ -194,7 +193,7 @@ async function preview() {
   await withBucket((bucket) =>
     writeManifests(bucket, (key, body) => bucket.put(key, body))
   )
-  await build({})
+  await build({ mode })
   const server = await vitePreview({
     appType: 'mpa',
     configFile: false,

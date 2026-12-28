@@ -44,6 +44,12 @@ ZONE_ID=<your-zone-id>
 >
 > Cloudflare builds need only the `R2_*`, `ZONE_CACHE_TOKEN` and `ZONE_ID` variables, set in the build settings, the keys and token as secrets. Without `CONTENT_SOURCE=remote`, the preview reads what its local bucket already holds, and a fresh clone has no entries.
 
+The project keeps an encrypted copy of `.dev.vars` with [Ansible Vault](https://docs.ansible.com/ansible/latest/cli/ansible-vault.html):
+
+```shell
+ansible-vault decrypt --output .dev.vars .dev.vars.enc
+```
+
 ## Deployment
 
 A merge to `main` starts a Cloudflare build, which tests and builds the site, writes the entry manifests, deploys the Worker and purges the zone cache. New blog and reflection entries show up on the next deploy.

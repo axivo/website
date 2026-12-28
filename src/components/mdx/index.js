@@ -20,6 +20,7 @@ import Image from './Image.astro'
 import LinkCard from './LinkCard.astro'
 import Steps from './Steps.astro'
 import Tab from './Tab.astro'
+import Table from './Table.astro'
 import Tabs from './Tabs.astro'
 import Var from './Var.astro'
 import Video from './Video.astro'
@@ -42,6 +43,7 @@ const components = {
   Icon: Glyph,
   Image,
   Steps,
+  table: Table,
   Tabs: Object.assign(Tabs, { Tab }),
   Var,
   Video

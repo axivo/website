@@ -2,15 +2,14 @@
 .claude/
 
 # Environment
+.certs/
+.dev.vars
 .env
 .env.local
 
 # Logs
 *.log
-*.txt
-logs/
-!**/llms.txt/
-!public/robots.txt
+.logs/
 
 # MacOS
 **/.DS_Store
@@ -23,10 +22,8 @@ Icon
 .astro/
 .cloudflare/
 .r2/
-dist/
 
 # Node.js
-certs/
 node_modules/
 
 # Temporary files
@@ -37,7 +34,3 @@ node_modules/
 
 # VS Code
 .history/
-
-# Wrangler
-.dev.vars
-.wrangler/

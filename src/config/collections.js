@@ -1,12 +1,8 @@
 /**
  * @fileoverview The dated collections and the sections that hold them.
  */
-import { meta, section as claude } from './claude.js'
-
-const profiles = {
-  blog: meta.profile.architect,
-  reflections: meta.profile.instance
-}
+import { section as blog } from './blog.js'
+import { meta, reflections } from './claude.js'
 
 /** @type {Record<'blog' | 'reflections', import('@/types').Collection>} */
 const collections = {
@@ -19,7 +15,7 @@ const collections = {
     path: '/blog',
     prefix: 'src/content/blog/',
     related: 'Related Posts',
-    section: { path: 'blog', title: 'Blog' },
+    section: blog,
     sectionId: '-latest-entries',
     sectionTitle: 'Latest Entries',
     tagTitle: 'Blog'
@@ -33,7 +29,7 @@ const collections = {
     path: '/claude/reflections',
     prefix: 'src/content/claude/reflections/',
     related: 'Related Reflections',
-    section: claude,
+    section: reflections,
     sectionId: '-latest-reflections',
     sectionTitle: 'Latest Reflections',
     tagTitle: 'Reflections'
@@ -41,5 +37,10 @@ const collections = {
 }
 
 const pageSize = 20
+
+const profiles = {
+  blog: meta.profile.architect,
+  reflections: meta.profile.instance
+}
 
 export { collections, pageSize, profiles }

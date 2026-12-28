@@ -115,7 +115,12 @@ const link =
       )}
     </div>
     <Search section={section?.path} />
-    <a href={repository} aria-label={`${brand} Repository`}>
+    <a
+      href={section?.repository ?? repository}
+      aria-label={`${brand} Repository (opens in a new tab)`}
+      rel="noreferrer"
+      target="_blank"
+    >
       <Icon name="github" size={24} />
     </a>
     <details class="group md:hidden" data-menu data-drawer>

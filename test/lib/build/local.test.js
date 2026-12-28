@@ -38,10 +38,10 @@ test('en0 leads, any other outside address follows', () => {
 test('without a certificate there is no local access', () => {
   assert.equal(getLocalAccess(), null)
   interfaces = { en0: [address('10.0.0.1')] }
-  mkdirSync('certs')
-  writeFileSync('certs/preview.example.com.key', 'key')
-  writeFileSync('certs/preview.example.com.pem', 'cert')
+  mkdirSync('.certs')
+  writeFileSync('.certs/example.com.key', 'key')
+  writeFileSync('.certs/example.com.pem', 'cert')
   const access = getLocalAccess()
-  assert.equal(access.host, 'preview.example.com')
+  assert.equal(access.host, 'example.com')
   assert.equal(String(access.https.cert), 'cert')
 })

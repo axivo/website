@@ -58,6 +58,19 @@ Each source file says what it does in its `@fileoverview`.
     └── worker.js           Worker entry: the Astro handler behind the page caches
 ```
 
+### Configuration
+
+Where a variable lives, all in `src/config/` unless noted:
+
+- `blog.js`, `claude.js`, `cluster.js` — one file per section, each exporting `meta`, `repository` and `section`; `claude.js` also exports the `reflections` section
+- `collections.js` — the dated collections, their page size and author profiles
+- `global.js` — `domain`, `cloudflare` preview settings and `mode`
+- `menu.js` — navbar entries and the site's own `repository`
+- `pages.js` — content of the home and landing pages
+- `site.js` — search, brand, CDN, manifest keys and theme colors
+- `.env.[mode]` at the root — host and protocol of each mode
+- `cloudflare.config.ts` at the root — Worker name and bindings
+
 ### Scripts
 
 - `npm run deploy` — three steps, each stopping the next when it fails
@@ -207,7 +220,7 @@ A typical request traces this path:
 
 `npm run preview` runs `scripts/preview.js`, a local server at `https://preview.axivo.com:8788`, bound to the Mac's LAN IP, where the `preview.axivo.com` A record points.
 
-- With `ZONE_DNS_TOKEN` and `ZONE_ID` in `.dev.vars`, it gets a Let's Encrypt certificate by DNS-01, cached in `./certs/` and reused while valid for over 30 days
+- With `ZONE_DNS_TOKEN` and `ZONE_ID` in `.dev.vars`, it gets a Let's Encrypt certificate by DNS-01, cached in `./.certs/` and reused while valid for over 30 days
   - `cloudflare.zone.acme.environment` picks `staging` or `production`, each with its own account key
   - `ZONE_DNS_TOKEN` is scoped to `Zone:DNS:Edit`, separate from the deploy-time `ZONE_CACHE_TOKEN`
 - Without them, it serves plain HTTP on the LAN IP
@@ -258,6 +271,7 @@ Declared in `cloudflare.config.ts`:
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)
 - Alphabetical ordering for imports, exports, and configuration arrays
 - No hardcoded section names — use the collection descriptors and section variables
+- A repository, domain or section title is written once, in the file [Configuration](#configuration) names for it
 - No hardcoded domain or protocol — use `domain` from `src/config/global.js`
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
 - `engines.node` follows `.node-version`: when Node moves to a new major, set it to `>=<major>.0.0` by hand in the same PR, along with the versions named in `README.md` and `CONTRIBUTING.md`. Renovate only writes `.node-version`
@@ -323,7 +337,3 @@ Active workarounds that compensate for upstream behavior. Each entry documents t
 - Symptom — `npm audit` flags the versions that `svgo` (through Astro) and `html-to-react` (through `@cf-wasm/og`) ask for
 - Workaround — `overrides` in `package.json` moves both to their patched majors
 - Removal condition — the parents ask for the patched versions. After an `npm update`, remove the overrides and run `npm audit`; check `/og` still draws
-
-### Root `.gitignore` ignores `*.txt`
-
-- Workaround — `public/robots.txt` has its own exception
