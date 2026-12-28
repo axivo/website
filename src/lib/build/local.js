@@ -43,7 +43,7 @@ function getLanAddress() {
  * @returns {{address: string, host: string, https: {cert: Buffer, key: Buffer}, port: number}|null}
  */
 function getLocalAccess() {
-  const host = `${cloudflare.zone.subdomain}.${domain.name}`
+  const host = domain.name
   if (!existsSync(`./certs/${host}.key`)) {
     return null
   }

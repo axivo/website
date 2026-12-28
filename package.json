@@ -10,10 +10,10 @@
     "build": "npm test && npm run check && cf build",
     "check": "prettier --check src scripts test && astro check",
     "deploy": "npm run manifests -- --write && npx cf deploy --prebuilt && npm run purge",
-    "dev": "astro dev",
+    "dev": "astro dev --mode preview",
     "format": "prettier --write .",
     "manifests": "node scripts/manifests.js",
-    "preview": "node scripts/preview.js",
+    "preview": "node scripts/preview.js --mode preview",
     "purge": "node scripts/purge.js",
     "test": "node --test \"test/**/*.test.js\""
   },
