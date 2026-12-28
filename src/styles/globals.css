@@ -240,6 +240,11 @@ body {
   .pager-link {
     @apply text-muted flex max-w-1/2 items-center gap-1 py-4 text-base font-medium wrap-break-word transition-colors hover:text-gray-800 md:text-lg dark:hover:text-gray-200;
   }
+  /* A heading a link jumps to, clear of the navbar. Reader tools drop an h1 or h2
+     whose class says "scroll", so the margin lives here and not in the markup. */
+  .section-heading {
+    @apply scroll-mt-24;
+  }
   /* Prose of every content page. */
   .markdown {
     @apply text-body wrap-break-word;

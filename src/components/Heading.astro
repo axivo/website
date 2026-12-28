@@ -5,7 +5,7 @@
 const { as: Tag = 'h2', id, class: className } = Astro.props
 ---
 
-<Tag id={id} class:list={['group scroll-mt-24', className]}>
+<Tag id={id} class:list={['group section-heading', className]}>
   <slot />
   <a
     class="hover:text-primary-500 ml-1 text-muted opacity-0 transition-opacity group-hover:opacity-100 after:px-1 after:content-['#'] focus-visible:opacity-100"
