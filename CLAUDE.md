@@ -205,7 +205,7 @@ A typical request traces this path:
 
 ### Preview
 
-`npm run preview` runs `scripts/preview.js`, a local server at `https://dev.axivo.com:8788`, bound to the Mac's LAN IP, where the `dev.axivo.com` A record points.
+`npm run preview` runs `scripts/preview.js`, a local server at `https://preview.axivo.com:8788`, bound to the Mac's LAN IP, where the `preview.axivo.com` A record points.
 
 - With `ZONE_DNS_TOKEN` and `ZONE_ID` in `.dev.vars`, it gets a Let's Encrypt certificate by DNS-01, cached in `./.certs/` and reused while valid for over 30 days
   - `cloudflare.zone.acme.environment` picks `staging` or `production`, each with its own account key

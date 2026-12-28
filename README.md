@@ -24,7 +24,7 @@ npm run preview
 npm test
 ```
 
-With `ZONE_DNS_TOKEN` and `ZONE_ID` set, the preview issues a certificate and serves `https://dev.axivo.com:8788`. Without them, it serves plain HTTP on the computer's network address.
+With `ZONE_DNS_TOKEN` and `ZONE_ID` set, the preview issues a certificate and serves `https://preview.axivo.com:8788`. Without them, it serves plain HTTP on the computer's network address.
 
 ### Credentials
 
