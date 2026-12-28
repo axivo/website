@@ -9,7 +9,7 @@
 export default {
   worker: {
     assets: { htmlHandling: 'drop-trailing-slash' },
-    compatibilityDate: '2026-04-24',
+    compatibilityDate: '2026-11-30',
     compatibilityFlags: ['global_fetch_strictly_public', 'nodejs_compat'],
     entrypoint: './src/worker.js',
     env: {
