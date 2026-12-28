@@ -2,11 +2,9 @@
 .claude/
 
 # Environment
+.dev.vars
 .env
 .env.local
-.dev.vars
-.dev.vars.*
-!.dev.vars.enc
 
 # Logs
 *.log
