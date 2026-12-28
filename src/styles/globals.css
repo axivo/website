@@ -325,10 +325,13 @@ body {
     pre span {
       color: var(--shiki-light);
     }
-    table {
-      @apply mt-[1.25em] block overflow-x-auto text-sm;
-      scrollbar-gutter: stable;
+    /* A wide table scrolls inside its box, so the table itself can fill it. */
+    .table-scroll {
+      @apply mt-[1.25em] overflow-x-auto text-sm;
       scrollbar-width: thin;
+    }
+    table {
+      @apply w-full;
     }
     td code {
       @apply wrap-break-word;
