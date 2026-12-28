@@ -1,7 +1,7 @@
 /**
  * @fileoverview The dated collections and the sections that hold them.
  */
-import { meta, section as claude } from './claude.js'
+import { meta, repository, section as claude } from './claude.js'
 
 const profiles = {
   blog: meta.profile.architect,
@@ -37,7 +37,10 @@ const collections = {
     path: '/claude/reflections',
     prefix: 'src/content/claude/reflections/',
     related: 'Related Reflections',
-    section: claude,
+    section: {
+      ...claude,
+      repository: `https://${repository.reflections.home}`
+    },
     sectionId: '-latest-reflections',
     sectionTitle: 'Latest Reflections',
     tagTitle: 'Reflections'
