@@ -58,6 +58,19 @@ Each source file says what it does in its `@fileoverview`.
     └── worker.js           Worker entry: the Astro handler behind the page caches
 ```
 
+### Configuration
+
+Where a variable lives, all in `src/config/` unless noted:
+
+- `blog.js`, `claude.js`, `cluster.js` — one file per section, each exporting `meta`, `repository` and `section`
+- `collections.js` — the dated collections, their page size and author profiles
+- `global.js` — `domain`, `cloudflare` preview settings and `mode`
+- `menu.js` — navbar entries and the site's own `repository`
+- `pages.js` — content of the home and landing pages
+- `site.js` — search, brand, CDN, manifest keys and theme colors
+- `.env.[mode]` at the root — host and protocol of each mode
+- `cloudflare.config.ts` at the root — Worker name and bindings
+
 ### Scripts
 
 - `npm run deploy` — three steps, each stopping the next when it fails
@@ -258,7 +271,7 @@ Declared in `cloudflare.config.ts`:
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)
 - Alphabetical ordering for imports, exports, and configuration arrays
 - No hardcoded section names — use the collection descriptors and section variables
-- A section's variables live in `src/config/<section>.js` (`meta`, `repository`, `section`): repository names go there, never into a collection or a component. Variables shared by every section live in `global.js`, `menu.js` and `site.js`
+- A repository, domain or section title is written once, in the file [Configuration](#configuration) names for it
 - No hardcoded domain or protocol — use `domain` from `src/config/global.js`
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
 - `engines.node` follows `.node-version`: when Node moves to a new major, set it to `>=<major>.0.0` by hand in the same PR, along with the versions named in `README.md` and `CONTRIBUTING.md`. Renovate only writes `.node-version`
