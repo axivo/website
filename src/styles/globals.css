@@ -294,7 +294,7 @@ body {
       @apply mt-0;
     }
     blockquote:not(.alert) {
-      @apply my-4 border-l-4 border-l-slate-700 pl-4 text-sm dark:border-l-slate-200;
+      @apply my-5 border-l-4 border-l-slate-700 pl-4 text-sm dark:border-l-slate-200;
       p {
         @apply mt-[1.25em] leading-5;
       }
@@ -386,7 +386,7 @@ body {
 
 /* GitHub style alerts, their color set by the kind. */
 .alert {
-  @apply my-4 border-l-4 border-l-(--alert-color) pl-4 text-sm leading-5;
+  @apply my-5 border-l-4 border-l-(--alert-color) pl-4 text-sm leading-5;
   > .alert-heading + p,
   > .alert-title + :is(p, ul, ol) {
     @apply mt-0;
