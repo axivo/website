@@ -3,11 +3,6 @@
  */
 import { meta, repository, section as claude } from './claude.js'
 
-const profiles = {
-  blog: meta.profile.architect,
-  reflections: meta.profile.instance
-}
-
 /** @type {Record<'blog' | 'reflections', import('@/types').Collection>} */
 const collections = {
   blog: {
@@ -48,5 +43,10 @@ const collections = {
 }
 
 const pageSize = 20
+
+const profiles = {
+  blog: meta.profile.architect,
+  reflections: meta.profile.instance
+}
 
 export { collections, pageSize, profiles }
