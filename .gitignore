@@ -4,6 +4,9 @@
 # Environment
 .env
 .env.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.enc
 
 # Logs
 *.log
@@ -37,7 +40,3 @@ node_modules/
 
 # VS Code
 .history/
-
-# Wrangler
-.dev.vars
-.wrangler/
