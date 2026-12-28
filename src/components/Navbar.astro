@@ -117,7 +117,9 @@ const link =
     <Search section={section?.path} />
     <a
       href={section?.repository ?? repository}
-      aria-label={`${brand} Repository`}
+      aria-label={`${brand} Repository (opens in a new tab)`}
+      rel="noreferrer"
+      target="_blank"
     >
       <Icon name="github" size={24} />
     </a>
