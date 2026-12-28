@@ -314,12 +314,6 @@ body {
         @apply block text-xs;
       }
     }
-    /* Code sits as close to the sentence that introduces it as a list does.
-       The copy buttons script wraps each block in a div. */
-    p + pre,
-    p + div > pre {
-      @apply mt-2;
-    }
     pre.wrap {
       @apply wrap-break-word whitespace-pre-wrap;
     }
@@ -328,7 +322,7 @@ body {
     }
     /* A wide table scrolls inside its box, so the table itself can fill it. */
     .table-scroll {
-      @apply my-[1.25em] overflow-x-auto text-sm;
+      @apply my-5 overflow-x-auto text-sm;
       scrollbar-width: thin;
     }
     table {
@@ -345,7 +339,7 @@ body {
       @apply font-semibold;
     }
     details:not([class]) {
-      @apply border-line mt-4 overflow-hidden rounded-sm border bg-white p-2 shadow-sm first:mt-0 dark:bg-neutral-900;
+      @apply border-line mt-5 overflow-hidden rounded-sm border bg-white p-2 shadow-sm first:mt-0 dark:bg-neutral-900;
     }
     details:not([class]) > summary {
       @apply hover:bg-hover flex cursor-pointer list-none items-center rounded-sm p-1 transition-colors select-none;
@@ -482,7 +476,7 @@ body {
 
 /* The folders and files of a `FileTree`. */
 .markdown .file-tree {
-  @apply border-line mx-0 mt-[1.25em] mb-0 inline-flex list-none flex-col gap-2 rounded-lg border px-4 py-3 text-sm text-gray-800 select-none dark:text-gray-300;
+  @apply border-line mx-0 mt-5 mb-0 inline-flex list-none flex-col gap-2 rounded-lg border px-4 py-3 text-sm text-gray-800 select-none dark:text-gray-300;
   ul {
     @apply mx-0 mt-1 mb-0 flex list-none flex-col gap-2;
   }
