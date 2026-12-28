@@ -279,15 +279,16 @@ body {
     :not(.image-card, .pager) > a:not([aria-label], .cta) {
       @apply text-primary-500 underline [text-underline-position:from-font] hover:no-underline;
     }
+    /* A list has a paragraph's space around it, and a list inside it stays close. */
     ul {
-      @apply my-[0.5em] ml-8 list-disc;
+      @apply my-[1.25em] ml-8 list-disc;
     }
     ol {
-      @apply my-[0.5em] ml-9 list-decimal;
+      @apply my-[1.25em] ml-9 list-decimal;
     }
     li ul,
     li ol {
-      @apply ml-4;
+      @apply my-[0.5em] ml-4;
     }
     li > p:first-child {
       @apply mt-0;
@@ -387,7 +388,7 @@ body {
 .alert {
   @apply my-4 border-l-4 border-l-(--alert-color) pl-4 text-sm leading-5;
   > .alert-heading + p,
-  > .alert-title + p {
+  > .alert-title + :is(p, ul, ol) {
     @apply mt-0;
   }
   .alert-title {
