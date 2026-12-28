@@ -288,7 +288,7 @@ body {
     }
     li ul,
     li ol {
-      @apply my-[0.5em] ml-4;
+      @apply my-[0.75em] ml-4;
     }
     li > p:first-child {
       @apply mt-0;
