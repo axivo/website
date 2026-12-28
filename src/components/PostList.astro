@@ -18,7 +18,7 @@ const shown = limit ? posts.slice(0, limit) : posts
 const summary = 'mt-1 text-sm leading-5 text-muted'
 ---
 
-<post-list class="mb-16 block scroll-mt-24" data-size={pageSize}>
+<post-list class="mb-16 block" data-size={pageSize}>
   {posts.length > pageSize && (
     <p class={summary} data-summary>
       ○ Showing 1-{pageSize} of {posts.length} entries
@@ -85,7 +85,8 @@ const summary = 'mt-1 text-sm leading-5 text-muted'
         button.addEventListener('click', () => {
           page += Number(button.dataset.step)
           show()
-          this.scrollIntoView()
+          // A page step starts at the heading of the list, just above.
+          this.previousElementSibling?.scrollIntoView()
         })
       }
       show()
