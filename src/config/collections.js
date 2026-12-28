@@ -1,6 +1,7 @@
 /**
  * @fileoverview The dated collections and the sections that hold them.
  */
+import { section as blog } from './blog.js'
 import { meta, repository, section as claude } from './claude.js'
 
 /** @type {Record<'blog' | 'reflections', import('@/types').Collection>} */
@@ -14,11 +15,7 @@ const collections = {
     path: '/blog',
     prefix: 'src/content/blog/',
     related: 'Related Posts',
-    section: {
-      path: 'blog',
-      repository: 'https://github.com/axivo/journal',
-      title: 'Blog'
-    },
+    section: blog,
     sectionId: '-latest-entries',
     sectionTitle: 'Latest Entries',
     tagTitle: 'Blog'

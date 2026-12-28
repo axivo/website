@@ -258,6 +258,7 @@ Declared in `cloudflare.config.ts`:
 - Exports at the bottom of each file (except where Astro requires inline exports, like `prerender`)
 - Alphabetical ordering for imports, exports, and configuration arrays
 - No hardcoded section names — use the collection descriptors and section variables
+- A section's variables live in `src/config/<section>.js` (`meta`, `repository`, `section`): repository names go there, never into a collection or a component. Variables shared by every section live in `global.js`, `menu.js` and `site.js`
 - No hardcoded domain or protocol — use `domain` from `src/config/global.js`
 - Tailwind v4 utilities in markup, shared styles in `src/styles/`
 - `engines.node` follows `.node-version`: when Node moves to a new major, set it to `>=<major>.0.0` by hand in the same PR, along with the versions named in `README.md` and `CONTRIBUTING.md`. Renovate only writes `.node-version`
