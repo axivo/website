@@ -468,7 +468,7 @@ body {
 
 /* A framed image, as wide as its picture, with an optional caption. */
 .image-card {
-  @apply bg-surface mt-5 mb-7 block w-fit overflow-hidden rounded-2xl shadow-md;
+  @apply bg-surface my-5 block w-fit overflow-hidden rounded-2xl shadow-md;
   img {
     @apply w-full;
   }
