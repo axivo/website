@@ -40,6 +40,7 @@ export interface Section {
   navigation?: (MenuItem & { href: string })[]
   order?: Record<string, string[]>
   path: string
+  repository: string
   title: string
 }
 

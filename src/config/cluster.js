@@ -24,6 +24,7 @@ const section = {
     { href: '/k3s-cluster/tutorials', title: 'Tutorials' }
   ],
   path: meta.source.path,
+  repository: `https://${repository.home}`,
   title: meta.source.title
 }
 

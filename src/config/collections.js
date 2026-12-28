@@ -19,7 +19,11 @@ const collections = {
     path: '/blog',
     prefix: 'src/content/blog/',
     related: 'Related Posts',
-    section: { path: 'blog', title: 'Blog' },
+    section: {
+      path: 'blog',
+      repository: 'https://github.com/axivo/journal',
+      title: 'Blog'
+    },
     sectionId: '-latest-entries',
     sectionTitle: 'Latest Entries',
     tagTitle: 'Blog'

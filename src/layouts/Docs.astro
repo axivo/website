@@ -122,7 +122,7 @@ const toc = headings.filter((item) => item.depth >= 2 && item.depth <= 4)
       <div class:list={['mx-4 py-4', toc.length > 0 && 'border-t border-line']}>
         <a
           class="block text-xs text-muted hover:text-gray-800 dark:hover:text-gray-200"
-          href="https://github.com/axivo/website/discussions"
+          href={`${section.repository}/discussions`}
         >
           Question? Give us feedback{' '}
           <Icon name="link-arrow" size="1em" class="inline align-baseline" />

@@ -86,6 +86,7 @@ const section = {
     'wiki/components': ['design', 'plugins']
   },
   path: meta.source.path,
+  repository: `https://${repository.home}`,
   title: meta.source.title
 }
 
