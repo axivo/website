@@ -9,7 +9,7 @@
 # Logs
 *.log
 *.txt
-logs/
+.logs/
 !**/llms.txt/
 !public/robots.txt
 
@@ -27,7 +27,7 @@ Icon
 dist/
 
 # Node.js
-certs/
+.certs/
 node_modules/
 
 # Temporary files

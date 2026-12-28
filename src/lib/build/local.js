@@ -44,12 +44,12 @@ function getLanAddress() {
  */
 function getLocalAccess() {
   const host = domain.name
-  if (!existsSync(`./certs/${host}.key`)) {
+  if (!existsSync(`./.certs/${host}.key`)) {
     return null
   }
   const https = {
-    cert: readFileSync(`./certs/${host}.pem`),
-    key: readFileSync(`./certs/${host}.key`)
+    cert: readFileSync(`./.certs/${host}.pem`),
+    key: readFileSync(`./.certs/${host}.key`)
   }
   return { address: getLanAddress(), host, https, port: cloudflare.zone.port }
 }

@@ -8,7 +8,7 @@
  *
  * Certificate management uses ACME via the official `acme-client` library
  * with a DNS-01 challenge handled through the Cloudflare API. Issued PEMs
- * are cached under `./certs/` and reused on subsequent runs until the
+ * are cached under `./.certs/` and reused on subsequent runs until the
  * remaining validity drops below the renewal threshold.
  *
  * `astro preview` with the Cloudflare adapter ignores certificate settings,
@@ -33,13 +33,13 @@ import { mirror } from '../src/lib/build/mirror.js'
 import { withRemoteBucket } from '../src/lib/build/remote.js'
 import { startLog } from './log.js'
 
-const certDir = './certs'
+const certDir = './.certs'
 const renewalThresholdMs = 30 * 24 * 60 * 60 * 1000
 
 /**
  * Reads the cached ACME account key for the active environment when
  * present, otherwise generates a fresh ECDSA P-256 key, persists it
- * under `./certs/`, and returns the PEM. Account keys are namespaced
+ * under `./.certs/`, and returns the PEM. Account keys are namespaced
  * per environment so staging and production accounts stay separate.
  *
  * @param {string} environment - ACME environment ('staging' or 'production').

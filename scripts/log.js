@@ -38,7 +38,7 @@ function redact(text, secrets) {
  */
 function startLog(
   variables = {},
-  folder = join(import.meta.dirname, '..', 'logs')
+  folder = join(import.meta.dirname, '..', '.logs')
 ) {
   const secrets = Object.entries(variables)
     .filter(([name, value]) => value && !settings.includes(name))
