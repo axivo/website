@@ -20,8 +20,7 @@ const pages = flatten(nodes)
 const index = pages.findIndex((page) => page.href === pathname)
 const previous = index > 0 ? pages[index - 1] : undefined
 const next = index < 0 ? undefined : pages[index + 1]
-const link =
-  'flex max-w-1/2 items-center gap-1 py-4 text-base font-medium wrap-break-word text-muted transition-colors hover:text-gray-800 md:text-lg dark:hover:text-gray-200'
+const link = 'pager-link'
 ---
 
 {(previous || next) && (

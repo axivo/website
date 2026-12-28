@@ -9,12 +9,12 @@ const { collection, post } = Astro.props
 const { description, tags, title } = post.data
 const id = post.id.split('/').pop()
 const pill =
-  'rounded-full border border-black/10 bg-black/5 px-3 py-1 text-xs text-muted no-underline transition-colors hover:border-black/20 hover:bg-black/10 dark:border-white/15 dark:bg-white/10 dark:hover:border-white/25 dark:hover:bg-white/15'
+  'pill text-xs text-muted no-underline transition-colors hover:border-black/20 hover:bg-black/10 dark:hover:border-white/25 dark:hover:bg-white/15'
 ---
 
 <div class="py-4" data-card data-id={id} data-title={title}>
   <h3
-    class="mt-0 mb-1 border-none text-2xl group font-semibold tracking-tight"
+    class="group mt-0 mb-1 scroll-mt-24 border-none text-2xl font-semibold tracking-tight"
     id={id}
   >
     <a

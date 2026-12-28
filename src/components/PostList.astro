@@ -60,12 +60,21 @@ const summary = 'mt-1 text-sm leading-5 text-muted'
       const cards = [...this.querySelectorAll<HTMLElement>('[data-card]')]
       const size = Number(this.dataset.size)
       const pages = Math.ceil(cards.length / size)
+      // The outline links the entries in the order of the cards.
+      const ids = new Set(cards.map((card) => `#${card.dataset.id}`))
+      const links = [
+        ...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')
+      ].filter((link) => ids.has(decodeURIComponent(link.hash)))
       let page = 1
       const show = () => {
         const start = (page - 1) * size
         cards.forEach((card, i) => {
           card.hidden = i < start || i >= start + size
         })
+        links.forEach((link, i) => {
+          link.hidden = cards[i]!.hidden
+        })
+        this.dispatchEvent(new Event('pagechange', { bubbles: true }))
         this.querySelector('[data-summary]')!.textContent =
           `○ Showing ${start + 1}-${Math.min(start + size, cards.length)} of ${cards.length} entries`
         this.querySelector('[data-page]')!.textContent = `${page} / ${pages}`
@@ -76,7 +85,8 @@ const summary = 'mt-1 text-sm leading-5 text-muted'
         button.addEventListener('click', () => {
           page += Number(button.dataset.step)
           show()
-          this.scrollIntoView()
+          // A page step starts at the heading of the list, just above.
+          this.previousElementSibling?.scrollIntoView()
         })
       }
       show()

@@ -209,6 +209,37 @@ body {
   .landing-card-title {
     @apply text-heading text-[clamp(1.4rem,4vw,1.8rem)] leading-tight font-semibold tracking-[-1px];
   }
+  /* The theme switch and its menu. */
+  .theme-trigger {
+    @apply text-muted flex h-7 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-xs font-medium transition-colors hover:bg-gray-200 hover:text-gray-900 in-open:bg-gray-200 in-open:text-gray-900 dark:hover:bg-white/5 dark:hover:text-gray-50 dark:in-open:bg-white/10 dark:in-open:text-gray-50;
+  }
+  .theme-menu {
+    @apply absolute bottom-[calc(100%+0.625rem)] left-0 z-30 min-w-full rounded-md border border-black/5 bg-(--page-bg)/90 py-1 text-sm shadow-lg ring-blue-300 backdrop-blur-md md:ring-2 dark:border-white/20;
+  }
+  .theme-option {
+    @apply hover:bg-primary-100 hover:text-primary-800 aria-pressed:bg-primary-100 aria-pressed:text-primary-800 dark:hover:bg-primary-500/10 dark:hover:text-primary-500 dark:aria-pressed:bg-primary-500/10 dark:aria-pressed:text-primary-500 flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-1.5 whitespace-nowrap text-gray-800 dark:text-gray-100;
+  }
+  /* The sidebar of a docs page. */
+  .sidebar-panel {
+    @apply sticky top-[97px] flex h-[calc(100dvh-97px)] w-64 shrink-0 flex-col px-4 pb-4 max-md:hidden print:hidden [.sidebar-collapsed_&]:w-20;
+  }
+  .sidebar-group {
+    @apply flex cursor-pointer list-none items-center justify-between rounded-sm px-2 py-1.5 text-gray-600 dark:text-neutral-400;
+  }
+  .sidebar-link {
+    @apply aria-[current]:bg-primary-100 aria-[current]:text-primary-800 dark:aria-[current]:bg-primary-500/10 dark:aria-[current]:text-primary-500 hover:bg-hover block rounded-sm px-2 py-1.5 text-gray-600 hover:text-gray-900 aria-[current]:font-semibold dark:text-neutral-400 dark:hover:text-gray-50;
+  }
+  /* Tag links. Colour and underline stay on the element, over prose links. */
+  .pill {
+    @apply rounded-full border border-black/10 bg-black/5 px-3 py-1 dark:border-white/15 dark:bg-white/10;
+  }
+  /* Feature cards and the links under a docs page. */
+  .feature-card {
+    @apply bg-surface relative flex flex-col gap-2 overflow-hidden rounded-2xl px-7 py-6 text-black dark:text-white;
+  }
+  .pager-link {
+    @apply text-muted flex max-w-1/2 items-center gap-1 py-4 text-base font-medium wrap-break-word transition-colors hover:text-gray-800 md:text-lg dark:hover:text-gray-200;
+  }
   /* Prose of every content page. */
   .markdown {
     @apply text-body wrap-break-word;

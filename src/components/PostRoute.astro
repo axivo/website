@@ -86,7 +86,9 @@ const list =
         title: kind === 'tag' ? collection.tagTitle : collection.listTitle
       }
 if (kind === 'front' || kind === 'date' || kind === 'tag') {
-  const latest = listed.slice(0, pageSize).map((item) => ({
+  // A paged list links every entry, and the list shows those of its page.
+  const outlined = kind === 'front' ? listed.slice(0, pageSize) : listed
+  const latest = outlined.map((item) => ({
     depth: 3,
     slug: item.id.split('/').pop()!,
     text: item.data.title
@@ -168,7 +170,7 @@ const schema =
       <div class="mt-4 mb-16 grid grid-cols-2 items-center gap-x-2 gap-y-4 md:grid-cols-3">
         {getTags(posts).map(([name, count]) => (
           <a
-            class="inline-flex max-w-full min-w-0 items-center gap-2 justify-self-start wrap-anywhere rounded-full border border-black/10 bg-black/5 px-3 py-1 text-sm text-muted no-underline dark:border-white/15 dark:bg-white/10"
+            class="pill inline-flex max-w-full min-w-0 items-center gap-2 justify-self-start wrap-anywhere text-sm text-muted no-underline"
             href={`${collection.path}/tags/${name}`}
           >
             <span>{name}</span>
