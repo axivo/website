@@ -327,7 +327,7 @@ body {
     }
     /* A wide table scrolls inside its box, so the table itself can fill it. */
     .table-scroll {
-      @apply mt-[1.25em] overflow-x-auto text-sm;
+      @apply my-[1.25em] overflow-x-auto text-sm;
       scrollbar-width: thin;
     }
     table {
