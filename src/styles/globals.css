@@ -468,10 +468,7 @@ body {
 
 /* A framed image, as wide as its picture, with an optional caption. */
 .image-card {
-  @apply bg-surface my-5 block w-fit overflow-hidden rounded-2xl shadow-md;
-  img {
-    @apply w-full;
-  }
+  @apply bg-surface my-5 block w-fit max-w-full overflow-hidden rounded-2xl shadow-md;
 }
 
 /* The folders and files of a `FileTree`. */
